@@ -1836,8 +1836,8 @@
     <p class="theme js-theme-block" data-r="far"><span class="theme-lab js-theme-lab" style="display:none">This month</span><span class="js-open-theme">Your Needs for Running on Full</span></p>
     <div class="sessions" data-r="far">
       <p class="sess-h">Next open sessions</p>
-      <div class="sess"><p class="sess-row"><span class="sess-reg">Europe / Asia</span><span class="sep sep-1">&nbsp;&middot;&nbsp;</span><span class="js-eu-date">Wednesday 2 December</span><span class="sep sep-2">&nbsp;&middot;&nbsp;</span><span class="sess-t">8:30am Berlin / 3:30pm Bali</span><span class="cnt js-eu-count"></span></p><p class="sess-local js-eu-local"></p></div>
-      <div class="sess"><p class="sess-row"><span class="sess-reg">Americas</span><span class="sep sep-1">&nbsp;&middot;&nbsp;</span><span class="js-us-when" style="display:none"><span class="js-us-date"></span><span class="sep sep-2">&nbsp;&middot;&nbsp;</span></span><span class="sess-t">9pm New York / 6pm Los Angeles</span><span class="cnt js-us-count"></span></p><p class="sess-local js-us-local"></p></div>
+      <div class="sess"><p class="sess-row"><span class="sess-reg">Europe / Asia</span><span class="sep sep-1">&nbsp;&middot;&nbsp;</span><span class="js-eu-date">Wednesday 2 December</span><span class="sep sep-2">&nbsp;&middot;&nbsp;</span><span class="sess-t js-eu-time">8:30am Berlin / 3:30pm Bali</span><span class="cnt js-eu-count"></span></p><p class="sess-local js-eu-local"></p></div>
+      <div class="sess"><p class="sess-row"><span class="sess-reg">Americas</span><span class="sep sep-1">&nbsp;&middot;&nbsp;</span><span class="js-us-when" style="display:none"><span class="js-us-date"></span><span class="sep sep-2">&nbsp;&middot;&nbsp;</span></span><span class="sess-t js-us-time">10pm New York / 7pm Los Angeles</span><span class="cnt js-us-count"></span></p><p class="sess-local js-us-local"></p></div>
     </div>
     <p class="us-line" data-r="far">Online weekly with men across Europe, Asia and Australia</p>
   </div>
@@ -2021,8 +2021,8 @@
       <div class="opencard">
         <div class="free">Free</div>
         <p class="cnt sess-h">Next open sessions</p>
-        <div class="sess"><div class="when"><span class="sess-reg">Europe / Asia</span><span class="js-eu-date">Wednesday 2 December</span><span>8:30am Berlin / 3:30pm Bali</span></div><p class="sess-local js-eu-local"></p><p class="cnt js-eu-count"></p></div>
-        <div class="sess"><div class="when"><span class="sess-reg">Americas</span><span class="js-us-when" style="display:none"><span class="js-us-date"></span></span><span>9pm New York / 6pm Los Angeles</span></div><p class="sess-local js-us-local"></p><p class="cnt js-us-count"></p></div>
+        <div class="sess"><div class="when"><span class="sess-reg">Europe / Asia</span><span class="js-eu-date">Wednesday 2 December</span><span class="js-eu-time">8:30am Berlin / 3:30pm Bali</span></div><p class="sess-local js-eu-local"></p><p class="cnt js-eu-count"></p></div>
+        <div class="sess"><div class="when"><span class="sess-reg">Americas</span><span class="js-us-when" style="display:none"><span class="js-us-date"></span></span><span class="js-us-time">10pm New York / 7pm Los Angeles</span></div><p class="sess-local js-us-local"></p><p class="cnt js-us-count"></p></div>
         <div class="where">Online, wherever you are</div>
         <div class="where us-line">Online weekly with men across Europe, Asia and Australia</div>
         <p class="lede">Come, sit in it, and decide from the session rather than from this page.</p>
@@ -2070,7 +2070,7 @@
         <details><summary>Is what I share kept private?</summary><div class="ans">Yes. What you share stays between us. I sometimes draw on a line or a theme from a session in my writing, without anything that could identify you, and I'll always ask you first before using anything that does, like a clip or a testimonial.</div></details>
         <details><summary>Where does it run?</summary><div class="ans">Online, so you can join from wherever you are. Nothing to travel to and nothing to arrange around it.</div></details>
         <details><summary>Do I need to attend every session?</summary><div class="ans">No. Life moves and the men here know it. Come when you can, and know that the men who turn up regularly are the ones who feel it shift.</div></details>
-        <details><summary>When do sessions run?</summary><div class="ans">Wednesdays, 8:30am Berlin / 3:30pm Bali for Europe and Asia, and Wednesdays 9pm New York / 6pm Los Angeles for the Americas.</div></details>
+        <details><summary>When do sessions run?</summary><div class="ans">Wednesdays, 8:30am Berlin / 3:30pm Bali for Europe and Asia, and Wednesdays 10pm New York / 7pm Los Angeles for the Americas.</div></details>
         <details><summary>What does the fee include?</summary><div class="ans">Facilitation, hot seat work, resources, and the men you'll meet. It's largely a filter.</div></details>
       </div>
     </div>
@@ -2105,7 +2105,7 @@
 <form class="px-form" data-px-form="rm-open-session" action="https://app.parallaxxtransformations.com/forms/rm-open-session" method="post" accept-charset="utf-8" novalidate>
 <p class="px-title">The Reconnected Man</p>
 <div class="px-intro"><p>A brotherhood for men who are needed, but want more from life.</p><p>Decide what you want. Ask for it. And see what happens.</p><p>Come and sit in on the next open session. There&#39;s no charge, and you decide from your experience inside.</p><p>The short application is here so the fit is right for you and for the group.</p></div>
-<fieldset class="px-field px-field-radio" data-px-param="session" data-px-field="session_choice"><input type="hidden" name="_shown_session_choice" value="1"><legend>Which session time works for you? <span class="px-required" aria-hidden="true">*</span></legend><label class="px-option"><input type="radio" name="session_choice" value="cet" id="px-rm-open-session-session_choice-0" required> <span class="px-option-label" data-px-open-label="Europe / Asia · Wednesdays 8:30am Berlin / 3:30pm Bali" data-px-closed-label="Europe / Asia · Wednesdays 8:30am Berlin / 3:30pm Bali · Get notified of the next date">Europe / Asia · Wednesdays 8:30am Berlin / 3:30pm Bali</span></label><label class="px-option"><input type="radio" name="session_choice" value="us" id="px-rm-open-session-session_choice-1" required> <span class="px-option-label" data-px-open-label="Americas · Wednesdays 9pm New York / 6pm Los Angeles" data-px-closed-label="Americas · Wednesdays 9pm New York / 6pm Los Angeles · Get notified of the next date">Americas · Wednesdays 9pm New York / 6pm Los Angeles</span></label><small class="px-error" id="px-rm-open-session-session_choice-error" data-for="session_choice" hidden></small></fieldset>
+<fieldset class="px-field px-field-radio" data-px-param="session" data-px-field="session_choice"><input type="hidden" name="_shown_session_choice" value="1"><legend>Which session time works for you? <span class="px-required" aria-hidden="true">*</span></legend><label class="px-option"><input type="radio" name="session_choice" value="cet" id="px-rm-open-session-session_choice-0" required> <span class="px-option-label" data-px-open-label="Europe / Asia · Wednesdays 8:30am Berlin / 3:30pm Bali" data-px-closed-label="Europe / Asia · Wednesdays 8:30am Berlin / 3:30pm Bali · Get notified of the next date">Europe / Asia · Wednesdays 8:30am Berlin / 3:30pm Bali</span></label><label class="px-option"><input type="radio" name="session_choice" value="us" id="px-rm-open-session-session_choice-1" required> <span class="px-option-label" data-px-open-label="Americas · Wednesdays 10pm New York / 7pm Los Angeles" data-px-closed-label="Americas · Wednesdays 10pm New York / 7pm Los Angeles · Get notified of the next date">Americas · Wednesdays 10pm New York / 7pm Los Angeles</span></label><small class="px-error" id="px-rm-open-session-session_choice-error" data-for="session_choice" hidden></small></fieldset>
 <div class="px-field px-field-textarea"><label for="px-rm-open-session-what_is_calling_you">What is calling you to the brotherhood in this moment? <span class="px-required" aria-hidden="true">*</span></label><textarea id="px-rm-open-session-what_is_calling_you" name="what_is_calling_you" maxlength="5000" required></textarea><small class="px-error" id="px-rm-open-session-what_is_calling_you-error" data-for="what_is_calling_you" hidden></small></div>
 <div class="px-field px-field-textarea"><label for="px-rm-open-session-what_you_still_want">What have you got used to not having, that you secretly still want? <span class="px-required" aria-hidden="true">*</span></label><textarea id="px-rm-open-session-what_you_still_want" name="what_you_still_want" maxlength="5000" required></textarea><small class="px-error" id="px-rm-open-session-what_you_still_want-error" data-for="what_you_still_want" hidden></small></div>
 <div class="px-field px-field-checkbox"><label><input type="checkbox" id="px-rm-open-session-ready_to_drop_the_performance" name="ready_to_drop_the_performance" value="yes"> I’m ready to drop the performance and show up with courage and respect.</label><small class="px-error" id="px-rm-open-session-ready_to_drop_the_performance-error" data-for="ready_to_drop_the_performance" hidden></small></div>
@@ -2356,8 +2356,8 @@
     var MONTHS = ['january','february','march','april','may','june','july',
                   'august','september','october','november','december'];
     var SESS = {
-      eu: { h: 8, mi: 30, zones: ['Europe/Berlin', 'Asia/Makassar'] },
-      us: { h: 21, mi: 0, zones: ['America/New_York', 'America/Los_Angeles'] }
+      eu: { h: 8, mi: 30, zones: ['Europe/Berlin', 'Asia/Makassar'], names: ['Berlin', 'Bali'] },
+      us: { h: 22, mi: 0, zones: ['America/New_York', 'America/Los_Angeles'], names: ['New York', 'Los Angeles'] }
     };
     function each(sel, fn){ var els = document.querySelectorAll(sel); for(var i = 0; i < els.length; i++) fn(els[i]); }
     function wall(t, tz){
@@ -2376,7 +2376,16 @@
       var h = dt.getHours(), m = dt.getMinutes();
       return (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? 'am' : 'pm');
     }
-    function draw(key, y, mo, d, open){
+    /* "10pm" / "8:30am" for an instant, on the clock of a time zone. */
+    function clock(t, tz){
+      var o = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: 'numeric', hour12: false })
+        .formatToParts(new Date(t)).forEach(function(p){ o[p.type] = +p.value; });
+      var h = o.hour % 24, m = o.minute;
+      return (h % 12 || 12) + (m ? ':' + (m < 10 ? '0' : '') + m : '') + (h < 12 ? 'am' : 'pm');
+    }
+    /* start: the session's start as an instant, when the engine gives one
+       (startsAt). Without it the fixed clock time in SESS is used. */
+    function draw(key, y, mo, d, open, start){
       var dateEl = '.js-' + key + '-date', cntEl = '.js-' + key + '-count', locEl = '.js-' + key + '-local';
       each('.js-' + key + '-when', function(e){ e.style.display = ''; });
       if(!open){
@@ -2394,7 +2403,11 @@
       each(cntEl, function(e){ e.textContent = cnt; });
       var loc = '';
       try {
-        var c = SESS[key], t = zoned(y, mo, d, c.h, c.mi, c.zones[0]);
+        var c = SESS[key], t = start || zoned(y, mo, d, c.h, c.mi, c.zones[0]);
+        if(start){
+          var tt = clock(t, c.zones[0]) + ' ' + c.names[0] + ' / ' + clock(t, c.zones[1]) + ' ' + c.names[1];
+          each('.js-' + key + '-time', function(e){ e.textContent = tt; });
+        }
         var mine = new Date(t);
         var myWall = Date.UTC(mine.getFullYear(), mine.getMonth(), mine.getDate(), mine.getHours(), mine.getMinutes());
         var listed = false;
@@ -2430,7 +2443,8 @@
         ['eu', 'us'].forEach(function(key){
           var e = s[key === 'eu' ? 'cet' : 'us'];
           var w = e && e.open ? fromWords(e.date) : null;
-          if(w) draw(key, w.y, w.mo, w.d, true); else draw(key, 0, 0, 0, false);
+          var st = e && e.startsAt ? Date.parse(e.startsAt) : NaN;
+          if(w) draw(key, w.y, w.mo, w.d, true, isFinite(st) ? st : 0); else draw(key, 0, 0, 0, false);
         });
       })
       .catch(function(){ /* leave the page as it was drawn */ });

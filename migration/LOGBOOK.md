@@ -50,7 +50,7 @@ doc's example, and the engine's new embed.js served locally).
 Daniel found CET / ET / CT confusing. The page now shows, in the hero and the
 session card, a gold heading **Next open sessions** and two rows:
 - **Europe / Asia** · date · 8:30am Berlin / 3:30pm Bali · countdown
-- **Americas** · date · 9pm New York / 6pm Los Angeles · countdown
+- **Americas** · date · 10pm New York / 7pm Los Angeles · countdown
 
 Under each row, "Your time: Thursday 10:00am" is worked out in the visitor's
 browser. It is left out when the visitor's clock already matches one of the two
@@ -65,8 +65,14 @@ form's two option labels were all reworded. The form values (`cet`, `us`) are un
   from `#rm-open`'s `data-open-at`, and Americas shows its times only.
 - A closed session shows "Next date coming soon", with no countdown and no
   local line.
-- Session clock times are fixed in the script (`SESS`: 8:30 Europe/Berlin and
-  21:00 America/New_York). Change them there if a session time moves.
+- Session times. If the engine's answer gives a session a `startsAt` (an ISO
+  instant, e.g. `"us": {"open": true, "date": "...", "startsAt": "2026-12-10T03:00:00Z"}`),
+  the row's city times and the "Your time" line follow it, so the page tracks the
+  admin setting. Without it, the fixed times are used: in the script, `SESS` holds
+  8:30 Europe/Berlin and 22:00 America/New_York, and the markup reads 10pm New York /
+  7pm Los Angeles (moved from 9pm on 30 Nov, 12:51 pm Bali). If a time changes and
+  the engine still sends no `startsAt`, change `SESS`, the row text, the FAQ and
+  the form option labels.
 
 **Engine follow-up:** `packages/forms/snippets/rm-open-session.html` in
 parallaxx-engine still carries the old option labels. Change them there too, or

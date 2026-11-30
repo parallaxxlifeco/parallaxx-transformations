@@ -605,6 +605,15 @@ REDIRECTS = {
     "/giveitallthankyou": "/",
     "/speaker-thankyou": "/",
     "/appreciation": "/",
+    # Old Wix pages still linked from Facebook posts and groups, reported as
+    # 404s by Search Console on 29 Nov 2026. Both forms are listed because the
+    # links in the wild carry the trailing slash and Pages matches exactly.
+    "/who-are-you-becoming-in-order-to-live-the-success-you-desire": "/your-identity-challenge",
+    "/who-are-you-becoming-in-order-to-live-the-success-you-desire/": "/your-identity-challenge",
+    "/who-are-you-": "/your-identity-challenge",
+    "/who-are-you-/": "/your-identity-challenge",
+    "/creating-an-adventure-lifestyle-business": "/about-daniel-lawson",
+    "/creating-an-adventure-lifestyle-business/": "/about-daniel-lawson",
 }
 
 # The 15 Wix blog posts, all under /post/. Handled with one wildcard rather

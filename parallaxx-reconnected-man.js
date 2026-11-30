@@ -2408,13 +2408,9 @@
         var tt = lm ? lm[1] : start ? clock(t, c.zones[0]) + ' ' + c.names[0] + ' / ' + clock(t, c.zones[1]) + ' ' + c.names[1] : '';
         tt = tt.replace(/Los Angeles/g, 'LA');
         if(tt) each('.js-' + key + '-time', function(e){ e.textContent = tt; });
+        /* Shown on both rows for every visitor (Daniel, 30 Nov 2026). */
         var mine = new Date(t);
-        var myWall = Date.UTC(mine.getFullYear(), mine.getMonth(), mine.getDate(), mine.getHours(), mine.getMinutes());
-        var listed = false;
-        for(var z = 0; z < c.zones.length; z++){ if(wall(t, c.zones[z]) === myWall) listed = true; }
-        if(!listed){
-          loc = 'Your time: ' + mine.toLocaleDateString('en-GB', { weekday: 'short' }) + ' ' + hm(mine);
-        }
+        loc = 'Your time: ' + mine.toLocaleDateString('en-GB', { weekday: 'short' }) + ' ' + hm(mine);
       } catch(e){ loc = ''; }
       each(locEl, function(e){ e.textContent = loc; });
     }

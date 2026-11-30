@@ -69,11 +69,12 @@ if "`" in src:
              f"destroys the stylesheet. Use single quotes.")
 if "${" in src:
     sys.exit("FAIL: '${' in source would interpolate inside the template literal.")
-# Privacy is dated 1 September 2026. Terms moved to 22 October 2026 when
+# Privacy moved to 30 November 2026 when the first-visit note and "the form passes"
+# were added at Daniel's go-ahead ("All approved"). Terms moved to 22 October 2026 when
 # section 10 (Memberships) was added at Daniel's go-ahead.
-if (src.count("Last updated 1 September 2026") != 1
+if (src.count("Last updated 30 November 2026") != 1
         or src.count("Last updated 22 October 2026") != 1):
-    sys.exit("FAIL: expected 'Last updated 1 September 2026' (privacy) and\n"
+    sys.exit("FAIL: expected 'Last updated 30 November 2026' (privacy) and\n"
              "'Last updated 22 October 2026' (terms), once each. A legal page that\n"
              "has quietly lost its date is worse than one that is out of date. If a\n"
              "date genuinely changed, change it in the source AND in this guard --\n"

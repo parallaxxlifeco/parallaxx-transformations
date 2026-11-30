@@ -243,6 +243,16 @@
 .opencard .us-line{margin-top:6px;font-size:.82rem;line-height:1.5}
 #hero .next{margin:20px auto 0;max-width:none;font-family:var(--head);font-size:.66rem;
   font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+/* Hero, 30 Nov 2026 (Daniel): one line and an arrow down to the session card, which
+   carries the theme and both session rows. */
+#hero .us-line.hero-line{margin:18px auto 0;max-width:52ch;font-size:.9rem;line-height:1.55;color:var(--mist);text-wrap:balance}
+#hero .hero-down{display:inline-block;margin:10px auto 0;padding:6px 14px;color:var(--gold);font-size:1.7rem;
+  line-height:1;text-decoration:none;animation:heroDown 2.6s ease-in-out infinite}
+#hero .hero-down:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+@keyframes heroDown{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){#hero .hero-down{animation:none}}
+.opencard .opencard-theme{margin:0 auto 2px;font-family:var(--head);font-size:.95rem;line-height:1.35;color:var(--cream)}
+#offer .opencard .theme-lab{margin:0 auto 5px}
 #hero .cue{position:absolute;left:50%;bottom:20px;z-index:3;color:var(--gold);
   opacity:.5;font-size:1.3rem;line-height:1;transform:translateX(-50%);
   animation:cue 2.6s ease-in-out infinite}
@@ -1122,6 +1132,16 @@
 .opencard .us-line{margin-top:6px;font-size:.82rem;line-height:1.5}
 #hero .next{margin:20px auto 0;max-width:none;font-family:var(--head);font-size:.66rem;
   font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+/* Hero, 30 Nov 2026 (Daniel): one line and an arrow down to the session card, which
+   carries the theme and both session rows. */
+#hero .us-line.hero-line{margin:18px auto 0;max-width:52ch;font-size:.9rem;line-height:1.55;color:var(--mist);text-wrap:balance}
+#hero .hero-down{display:inline-block;margin:10px auto 0;padding:6px 14px;color:var(--gold);font-size:1.7rem;
+  line-height:1;text-decoration:none;animation:heroDown 2.6s ease-in-out infinite}
+#hero .hero-down:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+@keyframes heroDown{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){#hero .hero-down{animation:none}}
+.opencard .opencard-theme{margin:0 auto 2px;font-family:var(--head);font-size:.95rem;line-height:1.35;color:var(--cream)}
+#offer .opencard .theme-lab{margin:0 auto 5px}
 #hero .cue{position:absolute;left:50%;bottom:20px;z-index:3;color:var(--gold);
   opacity:.5;font-size:1.3rem;line-height:1;transform:translateX(-50%);
   animation:cue 2.6s ease-in-out infinite}
@@ -1831,15 +1851,9 @@
       <b>For men who are needed, but want more from life.</b>
     </p>
     <button class="btn" type="button" data-trm-modal data-r="mid">Come to the open session</button>
-    <p class="theme js-theme-block" data-r="far"><span class="theme-lab js-theme-lab" style="display:none">This month</span><span class="js-open-theme">Your Needs for Running on Full</span></p>
-    <div class="sessions" data-r="far">
-      <p class="sess-h">Next open sessions</p>
-      <div class="sess"><p class="sess-row"><span class="sess-reg">Europe / Asia</span><span class="sep sep-1">&nbsp;&middot;&nbsp;</span><span class="js-eu-date">Wed 2 Dec</span><span class="sep sep-2">&nbsp;&middot;&nbsp;</span><span class="sess-t js-eu-time">8:30am Berlin / 3:30pm Bali</span><span class="cnt js-eu-count"></span></p><p class="sess-local js-eu-local"></p></div>
-      <div class="sess"><p class="sess-row"><span class="sess-reg">Americas</span><span class="sep sep-1">&nbsp;&middot;&nbsp;</span><span class="js-us-when" style="display:none"><span class="js-us-date"></span><span class="sep sep-2">&nbsp;&middot;&nbsp;</span></span><span class="sess-t js-us-time">7pm LA / 10pm New York</span><span class="cnt js-us-count"></span></p><p class="sess-local js-us-local"></p></div>
-    </div>
-    <p class="us-line" data-r="far">Online weekly with men across Europe, Asia and Australia</p>
+    <p class="us-line hero-line" data-r="far">Online weekly with men across Europe, Asia, Australia, and the Americas. Two open session times available.</p>
+    <a class="hero-down js-to-sessions" href="#rm-sessions" data-r="far" aria-label="See the two session times">&#8595;</a>
   </div>
-  <span class="cue" aria-hidden="true">&#8595;</span>
 </section>
 
 <!-- ══ 02 · PROMISE ═══════════════════════════════════════════════ -->
@@ -2016,13 +2030,14 @@
     </div>
     <p class="wheel-note js-theme-block" data-r="mid">The transformation stacks, join anytime.</p>
     <div class="pricegrid" data-r="mid">
-      <div class="opencard">
+      <div class="opencard" id="rm-sessions">
         <div class="free">Free</div>
+        <p class="opencard-theme js-theme-block"><span class="theme-lab js-theme-lab" style="display:none">This month</span><span class="js-open-theme">Your Needs for Running on Full</span></p>
         <p class="cnt sess-h">Next open sessions</p>
         <div class="sess"><div class="when"><span class="sess-reg">Europe / Asia</span><span class="js-eu-date">Wed 2 Dec</span><span class="js-eu-time">8:30am Berlin / 3:30pm Bali</span></div><p class="sess-local js-eu-local"></p><p class="cnt js-eu-count"></p></div>
         <div class="sess"><div class="when"><span class="sess-reg">Americas</span><span class="js-us-when" style="display:none"><span class="js-us-date"></span></span><span class="js-us-time">7pm LA / 10pm New York</span></div><p class="sess-local js-us-local"></p><p class="cnt js-us-count"></p></div>
         <div class="where">Online, wherever you are</div>
-        <div class="where us-line">Online weekly with men across Europe, Asia and Australia</div>
+        <div class="where us-line">Online weekly with men across Europe, Asia, Australia, and the Americas.</div>
         <p class="lede">Come, sit in it, and decide from the session rather than from this page.</p>
       </div>
       <div class="stay">
@@ -2340,6 +2355,28 @@
     if(!theme || (past && !pend)){
       var blocks = document.querySelectorAll('.js-theme-block');
       for(var b = 0; b < blocks.length; b++){ blocks[b].style.display = 'none'; }
+    }
+  })();
+
+  /* ── HERO ARROW · smooth scroll down to the session card ─────── */
+  (function(){
+    var links = document.querySelectorAll('.js-to-sessions');
+    for(var i = 0; i < links.length; i++){
+      links[i].addEventListener('click', function(e){
+        var to = document.getElementById('rm-sessions'); if(!to) return;
+        e.preventDefault();
+        var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        /* Clear of the sticky header: centred when the card fits under it, else its top just below it. */
+        /* The header is inside the nav's shadow root; once stuck it is shorter (~67px on a
+           phone), so use the larger of its height now and 72px. */
+        var nav = document.querySelector('parallaxx-nav');
+        var head = nav && nav.shadowRoot ? nav.shadowRoot.querySelector('header') : null;
+        var off = head ? Math.max(72, Math.min(head.getBoundingClientRect().height, 120)) : 72;
+        var r = to.getBoundingClientRect(), room = window.innerHeight - off;
+        var y = r.top + window.pageYOffset - off - (r.height < room - 24 ? (room - r.height) / 2 : 12);
+        try { window.scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' }); }
+        catch(err){ window.scrollTo(0, y); }
+      });
     }
   })();
 

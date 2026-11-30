@@ -129,3 +129,27 @@ The engine PR is linked from the site PR.
 - When the row is built from `startsAt` (no label), `SESS.first` picks which city leads.
 
 Screenshots: `Claude outputs/ws24/form/`.
+
+### Follow-up, same day (2:46 pm Bali): a lighter hero
+
+Daniel: the session block was "a big chunk" in the hero on desktop and phone.
+
+**The hero now:**
+- Headline, "For men who are needed, but want more from life.", the button.
+- Then his line: "Online weekly with men across Europe, Asia, Australia, and the Americas.
+  Two open session times available." (only "sessions times" fixed).
+- Then a gold down arrow (`.js-to-sessions`).
+- The old decorative arrow at the bottom of the hero is gone, so there is one arrow.
+
+**The arrow:**
+- It smooth-scrolls to the session card (`#rm-sessions`).
+- It centres the card when it fits below the sticky header, else puts the card's top just
+  under it.
+- The header is measured inside `parallaxx-nav`'s shadow root.
+
+**The session card:**
+- It carries "This month" + the theme (the same `js-theme-*` elements the hero had, so the
+  monthly theme logic is unchanged) and both session rows in full.
+- Its line now reads "Online weekly with men across Europe, Asia, Australia, and the Americas."
+
+Screenshots: `Claude outputs/ws24/hero/`.

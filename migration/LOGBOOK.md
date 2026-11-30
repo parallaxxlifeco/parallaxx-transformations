@@ -44,3 +44,54 @@ answers JSON, not "Not found".
 
 Screenshots: `Claude outputs/ws24/` (RM with the engine answer mocked to the
 doc's example, and the engine's new embed.js served locally).
+
+### Follow-up, same day (12:45 pm Bali): "Next open sessions", no time-zone codes
+
+Daniel found CET / ET / CT confusing. The page now shows, in the hero and the
+session card, a gold heading **Next open sessions** and two rows:
+- **Europe / Asia** · date · 8:30am Berlin / 3:30pm Bali · countdown
+- **Americas** · date · 10pm New York / 7pm Los Angeles · countdown
+
+Under each row, "Your time: Thursday 10:00am" is worked out in the visitor's
+browser. It is left out when the visitor's clock already matches one of the two
+cities named. "Online weekly with men across Europe, Asia and Australia" stays
+under the rows. No CET / ET / CT anywhere on the page: the FAQ, `#rm-open`'s
+`data-open-tz` / `data-open-times` (also read by /thanks/reconnected-man) and the
+form's two option labels were all reworded. The form values (`cet`, `us`) are unchanged.
+
+**How it works (search "NEXT OPEN SESSIONS" in the page script):**
+- Both dates come from the engine's `/forms/rm-open-session/options`.
+- Until the engine answers, or if it can't be reached, Europe / Asia is drawn
+  from `#rm-open`'s `data-open-at`, and Americas shows its times only.
+- A closed session shows "Next date coming soon", with no countdown and no
+  local line.
+- Session times. If the engine's answer gives a session a `startsAt` (an ISO
+  instant, e.g. `"us": {"open": true, "date": "...", "startsAt": "2026-12-10T03:00:00Z"}`),
+  the row's city times and the "Your time" line follow it, so the page tracks the
+  admin setting. Without it, the fixed times are used: in the script, `SESS` holds
+  8:30 Europe/Berlin and 22:00 America/New_York, and the markup reads 10pm New York /
+  7pm Los Angeles (moved from 9pm on 30 Nov, 12:51 pm Bali). If a time changes and
+  the engine still sends no `startsAt`, change `SESS`, the row text, the FAQ and
+  the form option labels.
+
+**Engine follow-up:** `packages/forms/snippets/rm-open-session.html` in
+parallaxx-engine still carries the old option labels. Change them there too, or
+the next paste of the snippet brings the codes back. Engine emails may also still
+use the codes.
+
+### Follow-up, same day (2:11 pm Bali): wired to the engine's session fields (WS23, engine #284)
+
+The engine's options answer now gives each session `open`, `date`, `startsAt`,
+`label` and `closedLabel`.
+
+**Rows on the page:**
+- The date comes from `date`.
+- The clock words come from `label`, taking the part after "Region · Wednesdays ".
+  If `label` is missing, they are built from `startsAt`.
+- The "Your time" line comes from `startsAt`.
+- So a time change set in the engine admin reaches the page with no site edit.
+
+**The form:**
+- The snippet was pulled again from engine main
+  (`packages/forms/snippets/rm-open-session.html`). It matched the page's copy exactly.
+- embed.js now writes `label` / `closedLabel` into the two options itself.

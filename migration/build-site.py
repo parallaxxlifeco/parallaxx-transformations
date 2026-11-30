@@ -48,6 +48,7 @@ from pathlib import Path
 # is nothing to write at the repository root.
 import articles
 import landing
+import podcast
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -588,9 +589,9 @@ REDIRECTS = {
     # /ptjournal is a real page again as of 13 Sep -- see ROUTES above. It was
     # parked at "/" only because the Wix page had not been rebuilt yet; the
     # journal never stopped selling, and the footer has linked here throughout.
-    "/parallaxx-perspectives-podcast": "/",
-    # The podcast lives on YouTube; there was never a page worth rebuilding.
-    "/reconnect-you-podcast-with-daniel-lawson": "https://www.youtube.com/@ReconnectYou1/featured",
+    "/parallaxx-perspectives-podcast": "/reconnect-you-podcast-with-daniel-lawson",
+    # /reconnect-you-podcast-with-daniel-lawson is a real page again as of
+    # 30 Nov 2026 -- built by migration/podcast.py, not redirected.
     "/facilitating": "/daniel-lawson-speaking",
     # Contact is a real page again as of 24 Aug -- see ROUTES above. The old
     # form-and-redirect version is superseded by 'Parallaxx Contact v4.dc.html'.
@@ -1191,9 +1192,30 @@ BLOG_LINK = '<a href="/blog">Blog</a>'
 INSIGHTS_LINK = '<a href="/insights">Insights</a>'
 
 
+# PODCAST LINKS (30 Nov 2026). Reconnect You has its own page now
+# (migration/podcast.py). The footer copy baked into every bundle linked the
+# podcast straight to YouTube, and listed a "Perspectives Podcast" whose page
+# never came back (its old address 301'd home). Same build-time rewrite as the
+# Blog link above: the footer item points at the new page, the dead
+# Perspectives item comes out, and any other link to the old Perspectives
+# address (the home page's "The podcast") goes to the new page.
+PODCAST_PATH = "/reconnect-you-podcast-with-daniel-lawson/"
+PODCAST_FOOTER_YT = ('<a class="ext" href="https://www.youtube.com/@ReconnectYou1/featured" target="_blank" '
+                     'rel="noopener">Reconnect You Podcast<span class="mk" aria-hidden="true">&#8599;</span></a>')
+PERSPECTIVES_ITEM_RE = re.compile(
+    r'\n?[ \t]*<a href="(?:https://www\.parallaxxtransformations\.com)?/parallaxx-perspectives-podcast/?">'
+    r'Perspectives Podcast</a>')
+PERSPECTIVES_HREF_RE = re.compile(
+    r'href="(?:https://www\.parallaxxtransformations\.com)?/parallaxx-perspectives-podcast/?"')
+
+
 def relink_blog(text: str) -> tuple:
     n = text.count(BLOG_LINK)
-    return text.replace(BLOG_LINK, INSIGHTS_LINK), n
+    text = text.replace(BLOG_LINK, INSIGHTS_LINK)
+    text = text.replace(PODCAST_FOOTER_YT, '<a href="' + PODCAST_PATH + '">Reconnect You Podcast</a>')
+    text = PERSPECTIVES_ITEM_RE.sub("", text)
+    text = PERSPECTIVES_HREF_RE.sub('href="' + PODCAST_PATH + '"', text)
+    return text, n
 
 
 # The nav has the same shape of problem as the footer above, for the same
@@ -1521,6 +1543,19 @@ def main() -> int:
     )
     print(f"landing  {len(landing_paths)} page(s): {', '.join(landing_paths)}")
 
+    # The Reconnect You podcast page (30 Nov 2026). Indexed, in the sitemap.
+    podcast_url, thumbs_missing = podcast.build(
+        dict(origin=ORIGIN, org_id=ORG_ID, person_id=PERSON_ID,
+             analytics_head=analytics_head(), analytics_body=analytics_body(),
+             dump_schema=lambda graph: (
+                 '<script type="application/ld+json">'
+                 + json.dumps({"@context": "https://schema.org",
+                               "@graph": [ORGANIZATION, PERSON] + graph},
+                              ensure_ascii=False, separators=(",", ":"))
+                 + "</script>")),
+        DIST)
+    print(f"podcast  {podcast_url}" + (f" ({thumbs_missing} thumbnail(s) left on YouTube's CDN)" if thumbs_missing else ""))
+
     n_links, left = slash_internal_links()
     if left:
         print(f"ERROR: internal links still one redirect from their page: {left}")
@@ -1538,7 +1573,7 @@ def main() -> int:
         f"  <url><loc>{ORIGIN}{path}</loc>"
         + (f"<lastmod>{lastmod}</lastmod>" if lastmod else "")
         + "<changefreq>weekly</changefreq></url>"
-        for path, lastmod in route_urls + article_urls
+        for path, lastmod in route_urls + article_urls + [(podcast_url, None)]
     )
     (DIST / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n'

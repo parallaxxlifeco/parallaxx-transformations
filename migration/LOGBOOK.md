@@ -45,17 +45,30 @@ answers JSON, not "Not found".
 Screenshots: `Claude outputs/ws24/` (RM with the engine answer mocked to the
 doc's example, and the engine's new embed.js served locally).
 
-### Follow-up, same day (12:41 pm Bali): US session made as visible as the CET one
+### Follow-up, same day (12:45 pm Bali): "Next open sessions", no time-zone codes
 
-Daniel could not see the US time in the grey sub-line. Now:
-- **Hero:** a gold line of its own directly under the CET line, built from the same
-  `.next` style: "US open session · Wednesday 9 December · 9pm ET / 8pm CT · In 9 days".
-  Daniel's "Online weekly with men across Europe, Asia and Australia" sits under the two.
-  The grey US line is gone.
-- **Session card:** the CET date, times and countdown, then a gold "US open session"
-  label with the US date, "9pm ET / 8pm CT" and its own countdown, then the
-  "Online…" lines. The CET countdown moved up to sit with the CET date.
-- The US date and the countdown both come from the engine (search "THE US SESSION" in
-  the page script). The countdown counts calendar days to the engine's US date, the same
-  way the CET one does. Closed or no date: "Next date coming soon" and no countdown.
-  Engine unreachable: "US open session · 9pm ET / 8pm CT" with no date.
+Daniel found CET / ET / CT confusing. The page now shows, in the hero and the
+session card, a gold heading **Next open sessions** and two rows:
+- **Europe / Asia** · date · 8:30am Berlin / 3:30pm Bali · countdown
+- **Americas** · date · 9pm New York / 6pm Los Angeles · countdown
+
+Under each row, "Your time: Thursday 10:00am" is worked out in the visitor's
+browser. It is left out when the visitor's clock already matches one of the two
+cities named. "Online weekly with men across Europe, Asia and Australia" stays
+under the rows. No CET / ET / CT anywhere on the page: the FAQ, `#rm-open`'s
+`data-open-tz` / `data-open-times` (also read by /thanks/reconnected-man) and the
+form's two option labels were all reworded. The form values (`cet`, `us`) are unchanged.
+
+**How it works (search "NEXT OPEN SESSIONS" in the page script):**
+- Both dates come from the engine's `/forms/rm-open-session/options`.
+- Until the engine answers, or if it can't be reached, Europe / Asia is drawn
+  from `#rm-open`'s `data-open-at`, and Americas shows its times only.
+- A closed session shows "Next date coming soon", with no countdown and no
+  local line.
+- Session clock times are fixed in the script (`SESS`: 8:30 Europe/Berlin and
+  21:00 America/New_York). Change them there if a session time moves.
+
+**Engine follow-up:** `packages/forms/snippets/rm-open-session.html` in
+parallaxx-engine still carries the old option labels. Change them there too, or
+the next paste of the snippet brings the codes back. Engine emails may also still
+use the codes.

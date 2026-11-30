@@ -25,3 +25,7 @@ __pycache__/
 # at audio/reconnected-woman-summary.mp3; these are the sources it came from.
 audio-source/
 /The Reconnected Woman Summary.mp3
+
+# Claude working files (screenshots, drafts). Kept out of the repo: it is public and
+# GitHub Pages serves main as it is. Removed from tracking on 30 Nov 2026 (WS24).
+Claude outputs/

@@ -42,8 +42,8 @@ answers JSON, not "Not found".
   paragraph on that note, "the thank-you page passes" → "the form passes", date to
   30 November 2026 (the build's date guard moved with it).
 
-Screenshots: `Claude outputs/ws24/` (RM with the engine answer mocked to the
-doc's example, and the engine's new embed.js served locally).
+Screenshots were sent to the coordinator (RM with the engine answer mocked to the doc's
+example, and the engine's new embed.js served locally). They are not kept in the repo.
 
 ### Follow-up, same day (12:45 pm Bali): "Next open sessions", no time-zone codes
 
@@ -108,3 +108,62 @@ Daniel found the rows long.
   when it repeats a city already named. To remove it, delete the `sess-local`
   paragraphs in the hero and in the card.
 - **Phone:** the date and the city times now share one line.
+
+### Follow-up, same day (2:28–2:31 pm Bali): registration form changes, and LA first
+
+**The form** (the pop-up) is the engine's regenerated `rm-open-session.html` snippet.
+The engine PR is linked from the site PR.
+- **Question:** "Which session are you joining for?", still two tap options.
+- **Answer boxes:** each says "1-2 sentences required" until he types, and needs a full
+  sentence (5+ words). Otherwise "Please write at least one full sentence." shows under
+  the box before anything is sent.
+- **WhatsApp:** a searchable country-code picker with flags beside the number. Its first
+  choice is guessed from the visitor's time zone (Bali +62, New York +1, Berlin +49,
+  London +44). The engine joins the code to the number and drops a leading 0.
+- **Publish order:** only after that engine change is deployed. Before it, the engine
+  ignores the picked country and refuses a number typed without its code.
+
+**LA first:** "7pm LA / 10pm New York", earliest first like Berlin / Bali.
+- The row words come from the engine's label, so they follow it in either order. The
+  page's own fallback text and the FAQ were reordered.
+- When the row is built from `startsAt` (no label), `SESS.first` picks which city leads.
+
+Screenshots: sent to the coordinator (not kept in the repo, see below).
+
+### Follow-up, same day (2:46 pm Bali): a lighter hero
+
+Daniel: the session block was "a big chunk" in the hero on desktop and phone.
+
+**The hero now:**
+- Headline, "For men who are needed, but want more from life.", the button.
+- Then his line: "Online weekly with men across Europe, Asia, Australia, and the Americas.
+  Two open session times available." (only "sessions times" fixed).
+- Then a gold down arrow (`.js-to-sessions`).
+- The old decorative arrow at the bottom of the hero is gone, so there is one arrow.
+
+**The arrow:**
+- It smooth-scrolls to the session card (`#rm-sessions`).
+- It centres the card when it fits below the sticky header, else puts the card's top just
+  under it.
+- The header is measured inside `parallaxx-nav`'s shadow root.
+
+**The session card:**
+- It carries "This month" + the theme (the same `js-theme-*` elements the hero had, so the
+  monthly theme logic is unchanged) and both session rows in full.
+- Its line now reads "Online weekly with men across Europe, Asia, Australia, and the Americas."
+
+Screenshots: sent to the coordinator (not kept in the repo, see below).
+
+### Housekeeping, same day (3:41 pm Bali): "Claude outputs/" out of the repo
+
+The repo is public, and the README says GitHub Pages serves `main` as it is, so committed
+screenshots there could be reached at parallaxxlifeco.github.io/parallaxx-transformations/.
+
+- **Live site:** the Cloudflare site does not publish the folder. `build-site.py` copies only
+  the routes, bundles, `assets/`, `covers/`, `audio/` and a few named files into `dist/`, and
+  three of its addresses on www answered 404.
+- **GitHub Pages:** not checked; github.io is blocked from the session that did this.
+- **What changed:** all 61 files in "Claude outputs/" were removed from the repo and the folder
+  is now in `.gitignore`. Keep working screenshots outside the repo.
+- **Still visible:** the files remain in git history (and on GitHub through old commits).
+  Removing them from history would mean rewriting `main`, which was not done.

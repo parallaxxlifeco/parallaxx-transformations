@@ -215,7 +215,9 @@
 #hero .sub b{color:var(--cream);font-weight:600}
 #hero .btn{margin-top:26px}
 #hero .us-line{margin:10px auto 0;max-width:none;font-size:.82rem;line-height:1.5;color:var(--mist)}
-.us-line .js-us-when{white-space:nowrap}
+#hero .next.us-next{margin-top:8px}
+.opencard .cnt.us-lab{margin:22px auto 6px}
+.opencard .when.us-when{margin-top:0}
 .opencard .us-line{margin-top:6px;font-size:.82rem;line-height:1.5}
 #hero .next{margin:20px auto 0;max-width:none;font-family:var(--head);font-size:.66rem;
   font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
@@ -930,8 +932,8 @@
     <button class="btn" type="button" data-trm-modal data-r="mid">Come to the open session</button>
     <p class="theme js-theme-block" data-r="far"><span class="theme-lab js-theme-lab" style="display:none">This month</span><span class="js-open-theme">Your Needs for Running on Full</span></p>
     <div class="next" data-r="far">Next open session<span class="sep">&nbsp;&middot;&nbsp;</span><span class="nd"><span class="js-open-date">Wednesday 2 December</span><span class="js-open-tz"> &nbsp;&middot;&nbsp; 08:30 CET</span></span><span class="cnt js-open-count"></span></div>
+    <div class="next us-next" data-r="far">US open session<span class="sep">&nbsp;&middot;&nbsp;</span><span class="nd"><span class="js-us-when" style="display:none"><span class="js-us-date"></span> &nbsp;&middot;&nbsp; </span>9pm ET / 8pm CT</span><span class="cnt js-us-count"></span></div>
     <p class="us-line" data-r="far">Online weekly with men across Europe, Asia and Australia</p>
-    <p class="us-line" data-r="far"><b>Wednesdays 9pm&nbsp;ET / 8pm&nbsp;CT</b><span class="js-us-when" hidden>&nbsp;&middot;&nbsp;<span class="js-us-date"></span></span></p>
   </div>
   <span class="cue" aria-hidden="true">&#8595;</span>
 </section>
@@ -1113,10 +1115,12 @@
       <div class="opencard">
         <div class="free">Free</div>
         <div class="when"><span class="js-open-date">Wednesday 2 December</span><span class="js-open-times">08:30 CET / 15:30 Bali</span></div>
+        <p class="cnt js-open-count">Registrations open now</p>
+        <p class="cnt us-lab">US open session</p>
+        <div class="when us-when"><span class="js-us-when" style="display:none"><span class="js-us-date"></span></span><span>9pm ET / 8pm CT</span></div>
+        <p class="cnt js-us-count"></p>
         <div class="where">Online, wherever you are</div>
         <div class="where us-line">Online weekly with men across Europe, Asia and Australia</div>
-        <div class="where us-line"><b>Wednesdays 9pm&nbsp;ET / 8pm&nbsp;CT</b><span class="js-us-when" hidden>&nbsp;&middot;&nbsp;<span class="js-us-date"></span></span></div>
-        <p class="cnt js-open-count">Registrations open now</p>
         <p class="lede">Come, sit in it, and decide from the session rather than from this page.</p>
       </div>
       <div class="stay">
@@ -1412,23 +1416,37 @@
     }
   })();
 
-  /* ── THE US SESSION DATE · from the engine (WS23, 30 Nov 2026) ──
-     The CET line above stays driven by the page's own date. The US line's
-     date comes from the engine, so it changes when Daniel sets the next US
-     date there. Closed or no date: "Next date coming soon". Address refused
-     or down (a preview deployment, or before the engine has it): the line
-     keeps its time only, and registration still works. */
+  /* ── THE US SESSION · from the engine (WS23/WS24, 30 Nov 2026) ──
+     Its own gold line under the CET one (hero) and its own block (card).
+     The CET line stays driven by the page's own date. The US date and its
+     countdown come from the engine, so they change when Daniel sets the next
+     US date there. Closed or no date: "Next date coming soon", no countdown.
+     Address refused or down: the line keeps "9pm ET / 8pm CT" only. */
   (function(){
     if(!window.fetch) return;
+    var MONTHS = ['january','february','march','april','may','june','july',
+                  'august','september','october','november','december'];
     fetch('https://app.parallaxxtransformations.com/forms/rm-open-session/options', { credentials: 'omit' })
       .then(function(r){ if(!r.ok) throw new Error('options ' + r.status); return r.json(); })
       .then(function(d){
         var s = (d && d.fields && d.fields.session_choice) || {};
-        var text = s.us && s.us.open && s.us.date ? s.us.date.replace(/ \d{4}$/, '') : 'Next date coming soon';
+        var open = !!(s.us && s.us.open && s.us.date);
+        var text = open ? s.us.date.replace(/ \d{4}$/, '') : 'Next date coming soon';
+        var count = '';
+        var m = open && s.us.date.match(/(\d{1,2}) ([A-Za-z]+) (\d{4})$/);
+        var mo = m ? MONTHS.indexOf(m[2].toLowerCase()) : -1;
+        if(mo >= 0){
+          var now = new Date();
+          var days = Math.round((Date.UTC(+m[3], mo, +m[1]) -
+                     Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+          count = days > 1 ? 'In ' + days + ' days' : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : '';
+        }
         var els = document.querySelectorAll('.js-us-date');
         for(var i = 0; i < els.length; i++){ els[i].textContent = text; }
         var whens = document.querySelectorAll('.js-us-when');
-        for(var w = 0; w < whens.length; w++){ whens[w].hidden = false; }
+        for(var w = 0; w < whens.length; w++){ whens[w].style.display = ''; }
+        var cnts = document.querySelectorAll('.js-us-count');
+        for(var c = 0; c < cnts.length; c++){ cnts[c].textContent = count; }
       })
       .catch(function(){ /* leave the page as it was drawn */ });
   })();

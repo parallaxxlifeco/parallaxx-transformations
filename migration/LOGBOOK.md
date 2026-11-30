@@ -44,3 +44,18 @@ answers JSON, not "Not found".
 
 Screenshots: `Claude outputs/ws24/` (RM with the engine answer mocked to the
 doc's example, and the engine's new embed.js served locally).
+
+### Follow-up, same day (12:41 pm Bali): US session made as visible as the CET one
+
+Daniel could not see the US time in the grey sub-line. Now:
+- **Hero:** a gold line of its own directly under the CET line, built from the same
+  `.next` style: "US open session · Wednesday 9 December · 9pm ET / 8pm CT · In 9 days".
+  Daniel's "Online weekly with men across Europe, Asia and Australia" sits under the two.
+  The grey US line is gone.
+- **Session card:** the CET date, times and countdown, then a gold "US open session"
+  label with the US date, "9pm ET / 8pm CT" and its own countdown, then the
+  "Online…" lines. The CET countdown moved up to sit with the CET date.
+- The US date and the countdown both come from the engine (search "THE US SESSION" in
+  the page script). The countdown counts calendar days to the engine's US date, the same
+  way the CET one does. Closed or no date: "Next date coming soon" and no countdown.
+  Engine unreachable: "US open session · 9pm ET / 8pm CT" with no date.

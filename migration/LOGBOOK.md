@@ -42,8 +42,8 @@ answers JSON, not "Not found".
   paragraph on that note, "the thank-you page passes" → "the form passes", date to
   30 November 2026 (the build's date guard moved with it).
 
-Screenshots: `Claude outputs/ws24/` (RM with the engine answer mocked to the
-doc's example, and the engine's new embed.js served locally).
+Screenshots were sent to the coordinator (RM with the engine answer mocked to the doc's
+example, and the engine's new embed.js served locally). They are not kept in the repo.
 
 ### Follow-up, same day (12:45 pm Bali): "Next open sessions", no time-zone codes
 
@@ -128,7 +128,7 @@ The engine PR is linked from the site PR.
   page's own fallback text and the FAQ were reordered.
 - When the row is built from `startsAt` (no label), `SESS.first` picks which city leads.
 
-Screenshots: `Claude outputs/ws24/form/`.
+Screenshots: sent to the coordinator (not kept in the repo, see below).
 
 ### Follow-up, same day (2:46 pm Bali): a lighter hero
 
@@ -152,4 +152,18 @@ Daniel: the session block was "a big chunk" in the hero on desktop and phone.
   monthly theme logic is unchanged) and both session rows in full.
 - Its line now reads "Online weekly with men across Europe, Asia, Australia, and the Americas."
 
-Screenshots: `Claude outputs/ws24/hero/`.
+Screenshots: sent to the coordinator (not kept in the repo, see below).
+
+### Housekeeping, same day (3:41 pm Bali): "Claude outputs/" out of the repo
+
+The repo is public, and the README says GitHub Pages serves `main` as it is, so committed
+screenshots there could be reached at parallaxxlifeco.github.io/parallaxx-transformations/.
+
+- **Live site:** the Cloudflare site does not publish the folder. `build-site.py` copies only
+  the routes, bundles, `assets/`, `covers/`, `audio/` and a few named files into `dist/`, and
+  three of its addresses on www answered 404.
+- **GitHub Pages:** not checked; github.io is blocked from the session that did this.
+- **What changed:** all 61 files in "Claude outputs/" were removed from the repo and the folder
+  is now in `.gitignore`. Keep working screenshots outside the repo.
+- **Still visible:** the files remain in git history (and on GitHub through old commits).
+  Removing them from history would mean rewriting `main`, which was not done.

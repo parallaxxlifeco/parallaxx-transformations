@@ -187,6 +187,31 @@ def analytics_body() -> str:
         '  <button type="button" data-px="denied">Turn it off</button>\n'
         "</div>\n"
         "<script>\n"
+        # First-visit tracking (WS22, 30 Nov 2026): the first page of a visit keeps where
+        # the visit came in (the landing page with its utm_* tags, and the site before it)
+        # in this tab's sessionStorage as px_first. No cookie, nothing sent: the engine's
+        # forms read it and send it with a sign-up. Turn it off removes it. A copy of
+        # firstTouchScript() in parallaxx-engine packages/forms/src/firstTouch.ts.
+        "(function () {\n"
+        "  var K = 'px_first', " + ("ASK = true" if asks else "ASK = false") + ";\n"
+        "  try {\n"
+        "    var choice = null;\n"
+        "    try { choice = localStorage.getItem('px-analytics-consent'); } catch (e) {}\n"
+        "    if (choice === 'denied' || (ASK && choice !== 'granted')) { sessionStorage.removeItem(K); return; }\n"
+        "    if (sessionStorage.getItem(K)) return;\n"
+        "    var bare = function (h) { return String(h).toLowerCase().replace(/^www\\./, ''); };\n"
+        "    var ref = '';\n"
+        "    if (document.referrer) {\n"
+        "      var r = new URL(document.referrer);\n"
+        "      if (bare(r.hostname) !== bare(location.hostname)) ref = document.referrer.split(/[?#]/)[0].slice(0, 300);\n"
+        "    }\n"
+        "    var tags = [];\n"
+        "    new URLSearchParams(location.search).forEach(function (v, k) {\n"
+        "      if (/^utm_(source|medium|campaign|term|content)$/.test(k) && v) tags.push(k + '=' + encodeURIComponent(v.slice(0, 100)));\n"
+        "    });\n"
+        "    sessionStorage.setItem(K, JSON.stringify({ page: (location.origin + location.pathname).slice(0, 300) + (tags.length ? '?' + tags.join('&') : ''), ref: ref }));\n"
+        "  } catch (e) {}\n"
+        "})();\n"
         "(function(){\n"
         # The page the visitor is on, kept for the session so a thank-you page
         # can report which page its form was on (source_page on generate_lead).
@@ -205,6 +230,7 @@ def analytics_body() -> str:
         "      if (!b) return;\n"
         "      var choice = b.getAttribute('data-px');\n"
         "      write(choice);\n"
+        "      if (choice === 'denied') { try { sessionStorage.removeItem('px_first'); } catch (e) {} }\n"
         "      gtag('consent', 'update', {'analytics_storage': choice});\n"
         "      bar.hidden = true;\n"
         "    });\n"

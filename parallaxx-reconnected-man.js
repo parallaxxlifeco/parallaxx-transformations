@@ -212,7 +212,8 @@
 #hero .sub span{margin-bottom:.5em}
 #hero .sub b{color:var(--cream);font-weight:600}
 #hero .btn{margin-top:26px}
-#hero .us-line{margin:10px auto 0;max-width:46ch;font-size:.82rem;line-height:1.5;color:var(--mist)}
+#hero .us-line{margin:10px auto 0;max-width:none;font-size:.82rem;line-height:1.5;color:var(--mist)}
+.us-line .js-us-when{white-space:nowrap}
 .opencard .us-line{margin-top:6px;font-size:.82rem;line-height:1.5}
 #hero .next{margin:20px auto 0;max-width:none;font-family:var(--head);font-size:.66rem;
   font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
@@ -1064,7 +1065,8 @@
 #hero .sub span{margin-bottom:.5em}
 #hero .sub b{color:var(--cream);font-weight:600}
 #hero .btn{margin-top:26px}
-#hero .us-line{margin:10px auto 0;max-width:46ch;font-size:.82rem;line-height:1.5;color:var(--mist)}
+#hero .us-line{margin:10px auto 0;max-width:none;font-size:.82rem;line-height:1.5;color:var(--mist)}
+.us-line .js-us-when{white-space:nowrap}
 .opencard .us-line{margin-top:6px;font-size:.82rem;line-height:1.5}
 #hero .next{margin:20px auto 0;max-width:none;font-family:var(--head);font-size:.66rem;
   font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
@@ -1779,7 +1781,7 @@
     <button class="btn" type="button" data-trm-modal data-r="mid">Come to the open session</button>
     <p class="theme js-theme-block" data-r="far"><span class="theme-lab js-theme-lab" style="display:none">This month</span><span class="js-open-theme">Your Needs for Running on Full</span></p>
     <div class="next" data-r="far">Next open session<span class="sep">&nbsp;&middot;&nbsp;</span><span class="nd"><span class="js-open-date">Wednesday 2 December</span><span class="js-open-tz"> &nbsp;&middot;&nbsp; 08:30 CET</span></span><span class="cnt js-open-count"></span></div>
-    <p class="us-line" data-r="far">Online weekly with men across Europe, Asia and Australia &middot; US time zone session opening soon</p>
+    <p class="us-line" data-r="far"><b>Wednesdays 9pm&nbsp;ET / 8pm&nbsp;CT</b><span class="js-us-when" hidden>&nbsp;&middot;&nbsp;<span class="js-us-date"></span></span></p>
   </div>
   <span class="cue" aria-hidden="true">&#8595;</span>
 </section>
@@ -1962,7 +1964,7 @@
         <div class="free">Free</div>
         <div class="when"><span class="js-open-date">Wednesday 2 December</span><span class="js-open-times">08:30 CET / 15:30 Bali</span></div>
         <div class="where">Online, wherever you are</div>
-        <div class="where us-line">Online weekly with men across Europe, Asia and Australia &middot; US time zone session opening soon</div>
+        <div class="where us-line"><b>Wednesdays 9pm&nbsp;ET / 8pm&nbsp;CT</b><span class="js-us-when" hidden>&nbsp;&middot;&nbsp;<span class="js-us-date"></span></span></div>
         <p class="cnt js-open-count">Registrations open now</p>
         <p class="lede">Come, sit in it, and decide from the session rather than from this page.</p>
       </div>
@@ -2009,7 +2011,7 @@
         <details><summary>Is what I share kept private?</summary><div class="ans">Yes. What you share stays between us. I sometimes draw on a line or a theme from a session in my writing, without anything that could identify you, and I'll always ask you first before using anything that does, like a clip or a testimonial.</div></details>
         <details><summary>Where does it run?</summary><div class="ans">Online, so you can join from wherever you are. Nothing to travel to and nothing to arrange around it.</div></details>
         <details><summary>Do I need to attend every session?</summary><div class="ans">No. Life moves and the men here know it. Come when you can, and know that the men who turn up regularly are the ones who feel it shift.</div></details>
-        <details><summary>When do sessions run?</summary><div class="ans">Wednesdays, 08:30 CET / 15:30 Bali. A US time zone session is opening soon.</div></details>
+        <details><summary>When do sessions run?</summary><div class="ans">Wednesdays, 08:30 CET / 15:30 Bali, and Wednesdays 9pm ET / 8pm CT.</div></details>
         <details><summary>What does the fee include?</summary><div class="ans">Facilitation, hot seat work, resources, and the men you'll meet. It's largely a filter.</div></details>
       </div>
     </div>
@@ -2044,6 +2046,7 @@
 <form class="px-form" data-px-form="rm-open-session" action="https://app.parallaxxtransformations.com/forms/rm-open-session" method="post" accept-charset="utf-8" novalidate>
 <p class="px-title">The Reconnected Man</p>
 <div class="px-intro"><p>A brotherhood for men who are needed, but want more from life.</p><p>Decide what you want. Ask for it. And see what happens.</p><p>Come and sit in on the next open session. There&#39;s no charge, and you decide from your experience inside.</p><p>The short application is here so the fit is right for you and for the group.</p></div>
+<fieldset class="px-field px-field-radio" data-px-param="session" data-px-field="session_choice"><input type="hidden" name="_shown_session_choice" value="1"><legend>Which session time works for you? <span class="px-required" aria-hidden="true">*</span></legend><label class="px-option"><input type="radio" name="session_choice" value="cet" id="px-rm-open-session-session_choice-0" required> <span class="px-option-label" data-px-open-label="Wednesdays 08:30 CET / 15:30 Bali" data-px-closed-label="Wednesdays 08:30 CET / 15:30 Bali · Get notified of the next date">Wednesdays 08:30 CET / 15:30 Bali</span></label><label class="px-option"><input type="radio" name="session_choice" value="us" id="px-rm-open-session-session_choice-1" required> <span class="px-option-label" data-px-open-label="Wednesdays 9pm ET / 8pm CT" data-px-closed-label="Wednesdays 9pm ET / 8pm CT · Get notified of the next date">Wednesdays 9pm ET / 8pm CT</span></label><small class="px-error" id="px-rm-open-session-session_choice-error" data-for="session_choice" hidden></small></fieldset>
 <div class="px-field px-field-textarea"><label for="px-rm-open-session-what_is_calling_you">What is calling you to the brotherhood in this moment? <span class="px-required" aria-hidden="true">*</span></label><textarea id="px-rm-open-session-what_is_calling_you" name="what_is_calling_you" maxlength="5000" required></textarea><small class="px-error" id="px-rm-open-session-what_is_calling_you-error" data-for="what_is_calling_you" hidden></small></div>
 <div class="px-field px-field-textarea"><label for="px-rm-open-session-what_you_still_want">What have you got used to not having, that you secretly still want? <span class="px-required" aria-hidden="true">*</span></label><textarea id="px-rm-open-session-what_you_still_want" name="what_you_still_want" maxlength="5000" required></textarea><small class="px-error" id="px-rm-open-session-what_you_still_want-error" data-for="what_you_still_want" hidden></small></div>
 <div class="px-field px-field-checkbox"><label><input type="checkbox" id="px-rm-open-session-ready_to_drop_the_performance" name="ready_to_drop_the_performance" value="yes"> I’m ready to drop the performance and show up with courage and respect.</label><small class="px-error" id="px-rm-open-session-ready_to_drop_the_performance-error" data-for="ready_to_drop_the_performance" hidden></small></div>
@@ -2281,6 +2284,27 @@
       var blocks = document.querySelectorAll('.js-theme-block');
       for(var b = 0; b < blocks.length; b++){ blocks[b].style.display = 'none'; }
     }
+  })();
+
+  /* ── THE US SESSION DATE · from the engine (WS23, 30 Nov 2026) ──
+     The CET line above stays driven by the page's own date. The US line's
+     date comes from the engine, so it changes when Daniel sets the next US
+     date there. Closed or no date: "Next date coming soon". Address refused
+     or down (a preview deployment, or before the engine has it): the line
+     keeps its time only, and registration still works. */
+  (function(){
+    if(!window.fetch) return;
+    fetch('https://app.parallaxxtransformations.com/forms/rm-open-session/options', { credentials: 'omit' })
+      .then(function(r){ if(!r.ok) throw new Error('options ' + r.status); return r.json(); })
+      .then(function(d){
+        var s = (d && d.fields && d.fields.session_choice) || {};
+        var text = s.us && s.us.open && s.us.date ? s.us.date.replace(/ \d{4}$/, '') : 'Next date coming soon';
+        var els = document.querySelectorAll('.js-us-date');
+        for(var i = 0; i < els.length; i++){ els[i].textContent = text; }
+        var whens = document.querySelectorAll('.js-us-when');
+        for(var w = 0; w < whens.length; w++){ whens[w].hidden = false; }
+      })
+      .catch(function(){ /* leave the page as it was drawn */ });
   })();
 
   /* ── RECOGNITION · the staged load ─────────────────────────── */

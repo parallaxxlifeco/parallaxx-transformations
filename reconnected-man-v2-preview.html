@@ -238,8 +238,7 @@
 .opencard .where.us-line{margin-top:6px}
 @media(max-width:640px){
   #hero .sess-row .sess-reg{display:block;margin-bottom:3px}
-  #hero .sess-row .sep-1,#hero .sess-row .sep-2{display:none}
-  #hero .sess-row .sess-t{display:block;margin-top:3px}
+  #hero .sess-row .sep-1{display:none}
   #hero .sess-row .cnt:not(:empty){display:block;margin-top:3px}
   #hero .sess-row .cnt:not(:empty):before{content:none}
 }
@@ -958,8 +957,8 @@
     <p class="theme js-theme-block" data-r="far"><span class="theme-lab js-theme-lab" style="display:none">This month</span><span class="js-open-theme">Your Needs for Running on Full</span></p>
     <div class="sessions" data-r="far">
       <p class="sess-h">Next open sessions</p>
-      <div class="sess"><p class="sess-row"><span class="sess-reg">Europe / Asia</span><span class="sep sep-1">&nbsp;&middot;&nbsp;</span><span class="js-eu-date">Wednesday 2 December</span><span class="sep sep-2">&nbsp;&middot;&nbsp;</span><span class="sess-t js-eu-time">8:30am Berlin / 3:30pm Bali</span><span class="cnt js-eu-count"></span></p><p class="sess-local js-eu-local"></p></div>
-      <div class="sess"><p class="sess-row"><span class="sess-reg">Americas</span><span class="sep sep-1">&nbsp;&middot;&nbsp;</span><span class="js-us-when" style="display:none"><span class="js-us-date"></span><span class="sep sep-2">&nbsp;&middot;&nbsp;</span></span><span class="sess-t js-us-time">10pm New York / 7pm Los Angeles</span><span class="cnt js-us-count"></span></p><p class="sess-local js-us-local"></p></div>
+      <div class="sess"><p class="sess-row"><span class="sess-reg">Europe / Asia</span><span class="sep sep-1">&nbsp;&middot;&nbsp;</span><span class="js-eu-date">Wed 2 Dec</span><span class="sep sep-2">&nbsp;&middot;&nbsp;</span><span class="sess-t js-eu-time">8:30am Berlin / 3:30pm Bali</span><span class="cnt js-eu-count"></span></p><p class="sess-local js-eu-local"></p></div>
+      <div class="sess"><p class="sess-row"><span class="sess-reg">Americas</span><span class="sep sep-1">&nbsp;&middot;&nbsp;</span><span class="js-us-when" style="display:none"><span class="js-us-date"></span><span class="sep sep-2">&nbsp;&middot;&nbsp;</span></span><span class="sess-t js-us-time">10pm New York / 7pm LA</span><span class="cnt js-us-count"></span></p><p class="sess-local js-us-local"></p></div>
     </div>
     <p class="us-line" data-r="far">Online weekly with men across Europe, Asia and Australia</p>
   </div>
@@ -1143,8 +1142,8 @@
       <div class="opencard">
         <div class="free">Free</div>
         <p class="cnt sess-h">Next open sessions</p>
-        <div class="sess"><div class="when"><span class="sess-reg">Europe / Asia</span><span class="js-eu-date">Wednesday 2 December</span><span class="js-eu-time">8:30am Berlin / 3:30pm Bali</span></div><p class="sess-local js-eu-local"></p><p class="cnt js-eu-count"></p></div>
-        <div class="sess"><div class="when"><span class="sess-reg">Americas</span><span class="js-us-when" style="display:none"><span class="js-us-date"></span></span><span class="js-us-time">10pm New York / 7pm Los Angeles</span></div><p class="sess-local js-us-local"></p><p class="cnt js-us-count"></p></div>
+        <div class="sess"><div class="when"><span class="sess-reg">Europe / Asia</span><span class="js-eu-date">Wed 2 Dec</span><span class="js-eu-time">8:30am Berlin / 3:30pm Bali</span></div><p class="sess-local js-eu-local"></p><p class="cnt js-eu-count"></p></div>
+        <div class="sess"><div class="when"><span class="sess-reg">Americas</span><span class="js-us-when" style="display:none"><span class="js-us-date"></span></span><span class="js-us-time">10pm New York / 7pm LA</span></div><p class="sess-local js-us-local"></p><p class="cnt js-us-count"></p></div>
         <div class="where">Online, wherever you are</div>
         <div class="where us-line">Online weekly with men across Europe, Asia and Australia</div>
         <p class="lede">Come, sit in it, and decide from the session rather than from this page.</p>
@@ -1206,7 +1205,7 @@
   <div class="in narrow centre">
     <p class="ey" data-r="far">Ready?</p>
     <h2 class="mask" id="closeMask"><span>Know what you want, and ask for it in four weeks.</span></h2>
-    <p class="lede" data-r="mid">Next open session <span class="js-open-date" data-fallback="is being confirmed" data-pending="is in {month}">Wednesday 2 December</span>. Free to attend, short application form first.</p>
+    <p class="lede" data-r="mid">Next open session <span class="js-open-date" data-fallback="is being confirmed" data-pending="is in {month}">Wed 2 Dec</span>. Free to attend, short application form first.</p>
     <button class="btn" type="button" data-trm-modal data-r="mid">Register for the open session</button>
     <p class="hand sm" data-r="far" style="margin-top:32px">you're joining a living conversation</p>
 
@@ -1315,7 +1314,7 @@
     var past = days < 0 || src.hasAttribute('data-closed') || (closeAt && Date.now() >= closeAt);
 
     var pretty = new Date(evUTC + 43200000).toLocaleDateString('en-GB', {
-      weekday:'long', day:'numeric', month:'long', timeZone:'UTC'
+      weekday:'short', day:'numeric', month:'short', timeZone:'UTC'
     });
 
     /* Between sessions: the date has gone, so name the next month instead and
@@ -1454,7 +1453,7 @@
                   'august','september','october','november','december'];
     var SESS = {
       eu: { h: 8, mi: 30, zones: ['Europe/Berlin', 'Asia/Makassar'], names: ['Berlin', 'Bali'] },
-      us: { h: 22, mi: 0, zones: ['America/New_York', 'America/Los_Angeles'], names: ['New York', 'Los Angeles'] }
+      us: { h: 22, mi: 0, zones: ['America/New_York', 'America/Los_Angeles'], names: ['New York', 'LA'] }
     };
     function each(sel, fn){ var els = document.querySelectorAll(sel); for(var i = 0; i < els.length; i++) fn(els[i]); }
     function wall(t, tz){
@@ -1471,7 +1470,7 @@
     }
     function hm(dt){
       var h = dt.getHours(), m = dt.getMinutes();
-      return (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? 'am' : 'pm');
+      return (h % 12 || 12) + (m ? ':' + (m < 10 ? '0' : '') + m : '') + (h < 12 ? 'am' : 'pm');
     }
     /* "10pm" / "8:30am" for an instant, on the clock of a time zone. */
     function clock(t, tz){
@@ -1492,7 +1491,7 @@
         return;
       }
       var pretty = new Date(Date.UTC(y, mo, d, 12)).toLocaleDateString('en-GB',
-        { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+        { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
       each(dateEl, function(e){ e.textContent = pretty; });
       var now = new Date();
       var days = Math.round((Date.UTC(y, mo, d) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
@@ -1505,13 +1504,14 @@
            (so they read exactly as the admin set them), else built from startsAt. */
         var lm = label && String(label).match(/^[^\u00b7]*\u00b7\s*[A-Za-z]+days?\s+(.+)$/);
         var tt = lm ? lm[1] : start ? clock(t, c.zones[0]) + ' ' + c.names[0] + ' / ' + clock(t, c.zones[1]) + ' ' + c.names[1] : '';
+        tt = tt.replace(/Los Angeles/g, 'LA');
         if(tt) each('.js-' + key + '-time', function(e){ e.textContent = tt; });
         var mine = new Date(t);
         var myWall = Date.UTC(mine.getFullYear(), mine.getMonth(), mine.getDate(), mine.getHours(), mine.getMinutes());
         var listed = false;
         for(var z = 0; z < c.zones.length; z++){ if(wall(t, c.zones[z]) === myWall) listed = true; }
         if(!listed){
-          loc = 'Your time: ' + mine.toLocaleDateString('en-GB', { weekday: 'long' }) + ' ' + hm(mine);
+          loc = 'Your time: ' + mine.toLocaleDateString('en-GB', { weekday: 'short' }) + ' ' + hm(mine);
         }
       } catch(e){ loc = ''; }
       each(locEl, function(e){ e.textContent = loc; });

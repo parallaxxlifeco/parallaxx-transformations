@@ -78,3 +78,20 @@ form's two option labels were all reworded. The form values (`cet`, `us`) are un
 parallaxx-engine still carries the old option labels. Change them there too, or
 the next paste of the snippet brings the codes back. Engine emails may also still
 use the codes.
+
+### Follow-up, same day (2:11 pm Bali): wired to the engine's session fields (WS23, engine #284)
+
+The engine's options answer now gives each session `open`, `date`, `startsAt`,
+`label` and `closedLabel`.
+
+**Rows on the page:**
+- The date comes from `date`.
+- The clock words come from `label`, taking the part after "Region · Wednesdays ".
+  If `label` is missing, they are built from `startsAt`.
+- The "Your time" line comes from `startsAt`.
+- So a time change set in the engine admin reaches the page with no site edit.
+
+**The form:**
+- The snippet was pulled again from engine main
+  (`packages/forms/snippets/rm-open-session.html`). It matched the page's copy exactly.
+- embed.js now writes `label` / `closedLabel` into the two options itself.

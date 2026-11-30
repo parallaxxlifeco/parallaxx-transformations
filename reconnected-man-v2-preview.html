@@ -1482,7 +1482,7 @@
     }
     /* start: the session's start as an instant, when the engine gives one
        (startsAt). Without it the fixed clock time in SESS is used. */
-    function draw(key, y, mo, d, open, start){
+    function draw(key, y, mo, d, open, start, label){
       var dateEl = '.js-' + key + '-date', cntEl = '.js-' + key + '-count', locEl = '.js-' + key + '-local';
       each('.js-' + key + '-when', function(e){ e.style.display = ''; });
       if(!open){
@@ -1501,10 +1501,11 @@
       var loc = '';
       try {
         var c = SESS[key], t = start || zoned(y, mo, d, c.h, c.mi, c.zones[0]);
-        if(start){
-          var tt = clock(t, c.zones[0]) + ' ' + c.names[0] + ' / ' + clock(t, c.zones[1]) + ' ' + c.names[1];
-          each('.js-' + key + '-time', function(e){ e.textContent = tt; });
-        }
+        /* The row's clock words: the engine's label after "Region · Wednesdays "
+           (so they read exactly as the admin set them), else built from startsAt. */
+        var lm = label && String(label).match(/^[^\u00b7]*\u00b7\s*[A-Za-z]+days?\s+(.+)$/);
+        var tt = lm ? lm[1] : start ? clock(t, c.zones[0]) + ' ' + c.names[0] + ' / ' + clock(t, c.zones[1]) + ' ' + c.names[1] : '';
+        if(tt) each('.js-' + key + '-time', function(e){ e.textContent = tt; });
         var mine = new Date(t);
         var myWall = Date.UTC(mine.getFullYear(), mine.getMonth(), mine.getDate(), mine.getHours(), mine.getMinutes());
         var listed = false;
@@ -1541,7 +1542,7 @@
           var e = s[key === 'eu' ? 'cet' : 'us'];
           var w = e && e.open ? fromWords(e.date) : null;
           var st = e && e.startsAt ? Date.parse(e.startsAt) : NaN;
-          if(w) draw(key, w.y, w.mo, w.d, true, isFinite(st) ? st : 0); else draw(key, 0, 0, 0, false);
+          if(w) draw(key, w.y, w.mo, w.d, true, isFinite(st) ? st : 0, e.label); else draw(key, 0, 0, 0, false);
         });
       })
       .catch(function(){ /* leave the page as it was drawn */ });

@@ -108,3 +108,24 @@ Daniel found the rows long.
   when it repeats a city already named. To remove it, delete the `sess-local`
   paragraphs in the hero and in the card.
 - **Phone:** the date and the city times now share one line.
+
+### Follow-up, same day (2:28–2:31 pm Bali): registration form changes, and LA first
+
+**The form** (the pop-up) is the engine's regenerated `rm-open-session.html` snippet.
+The engine PR is linked from the site PR.
+- **Question:** "Which session are you joining for?", still two tap options.
+- **Answer boxes:** each says "1-2 sentences required" until he types, and needs a full
+  sentence (5+ words). Otherwise "Please write at least one full sentence." shows under
+  the box before anything is sent.
+- **WhatsApp:** a searchable country-code picker with flags beside the number. Its first
+  choice is guessed from the visitor's time zone (Bali +62, New York +1, Berlin +49,
+  London +44). The engine joins the code to the number and drops a leading 0.
+- **Publish order:** only after that engine change is deployed. Before it, the engine
+  ignores the picked country and refuses a number typed without its code.
+
+**LA first:** "7pm LA / 10pm New York", earliest first like Berlin / Bali.
+- The row words come from the engine's label, so they follow it in either order. The
+  page's own fallback text and the FAQ were reordered.
+- When the row is built from `startsAt` (no label), `SESS.first` picks which city leads.
+
+Screenshots: `Claude outputs/ws24/form/`.

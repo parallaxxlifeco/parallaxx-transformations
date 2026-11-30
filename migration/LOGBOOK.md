@@ -103,8 +103,8 @@ Daniel found the rows long.
   the rows, the lede line under the FAQ and the page's own first draw.
 - **"LA" in the rows:** the engine's label says "Los Angeles", and the page shortens
   it when it draws the rows. The form and the FAQ keep the full name.
-- **Short "Your time" line:** e.g. "Your time: Thu 11am", in small grey text. As
-  before, it shows only when the visitor's clock differs from both cities named in
-  that row. The coordinator is confirming with Daniel whether he wants it at all.
-  To remove it, delete the two `sess-local` paragraphs in the hero and in the card.
+- **Short "Your time" line:** e.g. "Your time: Thu 11am", in small grey text.
+  Daniel then asked (2:25 pm) for it on BOTH rows, always, for every visitor, even
+  when it repeats a city already named. To remove it, delete the `sess-local`
+  paragraphs in the hero and in the card.
 - **Phone:** the date and the city times now share one line.

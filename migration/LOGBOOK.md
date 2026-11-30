@@ -17,10 +17,9 @@ answers JSON, not "Not found".
   with `packages/forms/snippets/rm-open-session.html` from the engine, verbatim. It
   adds "Which session time works for you?" (CET / US). To update it later: paste the
   engine's snippet over that same block again and rerun the build.
-- **US line.** Daniel's placeholder from this morning ("Online weekly with men across
-  Europe, Asia and Australia · US time zone session opening soon") is replaced, in the
-  hero and in the open-session card, by **Wednesdays 9pm ET / 8pm CT** · date. The
-  CET line above it is untouched and stays the main one. No new button.
+- **US line.** In the hero and the open-session card, Daniel's line "Online weekly with men across Europe, Asia and Australia" stays (only his "· US time zone session opening soon" is dropped), under it
+  is the US line, **Wednesdays 9pm ET / 8pm CT** · date. The CET line above both is
+  untouched and stays the main one. No new button.
 - **FAQ** "When do sessions run?" now names both times.
 - **US date.** Comes from the engine, not the page: a small script (search
   "THE US SESSION DATE") reads `/forms/rm-open-session/options` and fills `.js-us-date`.

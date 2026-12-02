@@ -22,6 +22,7 @@ import re
 from datetime import date, datetime, timedelta, timezone
 
 import rw_join
+import rm_join
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 
@@ -358,7 +359,17 @@ RW_JOIN = dict(
     bare=True,
 )
 
-PAGES = [TESTIMONIAL_BRIAN, TTL_THANKS, RW_THANKS, RM_THANKS, SUB_THANKS, IDENTITY_THANKS, NOT_FOUND, RW_JOIN]
+# JOINING THE RECONNECTED MAN (2 Dec 2026). The RW join page's twin, for the
+# men. Prices, Stripe links and wording live in rm_join.py.
+RM_JOIN = dict(
+    path="/the-reconnected-man/join",
+    title="Join | The Reconnected Man",
+    desc="Join The Reconnected Man.",
+    custom=rm_join,
+    bare=True,
+)
+
+PAGES = [TESTIMONIAL_BRIAN, TTL_THANKS, RW_THANKS, RM_THANKS, SUB_THANKS, IDENTITY_THANKS, NOT_FOUND, RW_JOIN, RM_JOIN]
 
 LEAD_JS = """<script>
 (function(){

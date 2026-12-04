@@ -215,3 +215,6 @@ open-session registration is live. The line promises that.
 **To swap the episode:** replace `audio/reconnected-man-summary.mp3`, then in the RM source
 update the length and size in `#listen .meta` and `PEAKS` in `listen()` (190 values: short-window
 RMS of the file, scaled 0.16-1), rebuild the bundle.
+- **Same day, 3:22 pm:** Daniel: the line "blends in... looks like an acknowledgement clause". Now a gold
+  pill with a headphones icon (`.lib-note`: `--gold` text, Poppins 600, gold-tinted fill and border,
+  inline SVG icon in the markup, since the RM build refuses `data:` images). Same on both pages.

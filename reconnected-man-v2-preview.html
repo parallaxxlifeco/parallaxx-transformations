@@ -603,9 +603,13 @@
 .player .play:hover{background:rgba(232,198,95,.22); transform:scale(1.06)}
 /* LIBRARY NOTE (4 Dec 2026). One quiet line under the player and under each
    registration button: registering opens the session-audio library. */
-.lib-note{margin:12px auto 0; font-size:.82rem; line-height:1.5; letter-spacing:.01em; color:var(--mist); opacity:.85}
-.listen-more .lib-note{margin:14px 0 0}
-.stay-cta .lib-note{margin:12px 0 0; text-align:left}
+.lib-note{display:flex; align-items:center; gap:8px; width:fit-content; max-width:100%; box-sizing:border-box;
+  margin:14px auto 0; padding:7px 14px 7px 12px; border:1px solid rgba(232,198,95,.45); border-radius:999px;
+  background:rgba(232,198,95,.1); color:var(--gold); font-family:var(--head); font-size:.8rem; font-weight:600;
+  line-height:1.35; letter-spacing:.01em; text-align:left}
+.lib-note svg{flex:none; width:15px; height:15px}
+.listen-more .lib-note{margin:16px 0 0}
+.stay-cta .lib-note{margin:14px 0 0}
 .stay-cta .lib-note + .fine{margin-top:10px}
 .cta-row{margin:30px 0 0;text-align:center}
 .cta-row .fine{margin:14px auto 0;font-size:.9rem;color:var(--slate);max-width:44ch}
@@ -1005,7 +1009,7 @@
       <b>For men who are needed, but want more from life.</b>
     </p>
     <button class="btn" type="button" data-trm-modal data-r="mid">Come to the open session</button>
-    <p class="lib-note" data-r="mid">Get full access to library recordings with registration.</p>
+    <p class="lib-note" data-r="mid"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>Get full access to library recordings with registration.</span></p>
     <p class="us-line hero-line" data-r="far">Online weekly with men across Europe, Asia, Australia, and the Americas. Two open session times available.</p>
     <a class="hero-down js-to-sessions" href="#rm-sessions" data-r="far" aria-label="See the two session times">&#8595;</a>
   </div>
@@ -1173,7 +1177,7 @@
         <span><span id="rm-now">0:00</span> / 18:10 &nbsp;&middot;&nbsp; 5.5 MB</span>
       </div>
     </div>
-    <p class="lib-note">Get full access to library recordings with registration.</p>
+    <p class="lib-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>Get full access to library recordings with registration.</span></p>
     </div>
 
   </div>
@@ -1222,7 +1226,7 @@
         <p class="pricenote">Your membership price never increases while you stay.</p>
         <div class="stay-cta">
           <button class="btn" type="button" data-trm-modal>Register for the open session</button>
-          <p class="lib-note">Get full access to library recordings with registration.</p>
+          <p class="lib-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>Get full access to library recordings with registration.</span></p>
           <p class="fine">The short application first is to ensure a strong mutual fit, for you and for the men already inside.</p>
         </div>
       </div>
@@ -1270,7 +1274,7 @@
     <h2 class="mask" id="closeMask"><span>Know what you want, and ask for it in four weeks.</span></h2>
     <p class="lede" data-r="mid">Next open session <span class="js-open-date" data-fallback="is being confirmed" data-pending="is in {month}">Wed 2 Dec</span>. Free to attend, short application form first.</p>
     <button class="btn" type="button" data-trm-modal data-r="mid">Register for the open session</button>
-    <p class="lib-note" data-r="mid">Get full access to library recordings with registration.</p>
+    <p class="lib-note" data-r="mid"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>Get full access to library recordings with registration.</span></p>
     <p class="hand sm" data-r="far" style="margin-top:32px">you're joining a living conversation</p>
 
   </div>

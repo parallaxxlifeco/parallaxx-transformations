@@ -791,8 +791,12 @@
 .listen-more .lm-h{margin:0 0 14px; color:var(--mist); font-size:1rem}
 /* LIBRARY NOTE (4 Dec 2026). One quiet line under the player and under each
    registration button: registering opens the session-audio library. */
-.lib-note{margin:12px auto 0; font-size:.82rem; line-height:1.5; letter-spacing:.01em; color:var(--mist); opacity:.85}
-.listen-more .lib-note{margin:14px 0 0}
+.lib-note{display:flex; align-items:center; gap:8px; width:fit-content; max-width:100%; box-sizing:border-box;
+  margin:14px auto 0; padding:7px 14px 7px 12px; border:1px solid rgba(232,198,95,.45); border-radius:999px;
+  background:rgba(232,198,95,.1); color:var(--gold); font-family:var(--head); font-size:.8rem; font-weight:600;
+  line-height:1.35; letter-spacing:.01em; text-align:left}
+.lib-note svg{flex:none; width:15px; height:15px}
+.listen-more .lib-note{margin:16px 0 0}
 .cta-row .lib-note + .fine{margin-top:10px}
 /* ═══ 13 · VALUES — standards as held lines ═══ */
 .stds{margin:28px 0 0; border-top:1px solid var(--line-cream)}
@@ -1335,7 +1339,7 @@
     </h1>
     <p class="sub" data-r="near"><span>For the woman everyone comes to, at work and at home,</span><b>who finds it easier to keep going</b><b>than to ask for anything for herself.</b></p>
     <button class="btn" type="button" data-trw-modal data-r="mid">Come To The Open Session</button>
-    <p class="lib-note" data-r="mid">Get full access to library recordings with registration.</p>
+    <p class="lib-note" data-r="mid"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>Get full access to library recordings with registration.</span></p>
     <p class="theme js-theme-block" data-r="far"><span class="theme-lab js-theme-lab" style="display:none">This month</span><span class="js-open-theme">Personal Needs for Giving to Yourself First</span></p>
     <div class="next" data-r="far">Next open session<span class="sep">&nbsp;&middot;&nbsp;</span><span class="nd"><span class="js-open-date">January 2027</span><span class="js-open-tz"> &nbsp;&middot;&nbsp; 08:30 CET</span></span><span class="cnt js-open-count"></span></div>
 </div>
@@ -1479,7 +1483,7 @@
         <span><span id="rw-now">0:00</span> / 10:45 &nbsp;&middot;&nbsp; 5.2 MB</span>
       </div>
     </div>
-    <p class="lib-note">Get full access to library recordings with registration.</p>
+    <p class="lib-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>Get full access to library recordings with registration.</span></p>
     </div>
   </div>
 </section>
@@ -1583,7 +1587,7 @@
     </div>
     <div class="cta-row" data-r="mid">
       <button class="btn" type="button" data-trw-modal>Register For The Open Session</button>
-      <p class="lib-note">Get full access to library recordings with registration.</p>
+      <p class="lib-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>Get full access to library recordings with registration.</span></p>
       <p class="fine">The short application first is to ensure a strong mutual fit, for you and for our community.</p>
     </div>
   </div>
@@ -1626,7 +1630,7 @@
     <h2 data-r="near" class="twoline">Figure out what you want,<span>and ask for it in four weeks.</span></h2>
     <p class="when" data-r="mid">Next open session <span class="js-open-date" data-fallback="is being confirmed" data-pending="is in {month}">is in January 2027</span>. Free to attend, short application form first.</p>
     <button class="btn" type="button" data-trw-modal data-r="mid">Register For The Open Session</button>
-    <p class="lib-note" data-r="mid">Get full access to library recordings with registration.</p>
+    <p class="lib-note" data-r="mid"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>Get full access to library recordings with registration.</span></p>
   </div>
 </section>
 <parallaxx-footer></parallaxx-footer>

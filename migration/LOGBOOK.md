@@ -2,6 +2,24 @@
 
 What was changed on the site, and how to update it later. Newest first.
 
+## 2 Dec 2026 · Reconnected Man FAQ: four standards
+
+Daniel's wording, approved by him.
+
+- **Where:** `reconnected-man-v2-preview.html`, FAQ "What do you ask of me in the sessions?"
+  → `python3 build_bundle_man_v2.py` → `parallaxx-reconnected-man.js`.
+- **Was:** "Three standards we keep together" (Dedication, Punctuality, Raw vulnerability).
+- **Now:** "Four standards we keep together": Punctuality, Curiosity, Make it your space,
+  Your truth is your contribution. Written as "Name: text." like the other FAQ answers and
+  the women's page (his dashes became colons). The closing "And one intention out of every
+  session: your ask..." is unchanged.
+- **Unchanged on purpose:** the "What this isn't" list (Seen, Heard, Witnessed, A higher
+  standard).
+- **Schema:** the FAQPage markup reads the FAQ at build time (`faq_entity()` in
+  `build-site.py`), so it updated itself. Nothing to edit there.
+- **To change it later:** edit that one `<div class="ans">` in the preview HTML and rerun the
+  bundle script.
+
 ## 30 Nov 2026 · WS24 · Reconnected Man US session + first-visit tracking
 
 Both approved by Daniel, both carried over from parallaxx-engine `main`

@@ -568,6 +568,43 @@
   background:var(--gold)}
 .pricenote{margin:26px 0 0;font-size:.95rem;color:var(--slate)}
 .pricenote b{color:var(--gold);font-weight:600}
+/* ═══ LISTEN (ported from the RW page, 4 Dec 2026) — the waveform ═══ */
+.player{
+  margin:24px 0 0; background:var(--card); border:1px solid var(--border);
+  border-radius:3px; padding:22px 24px 24px;
+}
+.player .t{
+  font-family:var(--head); font-size:1rem; font-weight:600; color:var(--cream);
+  margin-bottom:16px;
+}
+#wave{display:block; width:100%; height:76px; cursor:pointer}
+#wave:focus-visible{outline:1px solid rgba(232,198,95,.7); outline-offset:4px}
+.player .play{line-height:1}
+.player.is-playing .play{background:rgba(232,198,95,.24)}
+.player .meta{
+  display:flex; align-items:center; gap:16px; margin-top:14px;
+  font-family:var(--head); font-size:.68rem; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--slate);
+}
+.player .play{
+  width:42px; height:42px; border-radius:50%; flex:none;
+  border:1px solid rgba(232,198,95,.5); background:rgba(232,198,95,.1);
+  color:var(--gold); font-size:.8rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+
+.listen-more{margin:clamp(40px,5vw,60px) 0 0; padding-top:clamp(28px,3.5vw,40px); border-top:1px solid var(--border)}
+.listen-more .lm-h{margin:0 0 14px; color:var(--mist); font-size:1rem}
+.player{transition:border-color .4s ease}
+.player:hover{border-color:rgba(232,198,95,.4)}
+.player .play{transition:background .25s ease, transform .25s var(--ease)}
+.player .play:hover{background:rgba(232,198,95,.22); transform:scale(1.06)}
+/* LIBRARY NOTE (4 Dec 2026). One quiet line under the player and under each
+   registration button: registering opens the session-audio library. */
+.lib-note{margin:12px auto 0; font-size:.82rem; line-height:1.5; letter-spacing:.01em; color:var(--mist); opacity:.85}
+.listen-more .lib-note{margin:14px 0 0}
+.stay-cta .lib-note{margin:12px 0 0; text-align:left}
+.stay-cta .lib-note + .fine{margin-top:10px}
 .cta-row{margin:30px 0 0;text-align:center}
 .cta-row .fine{margin:14px auto 0;font-size:.9rem;color:var(--slate);max-width:44ch}
 
@@ -1461,6 +1498,43 @@
   background:var(--gold)}
 .pricenote{margin:26px 0 0;font-size:.95rem;color:var(--slate)}
 .pricenote b{color:var(--gold);font-weight:600}
+/* ═══ LISTEN (ported from the RW page, 4 Dec 2026) — the waveform ═══ */
+.player{
+  margin:24px 0 0; background:var(--card); border:1px solid var(--border);
+  border-radius:3px; padding:22px 24px 24px;
+}
+.player .t{
+  font-family:var(--head); font-size:1rem; font-weight:600; color:var(--cream);
+  margin-bottom:16px;
+}
+#wave{display:block; width:100%; height:76px; cursor:pointer}
+#wave:focus-visible{outline:1px solid rgba(232,198,95,.7); outline-offset:4px}
+.player .play{line-height:1}
+.player.is-playing .play{background:rgba(232,198,95,.24)}
+.player .meta{
+  display:flex; align-items:center; gap:16px; margin-top:14px;
+  font-family:var(--head); font-size:.68rem; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--slate);
+}
+.player .play{
+  width:42px; height:42px; border-radius:50%; flex:none;
+  border:1px solid rgba(232,198,95,.5); background:rgba(232,198,95,.1);
+  color:var(--gold); font-size:.8rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+
+.listen-more{margin:clamp(40px,5vw,60px) 0 0; padding-top:clamp(28px,3.5vw,40px); border-top:1px solid var(--border)}
+.listen-more .lm-h{margin:0 0 14px; color:var(--mist); font-size:1rem}
+.player{transition:border-color .4s ease}
+.player:hover{border-color:rgba(232,198,95,.4)}
+.player .play{transition:background .25s ease, transform .25s var(--ease)}
+.player .play:hover{background:rgba(232,198,95,.22); transform:scale(1.06)}
+/* LIBRARY NOTE (4 Dec 2026). One quiet line under the player and under each
+   registration button: registering opens the session-audio library. */
+.lib-note{margin:12px auto 0; font-size:.82rem; line-height:1.5; letter-spacing:.01em; color:var(--mist); opacity:.85}
+.listen-more .lib-note{margin:14px 0 0}
+.stay-cta .lib-note{margin:12px 0 0; text-align:left}
+.stay-cta .lib-note + .fine{margin-top:10px}
 .cta-row{margin:30px 0 0;text-align:center}
 .cta-row .fine{margin:14px auto 0;font-size:.9rem;color:var(--slate);max-width:44ch}
 
@@ -1859,6 +1933,7 @@
       <b>For men who are needed, but want more from life.</b>
     </p>
     <button class="btn" type="button" data-trm-modal data-r="mid">Come to the open session</button>
+    <p class="lib-note" data-r="mid">Get full access to library recordings with registration.</p>
     <p class="us-line hero-line" data-r="far">Online weekly with men across Europe, Asia, Australia, and the Americas. Two open session times available.</p>
     <a class="hero-down js-to-sessions" href="#rm-sessions" data-r="far" aria-label="See the two session times">&#8595;</a>
   </div>
@@ -2013,6 +2088,21 @@
       <figure class="reel"><div class="rwrap"><video preload="none" playsinline poster="/assets/img/rm-voice-1-poster.jpg" src="https://video.wixstatic.com/video/111174_59a18a858df34f798fbeb5ae8d5b19b8/1080p/mp4/file.mp4"></video><button class="vplay" type="button" aria-label="Play video"><span class="ring" aria-hidden="true"></span></button><span class="len">1:19</span></div></figure>
       <figure class="reel"><div class="rwrap"><video preload="none" playsinline poster="/assets/img/rm-voice-2-poster.jpg" src="https://video.wixstatic.com/video/111174_a6961c80d0464fbe8437a38fa69071da/720p/mp4/file.mp4"></video><button class="vplay" type="button" aria-label="Play video"><span class="ring" aria-hidden="true"></span></button><span class="len">1:07</span></div></figure>
     </div>
+    <div id="listen" class="listen-more" data-r="mid">
+      <p class="lm-h">Or listen to a summary of a recent session.</p>
+      <div class="player" data-r="mid">
+      <div class="t">The Reconnected Man &mdash; a summary of a recent session</div>
+      <audio id="rm-listen" preload="none" src="/audio/reconnected-man-summary.mp3"></audio>
+      <canvas id="wave" width="1200" height="152" role="slider" tabindex="0"
+              aria-label="Seek through the session summary"
+              aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+      <div class="meta">
+        <button class="play" id="rm-listen-play" type="button" aria-label="Play the session summary">&#9654;</button>
+        <span><span id="rm-now">0:00</span> / 18:10 &nbsp;&middot;&nbsp; 5.5 MB</span>
+      </div>
+    </div>
+    <p class="lib-note">Get full access to library recordings with registration.</p>
+    </div>
 
   </div>
 </section>
@@ -2060,6 +2150,7 @@
         <p class="pricenote">Your membership price never increases while you stay.</p>
         <div class="stay-cta">
           <button class="btn" type="button" data-trm-modal>Register for the open session</button>
+          <p class="lib-note">Get full access to library recordings with registration.</p>
           <p class="fine">The short application first is to ensure a strong mutual fit, for you and for the men already inside.</p>
         </div>
       </div>
@@ -2107,6 +2198,7 @@
     <h2 class="mask" id="closeMask"><span>Know what you want, and ask for it in four weeks.</span></h2>
     <p class="lede" data-r="mid">Next open session <span class="js-open-date" data-fallback="is being confirmed" data-pending="is in {month}">Wed 2 Dec</span>. Free to attend, short application form first.</p>
     <button class="btn" type="button" data-trm-modal data-r="mid">Register for the open session</button>
+    <p class="lib-note" data-r="mid">Get full access to library recordings with registration.</p>
     <p class="hand sm" data-r="far" style="margin-top:32px">you're joining a living conversation</p>
 
   </div>
@@ -2553,6 +2645,112 @@
     setTimeout(function(){
       items.forEach(function(i){ i.classList.add('struck'); }); finish();
     }, 4000);
+  })();
+
+  /* ── 11 · LISTEN · the transport ─────────────────────────────
+     The waveform is the seek surface, not a picture of one. PEAKS are the
+     real thing: short-window RMS taken off audio/reconnected-man-summary.mp3
+     with ffmpeg, 190 bars across 18:10, percentile-scaled so the loud
+     syllables still move at this width instead of averaging into a band.
+
+     preload="none" means the 5.5 MB file is not fetched until he asks for it,
+     which also means duration is NaN until then -- so the total in the meta
+     line is written into the markup and only the elapsed side is live. */
+  (function listen(){
+    var c = document.getElementById('wave'); if(!c) return;
+    var g = c.getContext('2d'); if(!g) return;
+    var a    = document.getElementById('rm-listen');
+    var btn  = document.getElementById('rm-listen-play');
+    var now  = document.getElementById('rm-now');
+    var wrap = document.querySelector('#listen .player');
+
+    var PEAKS = [0.628,0.707,0.808,0.79,0.974,0.783,0.916,0.563,0.644,0.918,0.89,0.895,0.439,0.408,0.463,0.484,0.344,0.563,0.587,0.568,0.696,0.464,0.76,0.579,0.418,0.16,0.694,1,0.618,0.62,0.563,0.641,0.776,0.639,0.721,0.678,0.398,0.872,0.863,0.787,0.471,0.757,0.494,0.927,1,1,0.713,0.568,0.608,0.87,0.646,0.841,0.587,0.504,0.593,0.588,0.724,0.725,0.557,0.6,0.476,0.483,0.346,0.621,0.399,0.596,0.397,0.58,0.87,0.513,0.628,0.579,0.628,0.584,0.541,0.669,0.641,0.666,0.71,0.452,0.737,0.651,0.65,0.79,0.75,0.437,0.61,0.824,0.461,0.338,0.355,0.526,0.221,0.688,0.463,0.49,0.587,0.716,0.519,0.344,0.591,0.677,0.533,1,0.835,0.937,0.693,0.632,0.584,0.874,1,0.931,1,0.918,0.595,0.743,0.445,0.528,0.597,0.717,0.891,0.723,0.523,0.705,0.391,0.567,0.442,0.986,0.554,0.481,0.457,0.815,0.708,0.512,0.52,0.541,0.764,0.685,0.699,0.592,0.441,0.455,0.302,0.469,0.355,0.476,0.382,0.447,0.492,0.564,0.726,0.591,0.696,0.461,0.6,0.449,0.469,0.603,0.664,0.798,0.82,0.719,0.685,0.586,0.547,0.504,0.247,0.402,0.747,0.678,0.665,0.604,0.478,0.633,0.402,0.477,0.38,0.464,0.577,0.705,0.725,0.573,0.638,0.554,0.465,0.625,0.568,0.567,0.749,0.528];
+    var W = c.width, H = c.height, mid = H / 2, n = PEAKS.length, gap = W / n;
+    var bars = [];
+    for(var i = 0; i < n; i++) bars.push(Math.max(3, PEAKS[i] * H * 0.86));
+
+    var grown = 0;      /* 0..1, the arrival draw */
+    var played = 0;     /* 0..1, how far he has listened */
+
+    function paint(){
+      g.clearRect(0, 0, W, H);
+      var lim = Math.floor(n * grown);
+      for(var i = 0; i < lim; i++){
+        g.fillStyle = (i < n * played) ? 'rgba(232,198,95,.85)' : 'rgba(177,191,215,.42)';
+        g.fillRect(i * gap, mid - bars[i] / 2, Math.max(1.5, gap - 2.4), bars[i]);
+      }
+    }
+
+    function fmt(s){
+      if(!isFinite(s) || s < 0) s = 0;
+      var m = Math.floor(s / 60), r = Math.floor(s % 60);
+      return m + ':' + (r < 10 ? '0' : '') + r;
+    }
+    function sync(){
+      var d = a ? a.duration : 0;
+      played = (isFinite(d) && d > 0) ? a.currentTime / d : 0;
+      if(now) now.textContent = fmt(a ? a.currentTime : 0);
+      c.setAttribute('aria-valuenow', String(Math.round(played * 100)));
+      paint();
+    }
+    function toggle(){
+      if(!a) return;
+      if(a.paused){ var pr = a.play(); if(pr && pr.catch) pr.catch(function(){}); }
+      else { a.pause(); }
+    }
+    function seekTo(p){
+      if(!a) return;
+      var d = a.duration;
+      if(!isFinite(d) || d <= 0) return;
+      a.currentTime = (p < 0 ? 0 : (p > 1 ? 1 : p)) * d;
+      sync();
+    }
+
+    if(btn) btn.addEventListener('click', toggle);
+    if(a){
+      a.addEventListener('play', function(){
+        if(wrap) wrap.classList.add('is-playing');
+        if(btn){ btn.innerHTML = '&#10073;&#10073;'; btn.setAttribute('aria-label', 'Pause the session summary'); }
+      });
+      a.addEventListener('pause', function(){
+        if(wrap) wrap.classList.remove('is-playing');
+        if(btn){ btn.innerHTML = '&#9654;'; btn.setAttribute('aria-label', 'Play the session summary'); }
+      });
+      a.addEventListener('ended', function(){
+        if(wrap) wrap.classList.remove('is-playing');
+        if(btn){ btn.innerHTML = '&#9654;'; btn.setAttribute('aria-label', 'Play the session summary'); }
+        a.currentTime = 0; sync();
+      });
+      a.addEventListener('timeupdate', sync);
+      a.addEventListener('loadedmetadata', sync);
+    }
+    c.addEventListener('click', function(e){
+      var r = c.getBoundingClientRect();
+      seekTo((e.clientX - r.left) / r.width);
+    });
+    c.addEventListener('keydown', function(e){
+      if(e.key === ' ' || e.key === 'Enter'){ toggle(); e.preventDefault(); return; }
+      if(!a) return;
+      var d = a.duration; if(!isFinite(d) || d <= 0) return;
+      if(e.key === 'ArrowRight'){ a.currentTime = Math.min(d, a.currentTime + 15); e.preventDefault(); sync(); }
+      else if(e.key === 'ArrowLeft'){ a.currentTime = Math.max(0, a.currentTime - 15); e.preventDefault(); sync(); }
+    });
+
+    if(reduce || noIO){ grown = 1; paint(); return; }
+    paint();
+    var io = obs(function(el){
+      var t0 = null;
+      function step(ts){
+        if(!t0) t0 = ts;
+        grown = Math.min((ts - t0) / 1100, 1);
+        paint();
+        if(grown < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      io.unobserve(el);
+    });
+    io.observe(c);
+    setTimeout(function(){ if(grown < 1){ grown = 1; paint(); } }, 6000);
   })();
 
   /* ── DIFFERENCE · the release is announced ─────────────────── */

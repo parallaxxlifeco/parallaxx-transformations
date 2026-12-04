@@ -185,3 +185,33 @@ screenshots there could be reached at parallaxxlifeco.github.io/parallaxx-transf
   is now in `.gitignore`. Keep working screenshots outside the repo.
 - **Still visible:** the files remain in git history (and on GitHub through old commits).
   Removing them from history would mean rewriting `main`, which was not done.
+
+### 4 Dec 2026 (2:46 pm Bali): library note on both doors, and an RM episode (branch `library-note-and-rm-episode`, NOT merged)
+
+Daniel: add "Get full access to library recordings with registration." under the RW player and
+next to the registration buttons, and give the RM page one public episode built the same way.
+
+**Hold:** do not merge before the engine change that grants the session-audio library on
+open-session registration is live. The line promises that.
+
+**RW page** (`reconnected-woman-v10-preview.html` → `build_bundle_v10.py`):
+- One `<p class="lib-note">` under the player (inside `#listen`) and under each of the three
+  `data-trw-modal` buttons (hero, pricing, close). Style: `.lib-note`, 0.82rem, `--mist` at 85%.
+
+**RM page** (`reconnected-man-v2-preview.html` → `build_bundle_man_v2.py`):
+- The RW player ported as is: same `#listen .listen-more` block, same CSS, same `listen()`
+  transport (ids `rm-listen`, `rm-listen-play`, `rm-now`), placed in `#voices` after the reels,
+  as on the RW page. Same headings: "Or listen to a summary of a recent session."
+- The file: `audio/reconnected-man-summary.mp3` = RM-S13, "Time for Yourself: The Smallest Rep,
+  the Addiction to Productivity, and the Elevator" (Drive "Course Audio - compressed (for the
+  site)", "Why You Use Productivity To Hide.mp3", id 1eTyz0vvheYOSmgOsFWJxghQlOR5AKv02).
+  18:10, 5.5 MB. Served from `/audio/` like the RW file (build-site.py copies `audio/`).
+- The same line under the player and under the three `data-trm-modal` buttons.
+- Why S13: opens on Daniel's own stories (motorbike, truck drivers, elevator), members only as
+  A-D, nothing that matches a named quote on the page. S5 was the runner-up but its member B's
+  acknowledgement is the same words as Jordi's quote on this page, so it would identify him.
+  S16 names a new member in its first two minutes.
+
+**To swap the episode:** replace `audio/reconnected-man-summary.mp3`, then in the RM source
+update the length and size in `#listen .meta` and `PEAKS` in `listen()` (190 values: short-window
+RMS of the file, scaled 0.16-1), rebuild the bundle.

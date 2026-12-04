@@ -218,3 +218,7 @@ RMS of the file, scaled 0.16-1), rebuild the bundle.
 - **Same day, 3:22 pm:** Daniel: the line "blends in... looks like an acknowledgement clause". Now a gold
   pill with a headphones icon (`.lib-note`: `--gold` text, Poppins 600, gold-tinted fill and border,
   inline SVG icon in the markup, since the RM build refuses `data:` images). Same on both pages.
+- **Same day, 3:31 pm:** on a phone the pill wrapped one word onto a second, left-aligned line. Under
+  600px it is now `white-space:nowrap` with the text sized to the screen (`min(.8rem, 2.75vw)`), smaller
+  icon and padding: one centred line from 360px phones up (measured at 360, 390, 430). In the RM
+  offer card and under the player it stays left-aligned, like the text around it.

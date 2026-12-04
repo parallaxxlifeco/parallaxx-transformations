@@ -796,6 +796,11 @@
   background:rgba(232,198,95,.1); color:var(--gold); font-family:var(--head); font-size:.8rem; font-weight:600;
   line-height:1.35; letter-spacing:.01em; text-align:left}
 .lib-note svg{flex:none; width:15px; height:15px}
+/* Phone: always one line, scaled to the screen, centred where the section is centred. */
+@media(max-width:600px){
+  .lib-note{white-space:nowrap; font-size:min(.8rem,2.75vw); gap:6px; padding:6px 11px 6px 10px; text-align:center}
+  .lib-note svg{width:13px; height:13px}
+}
 .listen-more .lib-note{margin:16px 0 0}
 .cta-row .lib-note + .fine{margin-top:10px}
 /* ═══ 13 · VALUES — standards as held lines ═══ */

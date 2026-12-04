@@ -222,3 +222,5 @@ RMS of the file, scaled 0.16-1), rebuild the bundle.
   600px it is now `white-space:nowrap` with the text sized to the screen (`min(.8rem, 2.75vw)`), smaller
   icon and padding: one centred line from 360px phones up (measured at 360, 390, 430). In the RM
   offer card and under the player it stays left-aligned, like the text around it.
+- **Same day, 3:56 pm:** Daniel: take the line out of the hero. Removed from both heroes; it stays under
+  the player, the pricing/offer button and the closing button (3 per page).

@@ -1951,7 +1951,6 @@
       <b>For men who are needed, but want more from life.</b>
     </p>
     <button class="btn" type="button" data-trm-modal data-r="mid">Come to the open session</button>
-    <p class="lib-note" data-r="mid"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>Get full access to library recordings with registration.</span></p>
     <p class="us-line hero-line" data-r="far">Online weekly with men across Europe, Asia, Australia, and the Americas. Two open session times available.</p>
     <a class="hero-down js-to-sessions" href="#rm-sessions" data-r="far" aria-label="See the two session times">&#8595;</a>
   </div>

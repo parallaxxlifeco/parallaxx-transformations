@@ -326,8 +326,11 @@ ROUTES = [
         # containers" and "deep love, true intimacy", none of which are words
         # the page uses. Both lines below are the page's own: the promise band
         # and the offer for desc, the hero sub and the VSL line for og_desc.
+        # WS35, 6 Dec 2026: the last line now points at the sample episode in
+        # #listen. Was: "...facilitated by Daniel Lawson. The first session of
+        # every month is free." (the free session is still in the FAQ schema).
         desc="Decide what you want, ask for it, and see what happens. Weekly online sessions "
-             "for men, facilitated by Daniel Lawson. The first session of every month is free.",
+             "for men with Daniel Lawson. Listen to a recent session before you join.",
         og_title="RECONNECTED MAN | Parallaxx Transformations",
         og_desc="For men who are needed, but want more from life. Decide what you want, ask "
                 "for it, and see what happens — among brothers who hold you to a higher "
@@ -347,9 +350,11 @@ ROUTES = [
         # phrase appears nowhere on it. Both lines below are the page's own
         # words now: the promise from the promise band, the og line from the
         # hero sub.
-        desc="Work out what you want, and ask for it in four weeks, without slowing down or "
-             "doing less. A weekly online circle held by Daniel Lawson. The first session "
-             "of every month is free.",
+        # WS35, 6 Dec 2026: the last line now points at the sample episode in
+        # #listen. Was: "...without slowing down or doing less. A weekly online
+        # circle held by Daniel Lawson. The first session of every month is free."
+        desc="Work out what you want, and ask for it in four weeks. Weekly online sessions "
+             "for women with Daniel Lawson. Listen to a recent session before you join.",
         og_title="RECONNECTED WOMAN | Parallaxx Transformations",
         og_desc="You've competed with men. Led men. Carried men. The masculine is provided, and "
                 "you don't have to, for a change. Work out what you want, and ask for it in "
@@ -712,12 +717,98 @@ PERSON = {
 }
 
 
+# ── SAMPLE EPISODES (WS35, 6 Dec 2026) ─────────────────────────────────
+# Each programme page has a public sample in #listen: a summary of one recent
+# session, played from /audio/. The player is drawn by the bundle and the
+# <audio> tag is stripped from the pre-render (PRERENDER_STRIP_TAGS), so a
+# crawler that does not run JavaScript gets the player's title line and no
+# file. This node names the recording, what it covers, its length and its URL.
+# Markup only: nothing on the page changes.
+#
+# Summaries are written from the session itself (RM: RM-S13 transcript; RW: the
+# summary's own Drive transcript, "Reconnected Woman Summary-.mp4"). No member
+# names. To swap an episode: replace the file in audio/, then update its entry
+# here (name, description, topics, duration, size, date) and rebuild.
+SAMPLE_EPISODES = {
+    "/the-reconnected-man": dict(
+        file="audio/reconnected-man-summary.mp3",
+        name="Why You Use Productivity to Hide: a summary of a recent "
+             "Reconnected Man session",
+        description="A summary of a recent Reconnected Man session with Daniel "
+                    "Lawson. Why busy men hide in productivity, what it covers "
+                    "up, making time for yourself, starting a new practice with "
+                    "the smallest rep, and noticing where your attention goes. "
+                    "Daniel shares the week he spent alone in his room, and the "
+                    "conversations he started in the elevator.",
+        topics=["Addiction to productivity", "Making time for yourself",
+                "Building a habit with the smallest rep", "Where your attention goes",
+                "Connection for men"],
+        duration="PT18M10S",
+        size="5.5 MB",
+        uploaded="2026-12-04",
+    ),
+    "/the-reconnected-woman": dict(
+        file="audio/reconnected-woman-summary.mp3",
+        name="Putting Your Own Needs First: a summary of a recent "
+             "Reconnected Woman session",
+        description="A summary of a recent Reconnected Woman session with Daniel "
+                    "Lawson. How high-achieving women lose touch with their own "
+                    "needs by managing everyone else's, how busyness numbs what "
+                    "you feel, what happens when there is nothing left to fix, "
+                    "the loneliness of setting boundaries, and why "
+                    "self-acknowledgement built on evidence works where "
+                    "affirmations do not.",
+        topics=["Emotional needs", "Caretaking and people-pleasing",
+                "High-achieving women", "Busyness and emotional suppression",
+                "Boundaries", "Self-acknowledgement"],
+        duration="PT10M45S",
+        size="5.2 MB",
+        uploaded="2026-09-07",
+    ),
+}
+
+
+def programme_id(path: str) -> str:
+    return route_url(path) + "#programme"
+
+
+def episode_entity(r: dict):
+    """AudioObject for the page's public sample episode, or None."""
+    ep = SAMPLE_EPISODES.get(r["path"])
+    if not ep:
+        return None
+    if not (REPO / ep["file"]).exists():
+        raise SystemExit("SAMPLE EPISODE: %s is missing for %s"
+                         % (ep["file"], r["path"]))
+    return {
+        "@type": "AudioObject",
+        "@id": route_url(r["path"]) + "#sample-episode",
+        "name": ep["name"],
+        "description": ep["description"],
+        # The programme first, then the topics. Not isPartOf: that takes a
+        # CreativeWork, and the programme is a Service.
+        "about": [{"@id": programme_id(r["path"])}]
+                 + [{"@type": "Thing", "name": t} for t in ep["topics"]],
+        "duration": ep["duration"],
+        "contentUrl": f"{ORIGIN}/{ep['file']}",
+        "encodingFormat": "audio/mpeg",
+        "contentSize": ep["size"],
+        "inLanguage": "en",
+        "isAccessibleForFree": True,
+        "uploadDate": ep["uploaded"],
+        "author": {"@id": PERSON_ID},
+        "publisher": {"@id": ORG_ID},
+        "isPartOf": {"@id": route_url(r["path"]) + "#webpage"},
+    }
+
+
 def page_entity(r: dict):
     """The page-specific node, if the page is more than a plain WebPage."""
     path = r["path"]
     if path in ("/the-reconnected-man", "/the-reconnected-woman"):
         return {
             "@type": "Service",
+            "@id": programme_id(path),
             "name": r["og_title"].split("|")[0].strip(),
             "serviceType": "Group coaching programme",
             "provider": {"@id": ORG_ID},
@@ -843,9 +934,19 @@ def jsonld(r: dict) -> str:
     }]
     graph[-1] = {k: v for k, v in graph[-1].items() if v is not None}
 
+    episode = episode_entity(r)
+    if episode:
+        # The page is about the programme, by Daniel, and carries the sample.
+        graph[-1]["about"] = {"@id": programme_id(r["path"])}
+        graph[-1]["author"] = {"@id": PERSON_ID}
+        graph[-1]["publisher"] = {"@id": ORG_ID}
+        graph[-1]["associatedMedia"] = {"@id": episode["@id"]}
+
     extra = page_entity(r)
     if extra:
         graph.append(extra)
+    if episode:
+        graph.append(episode)
 
     faq = faq_entity(r)
     if faq:

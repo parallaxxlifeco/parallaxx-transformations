@@ -2,6 +2,30 @@
 
 What was changed on the site, and how to update it later. Newest first.
 
+## 6 Dec 2026 · WS35 · Sample episodes: meta descriptions and structured data
+
+Daniel approved a meta description for each programme page, and structured data that
+describes each page's sample episode. No visible change to either page.
+
+- **Where:** `migration/build-site.py`, not Wix. The site is built by that script and served
+  from Cloudflare Pages, so a Wix SEO field would not reach the live page. Review copy:
+  `WIX SEO — Sample episodes.md`. Publishes when merged to `main`.
+- **Meta descriptions:** both `desc` lines in `ROUTES` now end "Listen to a recent session
+  before you join." (RM 150 characters, RW 152). The old lines are in a comment above each.
+  7 Dec: Daniel approved, with RW's opening changed to "Figure out what you want".
+- **Structured data:** new `SAMPLE_EPISODES` table and `episode_entity()`. Each page now has
+  an `AudioObject` (title, summary, topics, length, file URL, size, date, Daniel as author,
+  Parallaxx as publisher, `about` the programme). The `WebPage` is now `about` the programme,
+  with `author`, `publisher` and `associatedMedia`. The `Service` node got an `@id`
+  (`…#programme`).
+- **Summaries from:** RM-S13 transcript (Drive); the RW summary's own transcript on Drive
+  ("Reconnected Woman Summary-.mp4"). No member names.
+- **Checked:** both pages build; only these two pages change; JSON-LD parses; all `@id` links
+  resolve; all types and properties exist on schema.org. Rich Results Test not run (blocked
+  from the session).
+- **To swap an episode:** replace the file in `audio/`, then update its entry in
+  `SAMPLE_EPISODES` (name, description, topics, duration, size, date) and push.
+
 ## 2 Dec 2026 · Reconnected Man FAQ: four standards
 
 Daniel's wording, approved by him.

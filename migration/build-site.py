@@ -353,7 +353,7 @@ ROUTES = [
         # WS35, 6 Dec 2026: the last line now points at the sample episode in
         # #listen. Was: "...without slowing down or doing less. A weekly online
         # circle held by Daniel Lawson. The first session of every month is free."
-        desc="Work out what you want, and ask for it in four weeks. Weekly online sessions "
+        desc="Figure out what you want, and ask for it in four weeks. Weekly online sessions "
              "for women with Daniel Lawson. Listen to a recent session before you join.",
         og_title="RECONNECTED WOMAN | Parallaxx Transformations",
         og_desc="You've competed with men. Led men. Carried men. The masculine is provided, and "

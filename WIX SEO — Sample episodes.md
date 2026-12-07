@@ -32,10 +32,10 @@ Decide what you want, ask for it, and see what happens. Weekly online sessions f
 Was: "Decide what you want, ask for it, and see what happens. Weekly online sessions for men,
 facilitated by Daniel Lawson. The first session of every month is free."
 
-**The Reconnected Woman** (150 characters):
+**The Reconnected Woman** (152 characters):
 
 ```
-Work out what you want, and ask for it in four weeks. Weekly online sessions for women with Daniel Lawson. Listen to a recent session before you join.
+Figure out what you want, and ask for it in four weeks. Weekly online sessions for women with Daniel Lawson. Listen to a recent session before you join.
 ```
 
 Was: "Work out what you want, and ask for it in four weeks, without slowing down or doing less.
@@ -160,7 +160,7 @@ recording as the page's mp3). 10:45, 5.2 MB. Date: when the site file was made, 
       "@id": "https://www.parallaxxtransformations.com/the-reconnected-woman/#webpage",
       "url": "https://www.parallaxxtransformations.com/the-reconnected-woman/",
       "name": "RECONNECTED WOMAN | Parallaxx Transformations",
-      "description": "Work out what you want, and ask for it in four weeks. Weekly online sessions for women with Daniel Lawson. Listen to a recent session before you join.",
+      "description": "Figure out what you want, and ask for it in four weeks. Weekly online sessions for women with Daniel Lawson. Listen to a recent session before you join.",
       "isPartOf": {
         "@id": "https://www.parallaxxtransformations.com/#organization"
       },

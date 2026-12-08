@@ -13,6 +13,8 @@ describes each page's sample episode. No visible change to either page.
 - **Meta descriptions:** both `desc` lines in `ROUTES` now end "Listen to a recent session
   before you join." (RM 150 characters, RW 152). The old lines are in a comment above each.
   7 Dec: Daniel approved, with RW's opening changed to "Figure out what you want".
+- **Merged 7 Dec 2026 (2:10 pm Bali):** PR #6, merge commit `a8eada3` on `main`. Live on the next
+  Pages deploy. Rich Results Test to be run on both pages from Daniel's browser.
 - **Structured data:** new `SAMPLE_EPISODES` table and `episode_entity()`. Each page now has
   an `AudioObject` (title, summary, topics, length, file URL, size, date, Daniel as author,
   Parallaxx as publisher, `about` the programme). The `WebPage` is now `about` the programme,

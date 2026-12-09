@@ -133,6 +133,11 @@
     background:#fff;color:var(--ink, #1F2A3D);outline:none;width:100%}
   .pa-field input:focus{border-color:var(--bronze, #A08A5E);box-shadow:0 0 0 3px rgba(160,138,94,.18)}
   .pa-gate-msg{margin:10px 0 0;font-size:.85rem;color:#B23A12}
+  .pa-sex{margin:14px 0 0}
+  .pa-field select{font:inherit;font-size:16px;padding:12px 40px 12px 14px;border-radius:10px;border:1px solid rgba(160,138,94,.55);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A08A5E' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center;-webkit-appearance:none;appearance:none;color:var(--ink);outline:none;width:100%}
+  .pa-field select:focus{border-color:var(--bronze, #A08A5E);box-shadow:0 0 0 3px rgba(160,138,94,.18)}
+  .pa-field select:invalid{color:#8C8578}
+  .pa-field .pa-help{font-size:.8rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--label, #6B6B6B)}
   .pa-gate .pa-btn{margin-top:16px}
   .pa-gate .pa-fine{text-align:left;margin:12px 0 0}
   @media(max-width:560px){.pa-gate .pa-btn{width:100%}}
@@ -1249,6 +1254,14 @@
             <label class="pa-field"><span>First name</span><input id="pa-g-first" name="first_name" type="text" autocomplete="given-name" required></label>
             <label class="pa-field"><span>Email</span><input id="pa-g-email" name="email" type="email" autocomplete="email" inputmode="email" required></label>
           </div>
+          <label class="pa-field pa-sex"><span>Do you identify as:</span>
+            <select id="pa-g-sex" name="gender" required>
+              <option value="" disabled selected>Select</option>
+              <option value="man">Man</option>
+              <option value="woman">Woman</option>
+            </select>
+            <small class="pa-help">Helps to filter the relevancy of what you receive</small>
+          </label>
           <p class="pa-gate-msg" id="pa-g-msg" role="alert" hidden></p>
           <button class="pa-btn" type="submit" id="pa-see">See your three <span aria-hidden="true">&rarr;</span></button>
           <p class="pa-fine">Free results emailed for your reference.</p>
@@ -2018,8 +2031,13 @@
       const first = fEl.value.trim(), email = eEl.value.trim();
       if (!first) return gateError('Add your first name.', fEl);
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return gateError('That email doesn’t look right.', eEl);
+      /* Daniel, 9 Dec 2026: one required choice, woman or man. The engine tags it. */
+      const gEl = $('pa-g-sex');
+      if (!gEl.value) return gateError('Choose Man or Woman.', gEl);
       $('pa-g-msg').hidden = true;
-      sendLead(leadPayload(first, email));
+      const lead = leadPayload(first, email);
+      lead.gender = gEl.value;
+      sendLead(lead);
       finish();
     });
 

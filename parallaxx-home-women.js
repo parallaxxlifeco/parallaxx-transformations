@@ -1564,6 +1564,11 @@
     background:#fff;color:var(--ink, #1F2A3D);outline:none;width:100%}
   .pa-field input:focus{border-color:var(--bronze, #A08A5E);box-shadow:0 0 0 3px rgba(160,138,94,.18)}
   .pa-gate-msg{margin:10px 0 0;font-size:.85rem;color:#B23A12}
+  .pa-sex{border:0;padding:0;margin:14px 0 0;min-width:0;display:flex;flex-wrap:wrap;gap:10px}
+  .pa-sex legend{padding:0;margin:0 0 6px;width:100%;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze, #A08A5E)}
+  .pa-sex label{flex:1 1 120px;display:flex;align-items:center;gap:8px;padding:12px;line-height:1.25;white-space:nowrap;border:1px solid rgba(160,138,94,.55);border-radius:10px;background:#fff;font-size:16px;color:var(--ink);cursor:pointer;text-align:left}
+  .pa-sex label:has(input:checked){border-color:var(--bronze, #A08A5E);box-shadow:0 0 0 3px rgba(160,138,94,.18)}
+  .pa-sex input{accent-color:#A08A5E;width:18px;height:18px;margin:0;flex:none}
   .pa-gate .pa-btn{margin-top:16px}
   .pa-gate .pa-fine{text-align:left;margin:12px 0 0}
   @media(max-width:560px){.pa-gate .pa-btn{width:100%}}
@@ -3141,6 +3146,11 @@
             <label class="pa-field"><span>First name</span><input id="pa-g-first" name="first_name" type="text" autocomplete="given-name" required></label>
             <label class="pa-field"><span>Email</span><input id="pa-g-email" name="email" type="email" autocomplete="email" inputmode="email" required></label>
           </div>
+          <fieldset class="pa-sex" id="pa-g-sex">
+            <legend>About you</legend>
+            <label><input type="radio" name="gender" value="woman" required> I&rsquo;m a woman</label>
+            <label><input type="radio" name="gender" value="man"> I&rsquo;m a man</label>
+          </fieldset>
           <p class="pa-gate-msg" id="pa-g-msg" role="alert" hidden></p>
           <button class="pa-btn" type="submit" id="pa-see">See your three <span aria-hidden="true">&rarr;</span></button>
           <p class="pa-fine">Free results emailed for your reference.</p>
@@ -4823,8 +4833,13 @@
       const first = fEl.value.trim(), email = eEl.value.trim();
       if (!first) return gateError('Add your first name.', fEl);
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return gateError('That email doesn’t look right.', eEl);
+      /* Daniel, 9 Dec 2026: one required choice, woman or man. The engine tags it. */
+      const gEl = $('pa-g-sex').querySelector('input[name="gender"]:checked');
+      if (!gEl) return gateError('Choose I’m a woman or I’m a man.', $('pa-g-sex').querySelector('input[name="gender"]'));
       $('pa-g-msg').hidden = true;
-      sendLead(leadPayload(first, email));
+      const lead = leadPayload(first, email);
+      lead.gender = gEl.value;
+      sendLead(lead);
       finish();
     });
 

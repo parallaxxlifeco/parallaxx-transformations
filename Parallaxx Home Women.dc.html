@@ -4735,7 +4735,7 @@
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return gateError('That email doesn’t look right.', eEl);
       /* Daniel, 9 Dec 2026: one required choice, woman or man. The engine tags it. */
       const gEl = $('pa-g-sex');
-      if (!gEl.value) return gateError('Choose I’m a woman or I’m a man.', gEl);
+      if (!gEl.value) return gateError('Choose Man or Woman.', gEl);
       $('pa-g-msg').hidden = true;
       const lead = leadPayload(first, email);
       lead.gender = gEl.value;

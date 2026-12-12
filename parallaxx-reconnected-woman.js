@@ -1487,7 +1487,7 @@
         <span><span id="rw-now">0:00</span> / 10:45 &nbsp;&middot;&nbsp; 5.2 MB</span>
       </div>
     </div>
-    <p class="lib-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>Get full access to library recordings with registration.</span></p>
+    <p class="lib-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>Get full access to library recordings with registration, or <a href="https://www.parallaxxtransformations.com/the-reconnected-woman-audio-series" style="color:inherit">get the full audio series free</a>.</span></p>
     </div>
   </div>
 </section>

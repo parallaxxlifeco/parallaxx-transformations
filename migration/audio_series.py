@@ -37,7 +37,7 @@ PAGES = [
         desc=("Podcast style deep dives of our weekly sessions for men with Daniel Lawson. "
               "Listen to an episode now and get the full Reconnected Man audio series free."),
         hero="/assets/img/rm-hero.jpg",
-        lede=("Every week a group of men get together with me to talk about what they want, "
+        lede=("Every week men get together with me to talk about what they want, "
               "and why it's been so much easier to keep providing for everyone than to ask "
               "for it. These episodes are podcast style deep dives of those sessions, with "
               "plenty of value in unpacking what was shared and the patterns behind them. "
@@ -68,7 +68,7 @@ PAGES = [
         desc=("Podcast style deep dives of our weekly sessions for women with Daniel Lawson. "
               "Listen to an episode now and get the full Reconnected Woman audio series free."),
         hero="/assets/img/rw-hero-circle.jpg",
-        lede=("Every week a group of women get together with me to talk about what they want, "
+        lede=("Every week women get together with me to talk about what they want, "
               "and why it keeps ending up at the bottom of the list while everyone else gets "
               "looked after first. These episodes are podcast style deep dives of those "
               "sessions, with plenty of value in unpacking what was shared and the patterns "

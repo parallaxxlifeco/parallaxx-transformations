@@ -9,8 +9,8 @@ without registering for a session. Indexed, in the sitemap.
 
 v2, 13 Dec 2026, mobile first (Daniel: "the mobile is a wall of text"). On a
 phone, in order: the headline and one line, the sample as an episode card with a
-big play button, the form under a single line, then the themes as tiles (each
-opens to its episode titles), two sentences about the sessions, and a closing
+big play button, the form under a single line, then the themes as tiles (a
+timeless question each, no counts or lists to keep up to date), two sentences, and a closing
 button. On a desktop the headline and card sit left, the form right.
 
 The sample is the programme page's public file in /audio/ (SAMPLE_EPISODES in
@@ -47,27 +47,11 @@ PAGES = [
         sample=dict(file="/audio/reconnected-man-summary.mp3",
                     title="Why You Use Productivity to Hide", mins="18 min", secs=1090),
         themes=[
-            ("Needs", "What have you got very good at not needing?", [
-                "Time for Yourself, Stories We Hide Behind, and Dates With No Spark",
-                "Know What You Want and Ask: Curiosity Over Fear, and the Next Chapter",
-                "Filling Your Own Cup: Validation, Closeness, and the Pizza Analogy",
-                "Time for Yourself: The Smallest Rep, the Addiction to Productivity, and the Elevator",
-                "Making Time for What Matters: The Airport Pickup, a Future You Can't Control, and Action Before Identity",
-                "Open Session: What Have You Got Very Good at Not Needing?"]),
-            ("Emotions", "What if the goal is to feel more, rather than better?", [
-                "From Checklist to Felt Experience: How Do You Want to Feel?",
-                "Feel More, Not Better: Grief, the Fear Spiral, and the UPW Debrief",
-                "Noticing the Feeling: Asking for Help, 'I Don't Give a F*', and the Coffee Date"]),
-            ("Self-Acknowledgement", "How comfortable are you receiving?", [
-                "Learning to Receive, Success as Progress, and the Discomfort of Doing Nothing",
-                "Acknowledgements With Intention: Asking From the Heart, the Easiest Excuse, and Living the Dream"]),
-            ("Personal Responsibility", "Would you take your own advice?", [
-                "The First Hot Seats: Good Enough to Start, Delegation, and Comfort",
-                "Take Your Own Advice: Leaving the Business, the Silence, and the Rocks That Never Move",
-                "Owning the Language: The Truth Under the Bullshit, Whose Feedback Counts, and the Sick Days Never Taken",
-                "A Million Bloody Excuses: Asking for Your Birthday, Stopping the Small Game, and the Family Question"]),
-            ("Foundations", "What do you do when your way of relaxing stops working?", [
-                "The Return of the Reconnected Man: Acceptance, Feedback, and the Voice That Goes Quiet"]),
+            ("Needs", "What have you got very good at not needing?"),
+            ("Emotions", "What if the goal is to feel more, rather than better?"),
+            ("Self-Acknowledgement", "How comfortable are you receiving?"),
+            ("Personal Responsibility", "Would you take your own advice?"),
+            ("Foundations", "What do you do when your way of relaxing stops working?"),
         ],
         close="If it resonates, come and join us at the next open session.",
     ),
@@ -89,23 +73,10 @@ PAGES = [
         sample=dict(file="/audio/reconnected-woman-summary.mp3",
                     title="Putting Your Own Needs First", mins="11 min", secs=645),
         themes=[
-            ("Foundations", "When did you last ask for what you want, starting with \"I\"?", [
-                "What Being a Reconnected Woman Means, and the Standards",
-                "Reflections, Receiving and the Five-Minute Shares",
-                "Self-Acknowledgement, Surrender and Saying No",
-                "The Pilot Close, the Hut and the Three-Part Frame"]),
-            ("Self-Recognition", "Who are you intentionally becoming?", [
-                "Who You're Becoming, and Self-Recognition for Unconditional Worth",
-                "The Witness Session: Acknowledgements and Six Minutes Each",
-                "The First Hot Seats: Deservingness and the Raised Voice"]),
-            ("Personal Responsibility", "What are you responsible for that isn't yours?", [
-                "Loop Closure, New Women, and Personal Responsibility Launched",
-                "Responsible for the Response, Not the Outcome",
-                "Five-Minute Shares: Self-Esteem, Unbothered, and the Robotics of Life",
-                "Hot Seats: The Cycle, the Giver, and Unexpressed Expectations"]),
-            ("Personal Needs", "What have you been telling yourself you're fine without?", [
-                "Open Session: What I've Been Telling Myself I'm Fine Without",
-                "Where Needs Go: Strategies, Mirroring and the Three Steps"]),
+            ("Foundations", "When did you last ask for what you want, starting with \"I\"?"),
+            ("Self-Recognition", "Who are you intentionally becoming?"),
+            ("Personal Responsibility", "What are you responsible for that isn't yours?"),
+            ("Personal Needs", "What have you been telling yourself you're fine without?"),
         ],
         close="If it resonates, come and join us at the next open session.",
     ),
@@ -163,17 +134,9 @@ h1 b{color:var(--gold);font-weight:700}
 #themes{padding:56px 0 24px}
 #themes h2,#about h2{font-size:clamp(24px,6vw,34px);font-weight:700;letter-spacing:-.02em}
 .tiles{display:grid;grid-template-columns:1fr;gap:12px;margin:22px 0 0;padding:0;list-style:none}
-.tiles details{background:var(--card);border:1px solid var(--border);border-radius:12px}
-.tiles summary{list-style:none;cursor:pointer;padding:18px 52px 18px 18px;position:relative;min-height:64px}
-.tiles summary::-webkit-details-marker{display:none}
-.tiles summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);
- width:28px;height:28px;border-radius:50%;border:1px solid #2C4369;color:var(--gold);display:grid;place-items:center;font:600 18px/1 var(--head)}
-.tiles details[open] summary::after{content:"\2212"}
-.tiles h3{font-size:1rem;font-weight:700}
-.tiles p{margin:4px 0 0;font-size:.92rem;color:var(--mist)}
-.tiles ol{margin:0;padding:0 18px 16px 38px;font-size:.88rem;color:var(--cream)}
-.tiles ol li{padding:3px 0}
-.tiles .n{display:inline-block;margin-top:8px;font:700 .64rem/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+.tiles li{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 20px 22px;border-left:3px solid var(--gold)}
+.tiles h3{font-size:1.02rem;font-weight:700}
+.tiles p{margin:6px 0 0;font-size:.95rem;color:var(--mist)}
 
 /* about + close */
 #about{padding:40px 0 64px}
@@ -182,13 +145,23 @@ h1 b{color:var(--gold);font-weight:700}
 
 @media(min-width:900px){
  #hero{padding:150px 0 72px}
- #hero .grid{grid-template-columns:1.05fr .95fr;gap:64px;align-items:stretch}
+ #hero .grid{grid-template-columns:1.25fr .75fr;gap:56px;align-items:stretch}
+ h1{font-size:clamp(38px,3.1vw,46px)}
+ #hero .grid>*{min-width:0}
+ h1 span{display:block;white-space:nowrap}
  #hero .lc{display:flex;flex-direction:column}
  #hero .lc .ep{margin-top:auto}
- #hero .lc .line{margin-bottom:28px}
+ #hero .lc .line{margin:16px 0 32px;font-size:1.2rem}
+ .ep{padding:18px;max-width:none}
+ .cover{width:124px;height:124px}
+ .cover span{font-size:.86rem;left:10px;bottom:10px}
+ .ep .t{font-size:1.15rem}
+ .play{width:76px;height:76px}
+ .formbox h2{margin-bottom:12px}
  .formbox{border-top-width:1px;border-top-color:var(--border);box-shadow:inset 0 3px 0 var(--gold)}
  .tiles{grid-template-columns:repeat(2,1fr)}
- .formbox{padding:32px}
+ .tiles li:last-child:nth-child(odd){grid-column:1/-1}
+ .formbox{padding:24px 28px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 """
@@ -221,11 +194,11 @@ def _jsonld(p, origin, org_id, person_id):
          "primaryImageOfPage": origin + p["hero"]},
         {"@type": "PodcastSeries", "@id": series_id, "url": canonical,
          "name": p["name"] + " audio series",
-         "description": ("Podcast style deep dive reviews of the weekly " + p["name"]
+         "description": ("Podcast style deep dive reviews of the weekly " + p["name"][4:]
                          + " sessions with Daniel Lawson."),
          "author": {"@id": person_id}, "publisher": {"@id": org_id},
          "inLanguage": "en", "isAccessibleForFree": True, "image": origin + p["hero"],
-         "about": [{"@type": "Thing", "name": t} for t, _, _ in p["themes"]],
+         "about": [{"@type": "Thing", "name": t} for t, _ in p["themes"]],
          "subjectOf": {"@id": origin + p["programme"] + "/#webpage"},
          "associatedMedia": {
              "@type": "AudioObject", "@id": canonical + "#sample-episode",
@@ -244,12 +217,7 @@ def build(ctx, dist):
     for p in PAGES:
         form = (HERE / "forms" / f"{p['slug']}.html").read_text(encoding="utf-8")
         canonical = ctx["origin"] + p["path"] + "/"
-        total = sum(len(x) for _, _, x in p["themes"])
-        tiles = "".join(
-            f'<li><details><summary><h3>{e(t)}</h3><p>{e(line)}</p>'
-            f'<span class="n">{len(eps)} episode{"s" if len(eps) > 1 else ""}</span></summary>'
-            '<ol>' + "".join(f"<li>{e(x)}</li>" for x in eps) + '</ol></details></li>'
-            for t, line, eps in p["themes"])
+        tiles = "".join(f'<li><h3>{e(t)}</h3><p>{e(line)}</p></li>' for t, line in p["themes"])
         page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -279,7 +247,7 @@ def build(ctx, dist):
 <main>
 <section id="hero"><div class="in"><p class="ey">Free audio series</p></div><div class="in grid">
   <div class="lc">
-    <h1>The <b>Reconnected</b> {e(p['word'])} audio series</h1>
+    <h1><span class="l1">The <b>Reconnected</b> {e(p['word'])}</span> <span class="l2">audio series</span></h1>
     <p class="line">{e(p['line'])}</p>
     <div class="ep">
       <div class="cover" aria-hidden="true"><i>AUDIO</i><span>The <b>Reconnected</b>{e(p['word'])}</span></div>
@@ -299,7 +267,7 @@ def build(ctx, dist):
   </div>
 </div></section>
 <section id="themes"><div class="in">
-  <p class="ey">{total} episodes and growing</p>
+  <p class="ey">The themes</p>
   <h2>What the episodes cover</h2>
   <ul class="tiles">{tiles}</ul>
 </div></section>

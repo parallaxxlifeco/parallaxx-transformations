@@ -49,6 +49,7 @@ from pathlib import Path
 import articles
 import landing
 import podcast
+import audio_series
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -1683,6 +1684,19 @@ def main() -> int:
         DIST)
     print(f"podcast  {podcast_url}" + (f" ({thumbs_missing} thumbnail(s) left on YouTube's CDN)" if thumbs_missing else ""))
 
+    # The two audio-series pages (WS14, 12 Dec 2026). Indexed, in the sitemap.
+    series_urls = audio_series.build(
+        dict(origin=ORIGIN, org_id=ORG_ID, person_id=PERSON_ID,
+             analytics_head=analytics_head(), analytics_body=analytics_body(),
+             dump_schema=lambda graph: (
+                 '<script type="application/ld+json">'
+                 + json.dumps({"@context": "https://schema.org",
+                               "@graph": [ORGANIZATION, PERSON] + graph},
+                              ensure_ascii=False, separators=(",", ":"))
+                 + "</script>")),
+        DIST)
+    print(f"series   {', '.join(series_urls)}")
+
     n_links, left = slash_internal_links()
     if left:
         print(f"ERROR: internal links still one redirect from their page: {left}")
@@ -1700,7 +1714,7 @@ def main() -> int:
         f"  <url><loc>{ORIGIN}{path}</loc>"
         + (f"<lastmod>{lastmod}</lastmod>" if lastmod else "")
         + "<changefreq>weekly</changefreq></url>"
-        for path, lastmod in route_urls + article_urls + [(podcast_url, None)]
+        for path, lastmod in route_urls + article_urls + [(podcast_url, None)] + [(u, None) for u in series_urls]
     )
     (DIST / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n'

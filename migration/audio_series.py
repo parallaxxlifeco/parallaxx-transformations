@@ -5,21 +5,22 @@ audio_series.py -- the two audio-series pages (WS14, Daniel, 12 Dec 2026).
   /the-reconnected-woman-audio-series/
 
 A lead magnet in its own right: the series as a gift, for anyone who wants it,
-without registering for a session. Each page plays the programme page's public
-sample episode (SAMPLE_EPISODES in build-site.py, the same file in /audio/),
-lists the themes from the real episode titles (packages/courses/SESSION-AUDIO.md
-and scripts/session-audio-lib.mjs in parallaxx-engine), and carries the engine's
-form for it (packages/forms/snippets/<slug>.html in parallaxx-engine: first name,
-email, the hidden bot trap). On submit the engine tags the person, adds them to
-the list and sends the claim-link gift email straight away.
+without registering for a session. Indexed, in the sitemap.
 
-Indexed, in the sitemap. JSON-LD: the WebPage, a PodcastSeries for the series,
-the sample as its AudioObject, and the Organization and Person nodes the rest
-of the site uses.
+v2, 13 Dec 2026, mobile first (Daniel: "the mobile is a wall of text"). On a
+phone, in order: the headline and one line, the sample as an episode card with a
+big play button, the form under a single line, then the themes as tiles (each
+opens to its episode titles), two sentences about the sessions, and a closing
+button. On a desktop the headline and card sit left, the form right.
 
-TO CHANGE THE FORM: change content/forms/<slug>.yaml in parallaxx-engine, run
-node packages/forms/scripts/build-snippets.mjs there, and paste the new snippet
-into migration/forms/<slug>.html here.
+The sample is the programme page's public file in /audio/ (SAMPLE_EPISODES in
+build-site.py). Theme lines are the hook questions from the episode summaries,
+and the titles are the real ones (scripts/session-audio-lib.mjs in
+parallaxx-engine). The form is the engine's snippet
+(packages/forms/snippets/<slug>.html in parallaxx-engine: first name, email, the
+hidden bot trap), copied to migration/forms/. To change the form: change
+content/forms/<slug>.yaml there, run node packages/forms/scripts/build-snippets.mjs,
+and paste the new snippet into migration/forms/<slug>.html here.
 """
 
 import html
@@ -33,110 +34,180 @@ PAGES = [
         path="/the-reconnected-man-audio-series",
         programme="/the-reconnected-man",
         name="The Reconnected Man",
+        word="Man",
         title="The Reconnected Man Audio Series: Free Episodes for Men",
         desc=("Podcast style deep dives of our weekly sessions for men with Daniel Lawson. "
               "Listen to an episode now and get the full Reconnected Man audio series free."),
         hero="/assets/img/rm-hero.jpg",
-        lede=("Every week men get together with me to talk about what they want, "
-              "and why it's been so much easier to keep providing for everyone than to ask "
-              "for it. These episodes are podcast style deep dives of those sessions, with "
-              "plenty of value in unpacking what was shared and the patterns behind them. "
-              "The full series is yours to keep."),
-        listen="Put one on in the car or at the gym and start with whichever title catches you.",
-        sample=dict(file="/audio/reconnected-man-summary.mp3", title="Why You Use Productivity to Hide",
-                    mins="18 min", note="What might your productivity be hiding? The smallest rep is how any practice gets built, and this one closes on my elevator story."),
+        line="Podcast style deep dives of our weekly sessions for men. Yours free, to keep.",
+        about=("Every week men get together with me to talk about what they want, and why "
+               "it's been so much easier to keep providing for everyone than to ask for it. "
+               "These episodes unpack what was shared and the patterns behind it, so put one "
+               "on in the car or at the gym and start with whichever title catches you."),
+        sample=dict(file="/audio/reconnected-man-summary.mp3",
+                    title="Why You Use Productivity to Hide", mins="18 min", secs=1090),
         themes=[
-            ("Foundations", ["The Return of the Reconnected Man: Acceptance, Feedback, and the Voice That Goes Quiet"]),
-            ("Needs", ["Time for Yourself: The Smallest Rep, the Addiction to Productivity, and the Elevator",
-                       "What Have You Got Very Good at Not Needing?"]),
-            ("Emotions", ["From Checklist to Felt Experience: How Do You Want to Feel?",
-                          "Feel More, Not Better: Grief, the Fear Spiral, and the UPW Debrief"]),
-            ("Self-Acknowledgement", ["Learning to Receive, Success as Progress, and the Discomfort of Doing Nothing"]),
-            ("Personal Responsibility", ["Take Your Own Advice: Leaving the Business, the Silence, and the Rocks That Never Move",
-                                         "A Million Bloody Excuses: Asking for Your Birthday, Stopping the Small Game, and the Family Question"]),
+            ("Needs", "What have you got very good at not needing?", [
+                "Time for Yourself, Stories We Hide Behind, and Dates With No Spark",
+                "Know What You Want and Ask: Curiosity Over Fear, and the Next Chapter",
+                "Filling Your Own Cup: Validation, Closeness, and the Pizza Analogy",
+                "Time for Yourself: The Smallest Rep, the Addiction to Productivity, and the Elevator",
+                "Making Time for What Matters: The Airport Pickup, a Future You Can't Control, and Action Before Identity",
+                "Open Session: What Have You Got Very Good at Not Needing?"]),
+            ("Emotions", "What if the goal is to feel more, rather than better?", [
+                "From Checklist to Felt Experience: How Do You Want to Feel?",
+                "Feel More, Not Better: Grief, the Fear Spiral, and the UPW Debrief",
+                "Noticing the Feeling: Asking for Help, 'I Don't Give a F*', and the Coffee Date"]),
+            ("Self-Acknowledgement", "How comfortable are you receiving?", [
+                "Learning to Receive, Success as Progress, and the Discomfort of Doing Nothing",
+                "Acknowledgements With Intention: Asking From the Heart, the Easiest Excuse, and Living the Dream"]),
+            ("Personal Responsibility", "Would you take your own advice?", [
+                "The First Hot Seats: Good Enough to Start, Delegation, and Comfort",
+                "Take Your Own Advice: Leaving the Business, the Silence, and the Rocks That Never Move",
+                "Owning the Language: The Truth Under the Bullshit, Whose Feedback Counts, and the Sick Days Never Taken",
+                "A Million Bloody Excuses: Asking for Your Birthday, Stopping the Small Game, and the Family Question"]),
+            ("Foundations", "What do you do when your way of relaxing stops working?", [
+                "The Return of the Reconnected Man: Acceptance, Feedback, and the Voice That Goes Quiet"]),
         ],
-        count="16 episodes",
-        close=("And if it resonates, The Reconnected Man is where we have these conversations "
-               "together, every week."),
+        close="If it resonates, come and join us at the next open session.",
     ),
     dict(
         slug="rw-audio-series",
         path="/the-reconnected-woman-audio-series",
         programme="/the-reconnected-woman",
         name="The Reconnected Woman",
+        word="Woman",
         title="The Reconnected Woman Audio Series: Free Episodes for Women",
         desc=("Podcast style deep dives of our weekly sessions for women with Daniel Lawson. "
               "Listen to an episode now and get the full Reconnected Woman audio series free."),
         hero="/assets/img/rw-hero-circle.jpg",
-        lede=("Every week women get together with me to talk about what they want, "
-              "and why it keeps ending up at the bottom of the list while everyone else gets "
-              "looked after first. These episodes are podcast style deep dives of those "
-              "sessions, with plenty of value in unpacking what was shared and the patterns "
-              "behind them. The full series is yours to keep."),
-        listen="Put one on for a walk or a drive and start with whichever title catches you.",
-        sample=dict(file="/audio/reconnected-woman-summary.mp3", title="Putting Your Own Needs First",
-                    mins="11 min", note="How managing everyone else's needs can leave you out of touch with your own, and why acknowledgement built on evidence works where affirmations don't."),
+        line="Podcast style deep dives of our weekly sessions for women. Yours free, to keep.",
+        about=("Every week women get together with me to talk about what they want, and why "
+               "it keeps ending up at the bottom of the list while everyone else gets looked "
+               "after first. These episodes unpack what was shared and the patterns behind it, "
+               "so put one on for a walk or a drive and start with whichever title catches you."),
+        sample=dict(file="/audio/reconnected-woman-summary.mp3",
+                    title="Putting Your Own Needs First", mins="11 min", secs=645),
         themes=[
-            ("Foundations", ["What Being a Reconnected Woman Means, and the Standards",
-                             "Self-Acknowledgement, Surrender and Saying No"]),
-            ("Self-Recognition", ["Who You're Becoming, and Self-Recognition for Unconditional Worth",
-                                  "The First Hot Seats: Deservingness and the Raised Voice"]),
-            ("Personal Responsibility", ["Responsible for the Response, Not the Outcome",
-                                         "Hot Seats: The Cycle, the Giver, and Unexpressed Expectations"]),
-            ("Personal Needs", ["Open Session: What I've Been Telling Myself I'm Fine Without",
-                                "Where Needs Go: Strategies, Mirroring and the Three Steps"]),
+            ("Foundations", "When did you last ask for what you want, starting with \"I\"?", [
+                "What Being a Reconnected Woman Means, and the Standards",
+                "Reflections, Receiving and the Five-Minute Shares",
+                "Self-Acknowledgement, Surrender and Saying No",
+                "The Pilot Close, the Hut and the Three-Part Frame"]),
+            ("Self-Recognition", "Who are you intentionally becoming?", [
+                "Who You're Becoming, and Self-Recognition for Unconditional Worth",
+                "The Witness Session: Acknowledgements and Six Minutes Each",
+                "The First Hot Seats: Deservingness and the Raised Voice"]),
+            ("Personal Responsibility", "What are you responsible for that isn't yours?", [
+                "Loop Closure, New Women, and Personal Responsibility Launched",
+                "Responsible for the Response, Not the Outcome",
+                "Five-Minute Shares: Self-Esteem, Unbothered, and the Robotics of Life",
+                "Hot Seats: The Cycle, the Giver, and Unexpressed Expectations"]),
+            ("Personal Needs", "What have you been telling yourself you're fine without?", [
+                "Open Session: What I've Been Telling Myself I'm Fine Without",
+                "Where Needs Go: Strategies, Mirroring and the Three Steps"]),
         ],
-        count="13 episodes",
-        close=("And if it resonates, The Reconnected Woman is where we have these conversations "
-               "together, every week."),
+        close="If it resonates, come and join us at the next open session.",
     ),
 ]
 
 CSS = r"""
 :root{--navy:#04122A;--black:#061938;--card:#0A1D3C;--border:#1B2C46;--cream:#F1ECE1;
- --coral:#FF501F;--coral-lift:#FF6A3D;--gold:#E8C65F;--mist:#B1BFD7;--slate:#7C89A3;
+ --coral:#FF501F;--coral-lift:#FF6A3D;--gold:#E8C65F;--mist:#B1BFD7;--slate:#8794AD;
  --head:'Poppins',system-ui,-apple-system,sans-serif;--body:'Montserrat',system-ui,-apple-system,sans-serif;
- --gut:clamp(16px,4vw,52px)}
+ --gut:clamp(20px,5vw,52px)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--navy);color:var(--mist)}
-body{font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased}
-.as-sec{padding:clamp(48px,6vw,88px) var(--gut)}
-.as-in{max-width:1120px;margin:0 auto}
-.ey{font:800 .66rem/1 var(--head);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+body{font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--head);margin:0;color:var(--cream);text-wrap:balance}
-h2{font-size:clamp(26px,3.2vw,38px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
 a{color:var(--cream)}
-#as-hero{padding-top:clamp(110px,12vw,150px);position:relative;overflow:hidden;
- background:radial-gradient(120% 90% at 30% 10%,#0A2148 0%,#061938 46%,#030C1E 100%)}
-#as-hero .bg{position:absolute;inset:0;background-size:cover;background-position:center 30%;opacity:.22}
-#as-hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061938 30%,rgba(6,25,56,.4))}
-#as-hero .grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px);align-items:start}
-#as-hero h1{font-size:clamp(38px,5.6vw,66px);font-weight:700;line-height:1.02;letter-spacing:-.03em}
-#as-hero h1 small{display:block;font-size:.32em;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);margin-bottom:10px}
-#as-hero h1 b{color:var(--gold);font-weight:700}
-#as-hero h1 i{display:block;font-style:normal;font-size:.5em;font-weight:500;color:var(--cream);letter-spacing:-.01em;margin-top:8px}
-.lede{font-size:clamp(16px,1.45vw,18px);line-height:1.65;margin:22px 0 0;max-width:52ch}
-.player{margin-top:28px;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:18px 18px 14px}
-.player .t{font:600 1.02rem/1.35 var(--head);color:var(--cream);margin:0}
-.player .m{font-size:.8rem;color:var(--slate);margin:2px 0 12px;letter-spacing:.04em}
-.player audio{width:100%;display:block}
-.player .n{font-size:.88rem;margin:12px 0 0}
-.formbox{background:var(--black);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:6px;padding:clamp(22px,3vw,34px)}
-.formbox h2{font-size:clamp(22px,2.4vw,28px)}
-.formbox p.s{margin:10px 0 18px;font-size:.95rem}
-.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:26px;padding:0;list-style:none}
-.themes li{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:18px 20px}
-.themes h3{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.themes ul{margin:0;padding:0 0 0 18px}
-.themes ul li{background:none;border:0;padding:0 0 6px;font-size:.92rem;color:var(--cream)}
-.intro2{max-width:62ch;margin-top:12px}
-#as-close{background:#030C1E;text-align:left}
-#as-close p{max-width:60ch}
-.btn{display:inline-flex;align-items:center;gap:10px;font:700 .76rem/1 var(--head);letter-spacing:.13em;
- text-transform:uppercase;text-decoration:none;background:var(--coral);color:#fff;padding:16px 26px;border-radius:2px}
+.in{max-width:1120px;margin:0 auto;padding:0 var(--gut)}
+.ey{font:800 .68rem/1 var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;font:700 .8rem/1 var(--head);
+ letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:var(--coral);color:#fff;padding:0 28px;border-radius:4px}
 .btn:hover,.btn:focus-visible{background:var(--coral-lift)}
-@media(max-width:900px){#as-hero .grid{grid-template-columns:1fr}}
+
+/* hero: headline, line, card | form */
+#hero{padding:104px 0 40px;background:radial-gradient(120% 80% at 20% 0%,#0A2148 0%,#061938 50%,#04122A 100%)}
+#hero .grid{display:grid;grid-template-columns:1fr;gap:28px}
+h1{font-size:clamp(34px,9vw,60px);font-weight:700;line-height:1.04;letter-spacing:-.03em}
+h1 b{color:var(--gold);font-weight:700}
+.line{font-size:1.05rem;margin:12px 0 0;color:var(--mist);max-width:34ch}
+
+/* the episode card */
+.ep{margin-top:24px;display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--border);
+ border-radius:14px;padding:14px;max-width:520px}
+.cover{flex:none;width:96px;height:96px;border-radius:10px;position:relative;overflow:hidden;
+ background:linear-gradient(150deg,#0D2A5C 0%,#061938 70%);border:1px solid #23395E}
+.cover span{position:absolute;left:8px;right:4px;bottom:8px;font:700 .7rem/1.08 var(--head);color:var(--cream);letter-spacing:-.01em}
+.cover span b{display:block;color:var(--gold)}
+.cover i{position:absolute;top:8px;left:9px;font:800 .5rem/1 var(--head);letter-spacing:.18em;color:var(--gold);font-style:normal}
+.ep .tx{flex:1;min-width:0}
+.ep .k{font:800 .62rem/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.ep .t{font:600 1.02rem/1.3 var(--head);color:var(--cream);margin:0}
+.ep .m{font-size:.82rem;color:var(--slate);margin:4px 0 0}
+.ep .bar{height:4px;background:#1E3354;border-radius:2px;margin-top:8px;overflow:hidden}
+.ep .bar i{display:block;height:100%;width:0;background:var(--gold)}
+.play{flex:none;width:64px;height:64px;border-radius:50%;border:0;background:var(--coral);color:#fff;cursor:pointer;
+ display:grid;place-items:center;box-shadow:0 6px 20px rgba(255,80,31,.35)}
+.play:hover,.play:focus-visible{background:var(--coral-lift)}
+.play:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.play svg{width:24px;height:24px;fill:#fff}
+.play .pa{display:none}.play.on .pa{display:block}.play.on .pl{display:none}
+
+/* form */
+.formbox{background:var(--black);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:14px;padding:24px 20px}
+.formbox h2{font-size:1.4rem;font-weight:700;margin:0 0 16px}
+
+/* themes */
+#themes{padding:56px 0 24px}
+#themes h2,#about h2{font-size:clamp(24px,6vw,34px);font-weight:700;letter-spacing:-.02em}
+.tiles{display:grid;grid-template-columns:1fr;gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.tiles details{background:var(--card);border:1px solid var(--border);border-radius:12px}
+.tiles summary{list-style:none;cursor:pointer;padding:18px 52px 18px 18px;position:relative;min-height:64px}
+.tiles summary::-webkit-details-marker{display:none}
+.tiles summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);
+ width:28px;height:28px;border-radius:50%;border:1px solid #2C4369;color:var(--gold);display:grid;place-items:center;font:600 18px/1 var(--head)}
+.tiles details[open] summary::after{content:"\2212"}
+.tiles h3{font-size:1rem;font-weight:700}
+.tiles p{margin:4px 0 0;font-size:.92rem;color:var(--mist)}
+.tiles ol{margin:0;padding:0 18px 16px 38px;font-size:.88rem;color:var(--cream)}
+.tiles ol li{padding:3px 0}
+.tiles .n{display:inline-block;margin-top:8px;font:700 .64rem/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+
+/* about + close */
+#about{padding:40px 0 64px}
+#about p{max-width:58ch;margin:14px 0 26px}
+#about .btn{margin-top:4px}
+
+@media(min-width:900px){
+ #hero{padding:150px 0 72px}
+ #hero .grid{grid-template-columns:1.05fr .95fr;gap:64px;align-items:stretch}
+ #hero .lc{display:flex;flex-direction:column}
+ #hero .lc .ep{margin-top:auto}
+ #hero .lc .line{margin-bottom:28px}
+ .formbox{border-top-width:1px;border-top-color:var(--border);box-shadow:inset 0 3px 0 var(--gold)}
+ .tiles{grid-template-columns:repeat(2,1fr)}
+ .formbox{padding:32px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 """
+
+JS = r"""
+(function(){
+  var a=document.getElementById('as-audio'), b=document.getElementById('as-play'), bar=document.getElementById('as-bar'), m=document.getElementById('as-meta'), base=m.textContent;
+  function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+  b.addEventListener('click',function(){ if(a.paused){a.play();}else{a.pause();} });
+  a.addEventListener('play',function(){b.classList.add('on');b.setAttribute('aria-label','Pause the sample episode');
+    try{ if(window.gtag) gtag('event','audio_play',{page:location.pathname}); }catch(e){} });
+  a.addEventListener('pause',function(){b.classList.remove('on');b.setAttribute('aria-label','Play the sample episode');});
+  a.addEventListener('timeupdate',function(){ if(a.duration){bar.style.width=(a.currentTime/a.duration*100)+'%'; m.textContent=fmt(a.currentTime)+' / '+fmt(a.duration);} });
+  a.addEventListener('ended',function(){m.textContent=base;});
+})();
+"""
+
+PLAY = ('<svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>'
+        '<svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>')
 
 
 def _jsonld(p, origin, org_id, person_id):
@@ -154,11 +225,12 @@ def _jsonld(p, origin, org_id, person_id):
                          + " sessions with Daniel Lawson."),
          "author": {"@id": person_id}, "publisher": {"@id": org_id},
          "inLanguage": "en", "isAccessibleForFree": True, "image": origin + p["hero"],
-         "about": [{"@type": "Thing", "name": t} for t, _ in p["themes"]],
+         "about": [{"@type": "Thing", "name": t} for t, _, _ in p["themes"]],
          "subjectOf": {"@id": origin + p["programme"] + "/#webpage"},
          "associatedMedia": {
              "@type": "AudioObject", "@id": canonical + "#sample-episode",
-             "name": p["sample"]["title"], "description": p["sample"]["note"],
+             "name": p["sample"]["title"],
+             "duration": "PT%dM%dS" % divmod(p["sample"]["secs"], 60),
              "contentUrl": origin + p["sample"]["file"], "encodingFormat": "audio/mpeg",
              "inLanguage": "en", "isAccessibleForFree": True,
              "author": {"@id": person_id}, "publisher": {"@id": org_id}}},
@@ -172,10 +244,12 @@ def build(ctx, dist):
     for p in PAGES:
         form = (HERE / "forms" / f"{p['slug']}.html").read_text(encoding="utf-8")
         canonical = ctx["origin"] + p["path"] + "/"
-        first, rest = p["name"].split(" ", 1)[1].split(" ", 1)  # "Reconnected", "Man"
-        themes = "".join(
-            f'<li><h3>{e(t)}</h3><ul>' + "".join(f"<li>{e(x)}</li>" for x in eps) + "</ul></li>"
-            for t, eps in p["themes"])
+        total = sum(len(x) for _, _, x in p["themes"])
+        tiles = "".join(
+            f'<li><details><summary><h3>{e(t)}</h3><p>{e(line)}</p>'
+            f'<span class="n">{len(eps)} episode{"s" if len(eps) > 1 else ""}</span></summary>'
+            '<ol>' + "".join(f"<li>{e(x)}</li>" for x in eps) + '</ol></details></li>'
+            for t, line, eps in p["themes"])
         page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -203,31 +277,34 @@ def build(ctx, dist):
 <body>
 <parallaxx-nav></parallaxx-nav>
 <main>
-<section class="as-sec" id="as-hero"><div class="bg" style="background-image:url('{p['hero']}')"></div><div class="as-in grid">
-  <div>
-    <p class="ey">Free audio series</p>
-    <h1><small>The</small><b>{e(first)}</b> {e(rest)}<i>The audio series</i></h1>
-    <p class="lede">{e(p['lede'])}</p>
-    <div class="player">
-      <p class="t">{e(p['sample']['title'])}</p>
-      <p class="m">Sample episode · {e(p['sample']['mins'])}</p>
-      <audio controls preload="none" src="{p['sample']['file']}"></audio>
-      <p class="n">{e(p['sample']['note'])}</p>
+<section id="hero"><div class="in"><p class="ey">Free audio series</p></div><div class="in grid">
+  <div class="lc">
+    <h1>The <b>Reconnected</b> {e(p['word'])} audio series</h1>
+    <p class="line">{e(p['line'])}</p>
+    <div class="ep">
+      <div class="cover" aria-hidden="true"><i>AUDIO</i><span>The <b>Reconnected</b>{e(p['word'])}</span></div>
+      <div class="tx">
+        <p class="k">Listen now</p>
+        <p class="t">{e(p['sample']['title'])}</p>
+        <p class="m" id="as-meta">Sample episode · {e(p['sample']['mins'])}</p>
+        <div class="bar"><i id="as-bar"></i></div>
+      </div>
+      <button class="play" id="as-play" type="button" aria-label="Play the sample episode">{PLAY}</button>
+      <audio id="as-audio" preload="none" src="{p['sample']['file']}"></audio>
     </div>
   </div>
   <div class="formbox" id="get-the-series">
-    <h2>Get the full series</h2>
-    <p class="s">Pop your name and email in and I'll send you a link that takes you straight in. {e(p['listen'])}</p>
+    <h2>Get the full series free</h2>
     {form}
   </div>
 </div></section>
-<section class="as-sec" id="as-themes"><div class="as-in">
-  <p class="ey">{e(p['count'])} and growing</p>
+<section id="themes"><div class="in">
+  <p class="ey">{total} episodes and growing</p>
   <h2>What the episodes cover</h2>
-  <p class="intro2">There's a range of topics to choose from, with new themes being added each week. A few of the titles:</p>
-  <ul class="themes">{themes}</ul>
+  <ul class="tiles">{tiles}</ul>
 </div></section>
-<section class="as-sec" id="as-close"><div class="as-in">
+<section id="about"><div class="in">
+  <p>{e(p['about'])}</p>
   <p>{e(p['close'])} <a href="{p['programme']}/">Check it out</a>.</p>
   <a class="btn" href="#get-the-series">Send me the series</a>
 </div></section>
@@ -235,6 +312,7 @@ def build(ctx, dist):
 <parallaxx-footer></parallaxx-footer>
 <script src="/parallaxx-nav.js"></script>
 <script src="/parallaxx-footer.js"></script>
+<script>{JS}</script>
 {ctx['analytics_body']}
 </body>
 </html>

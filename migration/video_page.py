@@ -30,7 +30,6 @@ YOUTUBE_ID = ""  # e.g. "dQw4w9WgXcQ" -- empty shows the placeholder
 
 PLACEHOLDER = "The video is in the edit and will be here very soon."
 
-SUB = "It's about 18 minutes. Grab a pen and some paper before you start."
 
 DOORS = {
     "M": dict(
@@ -59,7 +58,7 @@ def check(live: bool) -> list:
 
 CSS = """
 .vp{width:100%;max-width:820px;text-align:center}
-.vp h1{margin:0 0 12px;font:500 clamp(1.55rem,4.2vw,2.4rem)/1.22 'Poppins',system-ui,sans-serif;
+.vp h1{margin:0 0 26px;font:500 clamp(1.55rem,4.2vw,2.4rem)/1.22 'Poppins',system-ui,sans-serif;
  letter-spacing:-.01em;color:var(--cream);text-wrap:balance}
 .vp .sub{margin:0 auto 26px;max-width:46ch;color:var(--mist);font-size:1.02rem}
 .vp .vid iframe{display:block;width:100%;height:100%;border:0}
@@ -85,7 +84,6 @@ def inner(e) -> str:
     m, w = DOORS["M"], DOORS["W"]
     return f"""  <div class="vp" data-door="">
     <h1 class="js-h" data-m="{e(m['heading'])}" data-w="{e(w['heading'])}">{e(BOTH_HEADING)}</h1>
-    <p class="sub">{e(SUB)}</p>
     <div class="vid">{_frame(e)}</div>
     <div class="cta">
       <div class="one">

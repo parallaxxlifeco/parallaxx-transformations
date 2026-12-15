@@ -376,7 +376,7 @@ RM_JOIN = dict(
 VIDEO = dict(
     path="/video",
     title="Why we stop asking for what we want | Daniel Lawson",
-    desc="A video by Daniel Lawson. About 18 minutes, grab a pen.",
+    desc="A video by Daniel Lawson.",
     custom=video_page,
     # Nothing on the page leads away except the register button (like the join pages).
     bare=True,

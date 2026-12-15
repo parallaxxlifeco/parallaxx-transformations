@@ -26,7 +26,7 @@ Wording: the headings are the openers' own topic lines, so the page answers the
 message that sent them here. Daniel's words; change them here only.
 """
 
-YOUTUBE_ID = ""  # e.g. "dQw4w9WgXcQ" -- empty shows the placeholder
+YOUTUBE_ID = "q3Vfat_Q42M"  # https://youtu.be/q3Vfat_Q42M (15 Dec 2026). Empty shows the placeholder
 
 PLACEHOLDER = "The video is in the edit and will be here very soon."
 
@@ -35,7 +35,11 @@ PLACEHOLDER = "The video is in the edit and will be here very soon."
 # "So once a month I run a free live session". A browser that has reached it once
 # keeps the button (localStorage px-video-reveal), so nobody re-watches to register.
 # PLACEHOLDER VALUE until the edit is uploaded: set it to the exact second then.
-REVEAL_AT = 960  # 16:00, placeholder
+REVEAL_AT = 0  # exact second of the invitation; 0 = use REVEAL_FRACTION instead
+# Until the exact second is set: the invitation starts 94% of the way through the
+# script's words, so the button shows at 92% of the video's length (a little early
+# rather than late). Setting REVEAL_AT to a second overrides this.
+REVEAL_FRACTION = 0.92
 WAIT_NOTE = "Your invitation to the live session is at the end."
 
 # How far people watch, per opener version: GA4 event video_progress
@@ -132,7 +136,7 @@ def script() -> str:
     var go = box.querySelector('.js-go');
     if (go) go.href = go.getAttribute('data-' + door) + '?""" + UTM + """' + encodeURIComponent(v);
   }
-  var REVEAL = """ + str(int(REVEAL_AT)) + """, KEY = 'px-video-reveal';
+  var REVEAL = """ + str(int(REVEAL_AT)) + """, FRAC = """ + str(REVEAL_FRACTION) + """, KEY = 'px-video-reveal';
   function ga(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {} }
   function reveal(why) {
     if (!box.classList.contains('locked')) return;
@@ -148,7 +152,7 @@ def script() -> str:
   function tick(p) {
     var t = 0, d = 0;
     try { t = p.getCurrentTime() || 0; d = p.getDuration() || 0; } catch (e) { return; }
-    if (t >= REVEAL) reveal('time');
+    if (REVEAL > 0 ? t >= REVEAL : (d > 0 && t / d >= FRAC)) reveal('time');
     if (d > 0) for (var i = 0; i < marks.length; i++) {
       if (!sent[marks[i]] && t / d * 100 >= marks[i]) { sent[marks[i]] = 1; ga('video_progress', {version: v || 'none', percent: marks[i]}); }
     }

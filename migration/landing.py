@@ -23,6 +23,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import rw_join
 import rm_join
+import video_page
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 
@@ -369,7 +370,19 @@ RM_JOIN = dict(
     bare=True,
 )
 
-PAGES = [TESTIMONIAL_BRIAN, TTL_THANKS, RW_THANKS, RM_THANKS, SUB_THANKS, IDENTITY_THANKS, NOT_FOUND, RW_JOIN, RM_JOIN]
+# THE VIDEO THE LINKEDIN OPENERS SEND PEOPLE TO (15 Dec 2026). The version in
+# the link (?v=MA, WB, LWA...) picks the door and is passed on to the register
+# button as utm tags. The video id and the wording live in video_page.py.
+VIDEO = dict(
+    path="/video",
+    title="Why we stop asking for what we want | Daniel Lawson",
+    desc="A video by Daniel Lawson. About 18 minutes, grab a pen.",
+    custom=video_page,
+    # Nothing on the page leads away except the register button (like the join pages).
+    bare=True,
+)
+
+PAGES = [VIDEO, TESTIMONIAL_BRIAN, TTL_THANKS, RW_THANKS, RM_THANKS, SUB_THANKS, IDENTITY_THANKS, NOT_FOUND, RW_JOIN, RM_JOIN]
 
 LEAD_JS = """<script>
 (function(){

@@ -30,6 +30,18 @@ YOUTUBE_ID = ""  # e.g. "dQw4w9WgXcQ" -- empty shows the placeholder
 
 PLACEHOLDER = "The video is in the edit and will be here very soon."
 
+# THE BUTTON WAITS FOR THE INVITATION (Daniel, 15 Dec 2026). The register button
+# stays hidden until the video reaches REVEAL_AT seconds: the moment Daniel says
+# "So once a month I run a free live session". A browser that has reached it once
+# keeps the button (localStorage px-video-reveal), so nobody re-watches to register.
+# PLACEHOLDER VALUE until the edit is uploaded: set it to the exact second then.
+REVEAL_AT = 960  # 16:00, placeholder
+WAIT_NOTE = "Your invitation to the live session is at the end."
+
+# How far people watch, per opener version: GA4 event video_progress
+# {version, percent} at 25, 50, 75 and 90 per cent, and video_reveal when the
+# button appears. Read them in GA4 by the version (v) they carry.
+
 
 DOORS = {
     "M": dict(
@@ -65,6 +77,11 @@ CSS = """
 .vp .ph{display:flex;align-items:center;justify-content:center;height:100%;padding:24px;
  color:var(--mist);font-size:1rem;background:radial-gradient(ellipse at 50% 40%,#0F2448 0%,#04122A 70%)}
 .vp .note{margin:2px 0 0;color:var(--slate);font-size:.9rem}
+.vp .wait{margin:22px 0 0;color:var(--slate);font-size:.92rem}
+.vp.locked .cta{display:none}
+.vp:not(.locked) .wait{display:none}
+.vp .cta{animation:vpin .6s ease both}
+@keyframes vpin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .vp .both{display:none;flex-wrap:wrap;justify-content:center;gap:12px}
 .vp[data-door=""] .both{display:flex}
 .vp[data-door=""] .one{display:none}
@@ -73,8 +90,8 @@ CSS = """
 
 def _frame(e) -> str:
     if YOUTUBE_ID:
-        src = f"https://www.youtube-nocookie.com/embed/{YOUTUBE_ID}?rel=0&modestbranding=1&playsinline=1"
-        return (f'<iframe src="{e(src)}" title="Video" loading="lazy" '
+        src = f"https://www.youtube-nocookie.com/embed/{YOUTUBE_ID}?rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
+        return (f'<iframe id="px-yt" src="{e(src)}" title="Video" '
                 'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; '
                 'picture-in-picture; web-share" allowfullscreen></iframe>')
     return f'<div class="ph">{e(PLACEHOLDER)}</div>'
@@ -82,9 +99,10 @@ def _frame(e) -> str:
 
 def inner(e) -> str:
     m, w = DOORS["M"], DOORS["W"]
-    return f"""  <div class="vp" data-door="">
+    return f"""  <div class="vp locked" data-door="">
     <h1 class="js-h" data-m="{e(m['heading'])}" data-w="{e(w['heading'])}">{e(BOTH_HEADING)}</h1>
     <div class="vid">{_frame(e)}</div>
+    <p class="wait">{e(WAIT_NOTE)}</p>
     <div class="cta">
       <div class="one">
         <a class="btn js-go" href="{e(m['page'])}" data-m="{e(m['page'])}" data-w="{e(w['page'])}">{e(m['button'])} <span aria-hidden="true">&rarr;</span></a>
@@ -106,11 +124,42 @@ def script() -> str:
   try { v = (new URLSearchParams(location.search).get('v') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8); } catch (e) {}
   var door = /^L?M/.test(v) ? 'm' : (/^L?W/.test(v) ? 'w' : '');
   var box = document.querySelector('.vp');
-  if (!box || !door) return;
-  box.setAttribute('data-door', door);
-  var h = box.querySelector('.js-h'); if (h) h.textContent = h.getAttribute('data-' + door);
-  var n = box.querySelector('.js-note'); if (n) n.textContent = n.getAttribute('data-' + door);
-  var go = box.querySelector('.js-go');
-  if (go) go.href = go.getAttribute('data-' + door) + '?""" + UTM + """' + encodeURIComponent(v);
+  if (!box) return;
+  if (door) {
+    box.setAttribute('data-door', door);
+    var h = box.querySelector('.js-h'); if (h) h.textContent = h.getAttribute('data-' + door);
+    var n = box.querySelector('.js-note'); if (n) n.textContent = n.getAttribute('data-' + door);
+    var go = box.querySelector('.js-go');
+    if (go) go.href = go.getAttribute('data-' + door) + '?""" + UTM + """' + encodeURIComponent(v);
+  }
+  var REVEAL = """ + str(int(REVEAL_AT)) + """, KEY = 'px-video-reveal';
+  function ga(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {} }
+  function reveal(why) {
+    if (!box.classList.contains('locked')) return;
+    box.classList.remove('locked');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    if (why) ga('video_reveal', {version: v || 'none'});
+  }
+  var seen = null; try { seen = localStorage.getItem(KEY); } catch (e) {}
+  if (seen) { reveal(''); }
+  var frame = document.getElementById('px-yt');
+  if (!frame) return;
+  var marks = [25, 50, 75, 90], sent = {}, timer = null;
+  function tick(p) {
+    var t = 0, d = 0;
+    try { t = p.getCurrentTime() || 0; d = p.getDuration() || 0; } catch (e) { return; }
+    if (t >= REVEAL) reveal('time');
+    if (d > 0) for (var i = 0; i < marks.length; i++) {
+      if (!sent[marks[i]] && t / d * 100 >= marks[i]) { sent[marks[i]] = 1; ga('video_progress', {version: v || 'none', percent: marks[i]}); }
+    }
+  }
+  window.onYouTubeIframeAPIReady = function () {
+    var p = new YT.Player('px-yt', {events: {onStateChange: function (ev) {
+      if (ev.data === 1) { if (!timer) timer = setInterval(function () { tick(p); }, 1000); }
+      else { if (timer) { clearInterval(timer); timer = null; } tick(p); }
+      if (ev.data === 0) reveal('end');
+    }}});
+  };
+  var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
 })();
 </script>"""

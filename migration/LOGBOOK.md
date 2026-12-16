@@ -2,6 +2,38 @@
 
 What was changed on the site, and how to update it later. Newest first.
 
+## 16 Dec 2026 · RM and RW pages: client-language copy, January open sessions, registration open again
+
+Daniel approved all of it on 16 Dec 2026.
+
+- **Copy** (commit "headline and first quotes in the openers' words", applied from his
+  patch word for word): RM headline and og_desc first sentence "For the men who take care
+  of everyone else, and want more for themselves."; new first RM "Sounds like you?" quote;
+  RW headline "For strong, independent women / who find it easier to do it all on their
+  own / than to ask for help."; RW quote "I always try to do everything by my own." (his
+  grammar, kept); "You keep it all going, at work and at home."
+- **RW date:** `#rw-open` in `reconnected-woman-v10-preview.html` now
+  `data-open-at="2027-01-12T08:30:00+01:00"` (Tue 12 Jan, 08:30 CET / 15:30 Bali),
+  `data-closed` and `data-next-month` removed, so the page is in open-registration mode
+  again; fallbacks read "Tuesday 12 January". Theme Emotional Space for Clarity on What
+  Matters (December's theme moved to January because there was no December cycle;
+  Daniel, 16 Dec). The month list now starts at January: Emotional Space, then Clear
+  Boundaries for Certainty Under Pressure in February, then "More coming".
+- **RM date:** `#rm-open` in `reconnected-man-v2-preview.html` now
+  `data-open-at="2027-01-13T08:30:00+01:00"` (Wed 13 Jan, 8:30am Berlin / 3:30pm Bali),
+  theme Emotions for Feeling Alive Again, fallbacks "Wed 13 Jan". The December row is out
+  of the month list (it starts at January). The Americas row (Wed 13 Jan, 7pm LA / 10pm
+  New York) comes from the engine's form options, so it shows its date once the engine
+  date is set.
+- **Engine:** the three session dates are set on app.parallaxxtransformations.com,
+  admin, Session dates (RW 2027-01-12 15:30 Bali, RM Europe / Asia 2027-01-13 15:30
+  Bali, RM Americas 2027-01-13 22:00 New York). The forms, confirmation emails,
+  reminders and calendar invites read those values. Setting the RM Europe / Asia date
+  releases anyone on the RM waitlist into the live sequence.
+- **To change it later:** run the rw-new-date steps (site attributes above, then the
+  engine Session dates page), rebuild with `python3 build_bundle_v10.py` and
+  `python3 build_bundle_man_v2.py`, push.
+
 ## 6 Dec 2026 · WS35 · Sample episodes: meta descriptions and structured data
 
 Daniel approved a meta description for each programme page, and structured data that

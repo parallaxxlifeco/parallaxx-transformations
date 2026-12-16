@@ -1927,10 +1927,10 @@
      data-close-at as a full time with its offset, e.g.
      data-close-at="2026-12-02T11:00:00+08:00"; it wins over the rule. -->
 <div id="rm-open" hidden
-     data-open-at="2026-12-02T08:30:00+01:00"
+     data-open-at="2027-01-13T08:30:00+01:00"
      data-open-tz="8:30am Berlin"
      data-open-times="8:30am Berlin / 3:30pm Bali"
-     data-theme="Your Needs for Running on Full"></div>
+     data-theme="Emotions for Feeling Alive Again"></div>
 <div id="rail" aria-hidden="true"><span class="bar"></span><span class="pos" id="railPos"></span></div>
 
 
@@ -2136,7 +2136,6 @@
          the hero. Set the themes once. -->
     <div class="wheel js-theme-block" id="themeWheel" data-r="mid" tabindex="0" aria-label="Monthly themes">
       <ol class="themes" id="themeList">
-        <li data-month="2026-12"><span class="mo">December</span><span class="ti">Your Needs for Running on Full</span></li>
         <li data-month="2027-01"><span class="mo">January</span><span class="ti">Emotions for Feeling Alive Again</span></li>
         <li data-month="2027-02"><span class="mo">February</span><span class="ti">Boundaries for Holding Your Line</span></li>
         <li data-month="2027-03"><span class="mo">March</span><span class="ti">Self-Acknowledgement for Winning Daily</span></li>
@@ -2148,9 +2147,9 @@
     <div class="pricegrid" data-r="mid">
       <div class="opencard" id="rm-sessions">
         <div class="free">Free</div>
-        <p class="opencard-theme js-theme-block"><span class="theme-lab js-theme-lab" style="display:none">This month</span><span class="js-open-theme">Your Needs for Running on Full</span></p>
+        <p class="opencard-theme js-theme-block"><span class="theme-lab js-theme-lab" style="display:none">This month</span><span class="js-open-theme">Emotions for Feeling Alive Again</span></p>
         <p class="cnt sess-h">Next open sessions</p>
-        <div class="sess"><div class="when"><span class="sess-reg">Europe / Asia</span><span class="js-eu-date">Wed 2 Dec</span><span class="js-eu-time">8:30am Berlin / 3:30pm Bali</span></div><p class="sess-local js-eu-local"></p><p class="cnt js-eu-count"></p></div>
+        <div class="sess"><div class="when"><span class="sess-reg">Europe / Asia</span><span class="js-eu-date">Wed 13 Jan</span><span class="js-eu-time">8:30am Berlin / 3:30pm Bali</span></div><p class="sess-local js-eu-local"></p><p class="cnt js-eu-count"></p></div>
         <div class="sess"><div class="when"><span class="sess-reg">Americas</span><span class="js-us-when" style="display:none"><span class="js-us-date"></span></span><span class="js-us-time">7pm LA / 10pm New York</span></div><p class="sess-local js-us-local"></p><p class="cnt js-us-count"></p></div>
         <div class="where">Online, wherever you are</div>
         <div class="where us-line">Online weekly with men across Europe, Asia, Australia, and the Americas.</div>
@@ -2214,7 +2213,7 @@
   <div class="in narrow centre">
     <p class="ey" data-r="far">Ready?</p>
     <h2 class="mask" id="closeMask"><span>Know what you want, and ask for it in four weeks.</span></h2>
-    <p class="lede" data-r="mid">Next open session <span class="js-open-date" data-fallback="is being confirmed" data-pending="is in {month}">Wed 2 Dec</span>. Free to attend, short application form first.</p>
+    <p class="lede" data-r="mid">Next open session <span class="js-open-date" data-fallback="is being confirmed" data-pending="is in {month}">Wed 13 Jan</span>. Free to attend, short application form first.</p>
     <button class="btn" type="button" data-trm-modal data-r="mid">Register for the open session</button>
     <p class="lib-note" data-r="mid"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>Get full access to library recordings with registration.</span></p>
     <p class="hand sm" data-r="far" style="margin-top:32px">you're joining a living conversation</p>

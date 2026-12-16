@@ -1326,11 +1326,11 @@
      the page names data-next-month (with its year), the buttons read "Get Notified"
      and the "Registrations open now" lines go. Remove data-closed when the next
      date is set. -->
-<div id="rw-open" hidden data-closed data-next-month="2027-01"
-     data-open-at="2026-11-24T08:30:00+01:00"
+<div id="rw-open" hidden
+     data-open-at="2027-01-12T08:30:00+01:00"
      data-open-tz="08:30 CET"
      data-open-times="08:30 CET / 15:30 GMT+8"
-     data-theme="Personal Needs for Giving to Yourself First"></div>
+     data-theme="Emotional Space for Clarity on What Matters"></div>
 <div id="rail"><div class="bar"></div><div class="pos" id="railPos"></div></div>
 <!-- ═══════════ 01 · HERO ═══════════ -->
 <section class="sec" id="hero">
@@ -1344,8 +1344,8 @@
     </h1>
     <p class="sub" data-r="near"><span>For strong, independent women</span><b>who find it easier to do it all on their own</b><b>than to ask for help.</b></p>
     <button class="btn" type="button" data-trw-modal data-r="mid">Come To The Open Session</button>
-    <p class="theme js-theme-block" data-r="far"><span class="theme-lab js-theme-lab" style="display:none">This month</span><span class="js-open-theme">Personal Needs for Giving to Yourself First</span></p>
-    <div class="next" data-r="far">Next open session<span class="sep">&nbsp;&middot;&nbsp;</span><span class="nd"><span class="js-open-date">January 2027</span><span class="js-open-tz"> &nbsp;&middot;&nbsp; 08:30 CET</span></span><span class="cnt js-open-count"></span></div>
+    <p class="theme js-theme-block" data-r="far"><span class="theme-lab js-theme-lab" style="display:none">This month</span><span class="js-open-theme">Emotional Space for Clarity on What Matters</span></p>
+    <div class="next" data-r="far">Next open session<span class="sep">&nbsp;&middot;&nbsp;</span><span class="nd"><span class="js-open-date">Tuesday 12 January</span><span class="js-open-tz"> &nbsp;&middot;&nbsp; 08:30 CET</span></span><span class="cnt js-open-count"></span></div>
 </div>
   <div class="cue">&darr;</div>
 </section>
@@ -1559,11 +1559,8 @@
          the hero. Set the year's themes once. -->
     <div class="wheel js-theme-block" id="themeWheel" data-r="near" tabindex="0" aria-label="Monthly themes">
       <ol class="themes" id="themeList">
-        <li data-month="2026-09"><span class="mo">September</span><span class="ti">Self-Recognition for Unconditional Worth</span></li>
-        <li data-month="2026-10"><span class="mo">October</span><span class="ti">Personal Responsibility for What You Want</span></li>
-        <li data-month="2026-11"><span class="mo">November</span><span class="ti">Personal Needs for Giving to Yourself First</span></li>
-        <li data-month="2026-12"><span class="mo">December</span><span class="ti">Emotional Space for Clarity on What Matters</span></li>
-        <li data-month="2027-01"><span class="mo">January</span><span class="ti">Clear Boundaries for Certainty Under Pressure</span></li>
+        <li data-month="2027-01"><span class="mo">January</span><span class="ti">Emotional Space for Clarity on What Matters</span></li>
+        <li data-month="2027-02"><span class="mo">February</span><span class="ti">Clear Boundaries for Certainty Under Pressure</span></li>
         <li class="soon"><span class="mo"></span><span class="ti">More coming</span></li>
       </ol>
     </div>
@@ -1571,7 +1568,7 @@
     <div class="pricegrid" data-r="mid">
     <div class="opencard">
       <div class="free">Free</div>
-      <div class="when"><span class="js-open-date">January 2027</span><span class="js-open-times">08:30 CET / 15:30 GMT+8</span></div>
+      <div class="when"><span class="js-open-date">Tuesday 12 January</span><span class="js-open-times">08:30 CET / 15:30 GMT+8</span></div>
       <div class="where">Online, wherever you are</div>
       <p class="cnt js-open-count">Registrations open now</p>
       <p class="lede">Come, sit in it, and decide from the session rather than from this page.</p>
@@ -1632,7 +1629,7 @@
   <div class="in">
     <p class="ey" data-r="far">Ready?</p>
     <h2 data-r="near" class="twoline">Figure out what you want,<span>and ask for it in four weeks.</span></h2>
-    <p class="when" data-r="mid">Next open session <span class="js-open-date" data-fallback="is being confirmed" data-pending="is in {month}">is in January 2027</span>. Free to attend, short application form first.</p>
+    <p class="when" data-r="mid">Next open session <span class="js-open-date" data-fallback="is being confirmed" data-pending="is in {month}">Tuesday 12 January</span>. Free to attend, short application form first.</p>
     <button class="btn" type="button" data-trw-modal data-r="mid">Register For The Open Session</button>
     <p class="lib-note" data-r="mid"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>Get full access to library recordings with registration.</span></p>
   </div>

@@ -1342,7 +1342,7 @@
       <span class="mask"><span class="key">Reconnected</span></span>
       <span class="mask"><span>Woman</span></span>
     </h1>
-    <p class="sub" data-r="near"><span>For the woman everyone comes to, at work and at home,</span><b>who finds it easier to keep going</b><b>than to ask for anything for herself.</b></p>
+    <p class="sub" data-r="near"><span>For strong, independent women</span><b>who find it easier to do it all on their own</b><b>than to ask for help.</b></p>
     <button class="btn" type="button" data-trw-modal data-r="mid">Come To The Open Session</button>
     <p class="theme js-theme-block" data-r="far"><span class="theme-lab js-theme-lab" style="display:none">This month</span><span class="js-open-theme">Personal Needs for Giving to Yourself First</span></p>
     <div class="next" data-r="far">Next open session<span class="sep">&nbsp;&middot;&nbsp;</span><span class="nd"><span class="js-open-date">January 2027</span><span class="js-open-tz"> &nbsp;&middot;&nbsp; 08:30 CET</span></span><span class="cnt js-open-count"></span></div>
@@ -1384,12 +1384,12 @@
     <div class="divider" data-r="far"></div>
     <ul class="load" id="loadList">
       <li><span class="gauge"><i class="axis"></i><i class="span"></i><i class="fix"></i><i class="mov"></i></span><span class="txt">&ldquo;I&rsquo;m the person that people come to.&rdquo;</span></li>
-      <li><span class="gauge"><i class="axis"></i><i class="span"></i><i class="fix"></i><i class="mov"></i></span><span class="txt">&ldquo;Even stuff that&rsquo;s not my responsibility somehow becomes my responsibility.&rdquo;</span></li>
+      <li><span class="gauge"><i class="axis"></i><i class="span"></i><i class="fix"></i><i class="mov"></i></span><span class="txt">&ldquo;I always try to do everything by my own.&rdquo;</span></li>
       <li><span class="gauge"><i class="axis"></i><i class="span"></i><i class="fix"></i><i class="mov"></i></span><span class="txt">&ldquo;The people closest to me are getting the least of me.&rdquo;</span></li>
       <li><span class="gauge"><i class="axis"></i><i class="span"></i><i class="fix"></i><i class="mov"></i></span><span class="txt">&ldquo;I can&rsquo;t tell you what I want.&rdquo;</span></li>
     </ul>
     <div class="closer" id="recogCloser">
-      <p>You keep it all running, at work and at home.<span class="hit">And you're the only one who feels what it costs.</span></p>
+      <p>You keep it all going, at work and at home.<span class="hit">And you're the only one who feels what it costs.</span></p>
     </div>
    </div>
    <div class="rg-r">

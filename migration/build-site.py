@@ -333,7 +333,7 @@ ROUTES = [
         desc="Decide what you want, ask for it, and see what happens. Weekly online sessions "
              "for men with Daniel Lawson. Listen to a recent session before you join.",
         og_title="RECONNECTED MAN | Parallaxx Transformations",
-        og_desc="For men who are needed, but want more from life. Decide what you want, ask "
+        og_desc="For the men who take care of everyone else, and want more for themselves. Decide what you want, ask "
                 "for it, and see what happens — among brothers who hold you to a higher "
                 "standard.",
         og_img="img/og-reconnected-man-v2.png",

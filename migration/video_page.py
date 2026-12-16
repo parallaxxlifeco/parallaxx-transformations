@@ -16,7 +16,10 @@ those from its address, so every registration in the engine carries the opener
 version it came from. That is what the opener test is judged on
 (LinkedIn/Strategy/Video openers - LOCKED (15 Dec 2026).md in the Avatar folder).
 
-With no v, or one it doesn't know, the page shows both doors.
+With no v, or one it doesn't know, the page shows both doors. A source that isn't an
+opener (?v=SITE homepage pop-out, ?v=LI LinkedIn Featured, ?v=IG bio, ?v=YT) shows both
+doors and both carry it as utm_content. &embed=1 (the homepage pop-out) opens every link
+in the full window.
 
 TO PUT THE VIDEO IN: set YOUTUBE_ID below to the video's id (the part after
 watch?v= in its YouTube address), push, done. Until then the frame shows
@@ -86,6 +89,8 @@ CSS = """
 .vp:not(.locked) .wait{display:none}
 .vp .cta{animation:vpin .6s ease both}
 @keyframes vpin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html.vp-embed #px-consent{display:none!important}
+html.vp-embed main{padding:28px 16px 32px;align-items:flex-start;background:var(--deep)}
 .vp .both{display:none;flex-wrap:wrap;justify-content:center;gap:12px}
 .vp[data-door=""] .both{display:flex}
 .vp[data-door=""] .one{display:none}
@@ -129,6 +134,22 @@ def script() -> str:
   var door = /^L?M/.test(v) ? 'm' : (/^L?W/.test(v) ? 'w' : '');
   var box = document.querySelector('.vp');
   if (!box) return;
+  var embed = false;
+  try { embed = !!new URLSearchParams(location.search).get('embed'); } catch (e) {}
+  if (embed) {
+    // Shown inside the homepage pop-out: every link opens the full page, not the frame.
+    var links = box.querySelectorAll('a');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('target', '_top');
+    document.documentElement.classList.add('vp-embed');
+  }
+  if (!door && v) {
+    // A source other than an opener (SITE, IG, LI, YT...): both doors carry it.
+    var both = box.querySelectorAll('.both a');
+    var SRC = {SITE: 'utm_source=website&utm_medium=homepage', LI: 'utm_source=linkedin&utm_medium=featured',
+               IG: 'utm_source=instagram&utm_medium=bio', YT: 'utm_source=youtube&utm_medium=video'};
+    var tag = (SRC[v] || 'utm_source=other&utm_medium=link') + '&utm_campaign=video-page&utm_content=' + encodeURIComponent(v);
+    for (var j = 0; j < both.length; j++) both[j].href = both[j].getAttribute('href') + '?' + tag;
+  }
   if (door) {
     box.setAttribute('data-door', door);
     var h = box.querySelector('.js-h'); if (h) h.textContent = h.getAttribute('data-' + door);

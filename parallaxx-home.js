@@ -68,7 +68,18 @@
   #px-hero h1{font-size:clamp(2.4rem,4.6vw,4.3rem);line-height:1.05;max-width:14ch}
   #px-hero .lede{margin-top:22px;font-size:clamp(1.02rem,1.3vw,1.15rem);line-height:1.65;color:#C4CEE0;max-width:36ch}
 
-  #px-doors{margin-top:clamp(44px,6vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:800px}
+  .px-watch{display:inline-flex;align-items:center;gap:14px;margin-top:28px;padding:8px 18px 8px 8px;max-width:460px;
+    text-decoration:none;color:#F1ECE1;background:rgba(241,236,225,.08);border:1px solid rgba(232,198,95,.45);border-radius:8px;
+    transition:background .2s,border-color .2s}
+  .px-watch:hover{background:rgba(241,236,225,.14);border-color:#E8C65F}
+  .px-watch .thumb{position:relative;flex:0 0 auto;width:112px;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:#04122A}
+  .px-watch .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .px-watch .play{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#FF501F}
+  .px-watch .play::after{content:"";position:absolute;left:12px;top:9px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff}
+  .px-watch .txt{display:flex;flex-direction:column;gap:3px}
+  .px-watch .tag{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#E8C65F}
+  .px-watch .t{font-size:1rem;line-height:1.35}
+  #px-doors{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:800px}
   .px-door{display:flex;flex-direction:column;gap:14px;text-decoration:none;background:#F1ECE1;color:#1E2A3D;
     padding:clamp(22px,2.6vw,32px);border-radius:6px;transition:transform .25s,box-shadow .25s}
   .px-door:hover{transform:translateY(-3px);box-shadow:0 22px 44px -26px rgba(0,0,0,.7)}
@@ -816,6 +827,12 @@
     <span class="note px-hand px-rise px-d1">if this is you</span>
     <h1 class="px-serif px-rise px-d2">Coaching for people who handle it all on their own.</h1>
     <p class="lede px-rise px-d3">Ask how you&rsquo;re doing and you say fine. Or busy. Same answer for years.</p>
+    <!-- VIDEO POP-OUT (Daniel, 16 Dec 2026): opens /video/?v=SITE in a window over
+         this page so the doors stay put. Without the script it is a plain link. -->
+    <a class="px-watch px-rise px-d3" href="/video/?v=SITE" data-px-video data-embed="/video/?v=SITE&amp;embed=1">
+      <span class="thumb"><img src="https://i.ytimg.com/vi/q3Vfat_Q42M/mqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+      <span class="txt"><span class="tag">Watch</span><span class="t">Why you stopped asking for what you want</span></span>
+    </a>
     <div id="px-doors">
       <a class="px-door px-rise px-d3" href="https://www.parallaxxtransformations.com/men">
         <span class="tag">For men</span>
@@ -1331,6 +1348,40 @@
        Runs BEFORE the reduced-motion return so it happens either way. */
     const year = root.getElementById('pt-year');
     if (year) year.textContent = String(new Date().getFullYear());
+
+    /* VIDEO POP-OUT (Daniel, 16 Dec 2026). The card above the doors opens the
+       video page in a window over this page, so the doors stay where they are.
+       The page inside carries ?v=SITE through to registration. */
+    const watch = root.querySelector('[data-px-video]');
+    if (watch) watch.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      const small = window.innerWidth < 640;
+      const prevOverflow = document.body.style.overflow;
+      const ov = document.createElement('div');
+      ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Video');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:rgba(2,9,22,.88);display:flex;align-items:center;justify-content:center;padding:' + (small ? '0' : '24px');
+      const box = document.createElement('div');
+      box.style.cssText = 'position:relative;width:' + (small ? '100%' : 'min(920px,100%)') + ';height:' + (small ? '100%' : 'min(88vh,780px)') + ';background:#04122A;border-radius:' + (small ? '0' : '8px') + ';overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)';
+      const fr = document.createElement('iframe');
+      fr.src = watch.getAttribute('data-embed');
+      fr.title = 'Video';
+      fr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      fr.setAttribute('allowfullscreen', '');
+      fr.style.cssText = 'width:100%;height:100%;border:0;display:block';
+      const x = document.createElement('button');
+      x.type = 'button'; x.setAttribute('aria-label', 'Close video'); x.textContent = '\u2715';
+      x.style.cssText = 'position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(241,236,225,.94);color:#061938;font:600 18px/44px system-ui,sans-serif;cursor:pointer;z-index:2';
+      let onKey;
+      const close = () => { ov.remove(); document.body.style.overflow = prevOverflow; document.removeEventListener('keydown', onKey); try { watch.focus(); } catch (err) {} };
+      onKey = (ev) => { if (ev.key === 'Escape') close(); };
+      x.addEventListener('click', close);
+      ov.addEventListener('click', (ev) => { if (ev.target === ov) close(); });
+      document.addEventListener('keydown', onKey);
+      box.appendChild(fr); box.appendChild(x); ov.appendChild(box);
+      document.body.appendChild(ov); document.body.style.overflow = 'hidden'; x.focus();
+      try { if (typeof gtag === 'function') gtag('event', 'video_popout_open', {version: 'SITE'}); } catch (err) {}
+    });
 
     const reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
     if(reduce) return;

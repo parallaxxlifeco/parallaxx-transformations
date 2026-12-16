@@ -23,11 +23,18 @@ Daniel approved all of it on 16 Dec 2026.
   `data-open-at="2027-01-13T08:30:00+01:00"` (Wed 13 Jan, 8:30am Berlin / 3:30pm Bali),
   theme Emotions for Feeling Alive Again, fallbacks "Wed 13 Jan". The December row is out
   of the month list (it starts at January). The Americas row (Wed 13 Jan, 7pm LA / 10pm
-  New York) comes from the engine's form options, so it shows its date once the engine
-  date is set.
-- **Engine:** the three session dates are set on app.parallaxxtransformations.com,
+  New York) is PARKED (Daniel, 16 Dec): no engine date, so it reads "Next date coming
+  soon" and a man who picks it goes on the waitlist. Set the rm_us date on the engine's
+  Session dates page to bring it back; nothing on the site needs changing.
+- **RM form intro** (in the page's embedded form): "A brotherhood for the men who take
+  care of everyone else, and want more for themselves." to match the new headline.
+  The engine's own copy of the form (content/forms/rm-open-session.yaml and its
+  snippet) carries the same line.
+- **Engine:** the session dates are set on app.parallaxxtransformations.com,
   admin, Session dates (RW 2027-01-12 15:30 Bali, RM Europe / Asia 2027-01-13 15:30
-  Bali, RM Americas 2027-01-13 22:00 New York). The forms, confirmation emails,
+  Bali; the Americas is parked). The RM Europe / Asia price on that page is €119 a
+  month, which the day-before email quotes. No price on the RM page itself: it serves
+  both sessions, so the price lives only in each session's emails. The forms, confirmation emails,
   reminders and calendar invites read those values. Setting the RM Europe / Asia date
   releases anyone on the RM waitlist into the live sequence.
 - **To change it later:** run the rw-new-date steps (site attributes above, then the

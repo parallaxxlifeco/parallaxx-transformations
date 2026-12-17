@@ -6,7 +6,7 @@ intent: the stretch after the breakthrough, before anyone catches up
 question: Why is personal growth so lonely?
 card: The loneliest stretch comes after the change works.
 answer: Because the loneliest stretch comes after the change works. The high fades a week or two in, the people and habits that fit the old you have gone, and you're holding a new standard before anyone around you has caught up. And if you're the capable one, your reflex is to get through that stretch on your own, which is the old pattern running again.
-description: Personal growth gets loneliest after the breakthrough. Daniel Lawson on the stretch before anyone catches up, the pull to go back, and what changes this.
+description: The loneliest part of personal growth comes after the change works. Why no-one has caught up with you yet, and how to hold it without going back.
 published: 2026-09-22
 updated: 2026-11-24
 sources: RW-W1-069, RW-W1-070, RW-W1-072, RW-W2-098, RW-W2-103, RW-W2-099, RW-W2-104, RW-W2-105, RW-W4-031, PW-07-004, PW-07-059, PW-07-061, PW-08-012, RM-S6-041, RM-S6-044, RM-S6-045, RM-S6-055, RM-S6-057, RM-S6-059, RM-S6-062, RM-S6-115, RM-S6-120, DL-030

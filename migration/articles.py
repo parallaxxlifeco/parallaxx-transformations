@@ -183,6 +183,16 @@ def parse_front_matter(raw: str, where: str) -> tuple:
     if len(meta["description"]) > 158:
         raise ValueError(f"{where}: description is {len(meta['description'])} "
                          f"chars; Google truncates past ~158.")
+    # The description is the snippet a stranger reads on Google. They do not
+    # know the name yet, so opening on it spends the first words on nothing
+    # they searched for. Ruled 17 Dec 2026: open on the reader's problem in
+    # their own words. Enforced for articles published after that date; the
+    # older ones are rewritten by hand, not failed retroactively.
+    if (str(meta.get("published", "")) > "2026-12-17"
+            and meta["description"].lower().startswith("daniel lawson")):
+        raise ValueError(f"{where}: description opens on 'Daniel Lawson'. "
+                         f"Open on the reader's problem in their own words; "
+                         f"the name can come later or not at all.")
     return meta, body
 
 

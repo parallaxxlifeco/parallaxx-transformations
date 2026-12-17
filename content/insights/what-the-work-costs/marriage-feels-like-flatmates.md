@@ -4,9 +4,9 @@ slug: marriage-feels-like-flatmates
 pillar: what-the-work-costs
 intent: the roommate phase is the bill for the providing you are proudest of
 question: Why does my marriage feel like roommates?
-card: He was proudest of the very thing that had turned them into flatmates.
+card: He was proudest of the very thing that had turned them into roommates.
 answer: Often because you've spent years providing for a life together, and earning it took the time you were going to spend together. The hours go to work, the evenings become a routine, and the conversations become a report on your day. You already know how to do this relationship, because you did it at the start. What changes this is being the exciting one again, and bringing a curiosity to your partner.
-description: Daniel Lawson on why a long relationship starts to feel like flatmates, what the providing really cost you, and how to bring the excitement back.
+description: Feeling like roommates in your marriage? Often it's the cost of years spent providing. Why it happens, and how to bring the excitement back.
 published: 2026-11-26
 updated: 2026-11-26
 sources: PM-10-051, PM-10-141, PM-10-142, PM-10-143, PM-10-145, PM-10-148, PM-10-151, PM-10-152, PM-10-157, PM-10-163, PM-10-165, PM-10-166, PM-10-172, PM-10-265, PM-10-266, PM-10-268, PM-10-269, PM-10-278, PM-10-281, PM-10-285, PM-10-286, PM-10-287, PM-10-288, RM-S12-150, RM-S8-024, RM-S1-082, RM-S1-083, DL-501, DL-644
@@ -35,7 +35,7 @@ Usually for time together, and then you spent that time earning it. He said it h
 
 He shared that one of his proudest things, over all those years, was that his partner hadn't needed to work for a very long time. "I consider it one of my biggest achievements." And in the same breath, "she doesn't see me."
 
-He was proudest of the very thing that had turned them into flatmates. He earned the money so they could have time together, and earning it took the time.
+He was proudest of the very thing that had turned them into roommates. He earned the money so they could have time together, and earning it took the time.
 
 Another man in one of my groups shared the same thinking about becoming a father, "I need to provide XYZ before I'm allowed to be a father," and called it bullshit once he could see it.
 
@@ -81,7 +81,7 @@ And things go pretty fast with intention.
 
 ### What is roommate syndrome?
 
-It's what people call a long relationship where you still get on, still run the house well together, and have stopped sharing much beyond the logistics. In my experience it comes on slowly, usually while one or both of you are very busy providing, so it can be years before anyone says the word flatmates.
+It's what people call a long relationship where you still get on, still run the house well together, and have stopped sharing much beyond the logistics. In my experience it comes on slowly, usually while one or both of you are very busy providing, so it can be years before anyone says the word roommates.
 
 ### Does it mean we've fallen out of love?
 

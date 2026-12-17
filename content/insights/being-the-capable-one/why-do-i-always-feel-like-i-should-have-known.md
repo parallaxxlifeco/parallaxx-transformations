@@ -6,7 +6,7 @@ intent: the obligation to know the future is control, and the sentence after it 
 question: Why do I feel like I need to know everything?
 card: You can't know what's coming. You can know you'll be okay when it comes.
 answer: Often because at some point you made yourself responsible for knowing what's going to happen, for your life and sometimes for other people's too. So when things go wrong you tell yourself you should have known, and what you say, think, or feel is an attack on yourself for missing it. What changes this is creating the certainty within yourself, so you trust yourself that you can handle whatever happens next.
-description: Daniel Lawson on the obligation to know what's coming, the self-blame that follows when you miss it, and where certainty comes from instead.
+description: Feeling you should have known what was coming is control, and the blame after is an attack on yourself. Where real certainty comes from instead.
 published: 2026-11-24
 updated: 2026-11-24
 sources: PW-10-124, PW-10-125, PW-10-126, PW-10-128, PW-10-141, PW-10-142, PW-10-129, PW-10-131, PW-10-132, PW-10-185, PW-10-186, PW-10-120, PW-10-121, PW-10-114, PW-10-036, PW-10-364, PW-10-365, PW-10-266, DL-632, RW-W9-155, RW-W5-080, RW-W5-081, RW-W7-075, PM-10-354, PW-13-050, RW-W1-065, PW-10-122

@@ -6,7 +6,7 @@ intent: every hour gets asked whether it will make money or lead to better relat
 question: Why do I feel guilty doing things for myself?
 card: A man I work with put off a language lesson for ten years, because it probably wouldn't make him money or lead to better relationships.
 answer: Often because you've spent years asking two questions about everything you do: will it make money, and will it lead to better relationships? Time just for you usually gets "probably not" to both, so you keep putting it off, sometimes for years, and when you do take it, it feels selfish. What eases the guilt is taking some time just to be present, and noticing you come back to your family with more to give.
-description: If everything you do has to make money or lead to better relationships, time for yourself can feel selfish. Daniel Lawson on why, and what eases the guilt.
+description: If every hour has to make money or help your relationships, time just for you feels selfish. Where that guilt comes from, and what eases it.
 published: 2026-12-08
 updated: 2026-12-08
 sources: RM-S9-016, RM-S9-017, RM-S9-018, RM-S9-019, RM-S9-020, RM-S9-021, RM-S8-019, RM-S8-022, RM-S8-024, RM-S6-080, RM-S11-055, RM-S11-056, RM-S11-057, RM-S13-080, RM-S13-081, RM-S13-085, RM-S13-086, RM-S13-089, RM-S13-090, RM-S13-092, RM-S13-093, RM-S13-094, RM-S13-110, RM-S10-045, RM-S10-049, RM-S15-035, RM-S15-036, DL-018, DL-255, DL-256, DL-257, DL-258, DL-260, RW-W14-091, RM-S15-031, DL-770, DL-079

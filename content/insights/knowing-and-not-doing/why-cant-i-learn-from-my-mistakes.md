@@ -6,7 +6,7 @@ intent: the shame of getting it wrong stops the review, so the repeat stays invi
 question: Why can't I learn from my mistakes?
 card: You can't learn from something you can't bear to look at.
 answer: Because the review never happens. Getting something wrong brings up shame, and the shame makes you look away from the failure and start the next attempt instead. Going back over what happened is where the learning sits, and that is the step being skipped. When the shame comes down you can review with curiosity, and a lot of those failures turn out to be the same mistake repeating.
-description: You repeat the mistake because the shame of getting it wrong stops you going back to look. Daniel Lawson on what reviewing with curiosity shows.
+description: You repeat the mistake because shame stops you looking back at it. Why the review gets skipped, and how curiosity shows you it's the same mistake.
 published: 2026-10-27
 updated: 2026-11-24
 sources: PW-10-010, PW-10-079, PW-10-080, PW-10-082, PW-10-215, PW-10-216, PW-10-218, PW-10-220, PW-10-221, PW-10-257, PW-10-305, PW-10-310, PW-10-322, PW-10-372, PW-10-373, PW-10-374, PW-10-375, PW-10-376, PW-10-384, PW-10-588, PW-10-620, PW-05-019, PW-05-061, PM-02-280, PM-02-348, PM-02-353, RM-S10-103, RM-S10-105, DL-527, DL-528, DL-529

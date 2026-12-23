@@ -44,6 +44,12 @@ REVEAL_AT = 0  # exact second of the invitation; 0 = use REVEAL_FRACTION instead
 # rather than late). Setting REVEAL_AT to a second overrides this.
 REVEAL_FRACTION = 0.92
 WAIT_NOTE = "Your invitation to the live session is at the end."
+# SHOW THE BUTTON FROM THE START (Daniel, 23 Dec 2026). GA4 16-22 Dec: 42 people on the
+# page, 16 pressed play, 2 reached the 92% reveal. So the register button sits under
+# the video from the start, for anyone who won't watch. The 92% point still sends
+# video_reveal, so how many reach the invitation is still measured.
+# Set to False to go back to hiding it until the invitation.
+SHOW_FROM_START = True
 
 # How far people watch, per opener version: GA4 event video_progress
 # {version, percent} at 25, 50, 75 and 90 per cent, and video_reveal when the
@@ -108,7 +114,8 @@ def _frame(e) -> str:
 
 def inner(e) -> str:
     m, w = DOORS["M"], DOORS["W"]
-    return f"""  <div class="vp locked" data-door="">
+    locked = "" if SHOW_FROM_START else " locked"
+    return f"""  <div class="vp{locked}" data-door="">
     <h1 class="js-h" data-m="{e(m['heading'])}" data-w="{e(w['heading'])}">{e(BOTH_HEADING)}</h1>
     <div class="vid">{_frame(e)}</div>
     <p class="wait">{e(WAIT_NOTE)}</p>
@@ -159,12 +166,16 @@ def script() -> str:
   }
   var REVEAL = """ + str(int(REVEAL_AT)) + """, FRAC = """ + str(REVEAL_FRACTION) + """, KEY = 'px-video-reveal';
   function ga(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {} }
+  var reached = false;
   function reveal(why) {
+    // video_reveal = reached the invitation, sent once per visit whether or not the button was already showing.
+    if (why && !reached) { reached = true; ga('video_reveal', {version: v || 'none'}); }
     if (!box.classList.contains('locked')) return;
     box.classList.remove('locked');
     try { localStorage.setItem(KEY, '1'); } catch (e) {}
-    if (why) ga('video_reveal', {version: v || 'none'});
   }
+  var ctas = box.querySelectorAll('.cta a');
+  for (var k = 0; k < ctas.length; k++) ctas[k].addEventListener('click', function () { ga('video_register_click', {version: v || 'none', watched_to_invitation: reached ? 'yes' : 'no'}); });
   var seen = null; try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (seen) { reveal(''); }
   var frame = document.getElementById('px-yt');

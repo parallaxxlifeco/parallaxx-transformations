@@ -37,8 +37,12 @@ YOUTUBE_ID = "q3Vfat_Q42M"  # https://youtu.be/q3Vfat_Q42M (15 Dec 2026). Empty 
 # starts at once: muted autoplay with its burned-in captions, a "Tap for sound" button,
 # then "Watch the full video (15 min)" swaps in the YouTube player and starts it.
 # Empty TRAILER_SRC = the old page (YouTube player only).
-TRAILER_SRC = "/media/video-trailer.mp4"
+TRAILER_SRC = "/media/video-trailer.mp4"            # vertical 9:16, shown on phones (portrait screens)
 TRAILER_POSTER = "/media/video-trailer-poster.jpg"
+# Landscape 16:9 cut, shown on wider screens (desktop, tablets held sideways).
+# Empty = the vertical cut everywhere. Drop the file in media/ and set both names.
+TRAILER_WIDE_SRC = ""
+TRAILER_WIDE_POSTER = ""
 FULL_LABEL = "Watch the full video (15 min)"
 
 PLACEHOLDER = "The video is in the edit and will be here very soon."
@@ -102,6 +106,7 @@ CSS = """
 .vp .trailer{position:relative;margin:0 auto;width:min(100%,calc(72vh*9/16));aspect-ratio:9/16;
  border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#000;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .vp .trailer video{display:block;width:100%;height:100%;object-fit:cover}
+.vp .trailer.wide{width:100%;aspect-ratio:16/9}
 .vp .snd{position:absolute;right:12px;top:12px;border:0;border-radius:999px;padding:9px 14px;
  background:rgba(4,18,42,.72);color:#fff;font:600 .85rem/1 'Poppins',system-ui,sans-serif;cursor:pointer}
 .vp .full-go{margin:22px 0 0;display:inline-block;color:var(--cream);background:none;cursor:pointer;
@@ -139,8 +144,11 @@ def inner(e) -> str:
     tr = ""
     if TRAILER_SRC and YOUTUBE_ID:
         locked += " has-trailer"
-        tr = (f'<div class="trailer"><video id="px-tr" src="{e(TRAILER_SRC)}" poster="{e(TRAILER_POSTER)}" '
-              'muted autoplay playsinline preload="auto"></video>'
+        # The video's src is set by the script for the screen it lands on (no src here, so
+        # a phone never downloads the landscape file, or the other way round).
+        tr = (f'<div class="trailer" data-tall="{e(TRAILER_SRC)}" data-tall-poster="{e(TRAILER_POSTER)}" '
+              f'data-wide="{e(TRAILER_WIDE_SRC)}" data-wide-poster="{e(TRAILER_WIDE_POSTER)}">'
+              '<video id="px-tr" muted autoplay playsinline preload="auto"></video>'
               '<button type="button" class="snd" id="px-snd">Tap for sound</button></div>\n'
               f'    <button type="button" class="full-go" id="px-full">{e(FULL_LABEL)} <span aria-hidden="true">&rarr;</span></button>\n    ')
     return f"""  <div class="vp{locked}" data-door="">
@@ -221,8 +229,16 @@ def script() -> str:
   var tr = document.getElementById('px-tr'), snd = document.getElementById('px-snd'), fullBtn = document.getElementById('px-full');
   var player = null, wantFull = false;
   if (tr) {
+    // Pick the cut for this screen: landscape where the screen is wider than tall and a landscape cut exists.
+    var wrap = tr.parentNode, wideSrc = wrap.getAttribute('data-wide'), useWide = false;
+    try { useWide = !!wideSrc && window.matchMedia('(min-aspect-ratio: 1/1) and (min-width: 700px)').matches; } catch (e) {}
+    if (useWide) wrap.className += ' wide';
+    tr.poster = wrap.getAttribute(useWide ? 'data-wide-poster' : 'data-tall-poster') || '';
+    tr.src = useWide ? wideSrc : wrap.getAttribute('data-tall');
+    try { var pr = tr.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+    var cut = useWide ? 'wide' : 'tall';
     var started = false;
-    tr.addEventListener('playing', function () { if (!started) { started = true; ga('trailer_start', {version: v || 'none'}); } });
+    tr.addEventListener('playing', function () { if (!started) { started = true; ga('trailer_start', {version: v || 'none', cut: cut}); } });
     tr.addEventListener('ended', function () { ga('trailer_end', {version: v || 'none'}); if (snd) snd.style.display = 'none'; });
     if (snd) snd.addEventListener('click', function () {
       tr.muted = false; if (tr.ended) tr.currentTime = 0;

@@ -240,10 +240,18 @@ def script() -> str:
     var started = false;
     tr.addEventListener('playing', function () { if (!started) { started = true; ga('trailer_start', {version: v || 'none', cut: cut}); } });
     tr.addEventListener('ended', function () { ga('trailer_end', {version: v || 'none'}); if (snd) snd.style.display = 'none'; });
-    if (snd) snd.addEventListener('click', function () {
-      tr.muted = false; if (tr.ended) tr.currentTime = 0;
-      try { tr.play(); } catch (e) {}
-      snd.style.display = 'none'; ga('trailer_sound', {version: v || 'none'});
+    // A tap anywhere on the trailer turns the sound on (Daniel, 23 Dec 2026: the corner
+    // button alone was too small a target on desktop). After that, a tap pauses or plays.
+    wrap.style.cursor = 'pointer';
+    wrap.addEventListener('click', function () {
+      if (tr.muted) {
+        tr.muted = false; if (tr.ended) tr.currentTime = 0;
+        try { var pp = tr.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {}
+        if (snd) snd.style.display = 'none'; ga('trailer_sound', {version: v || 'none'});
+      } else if (tr.paused || tr.ended) {
+        if (tr.ended) tr.currentTime = 0;
+        try { var pq = tr.play(); if (pq && pq.catch) pq.catch(function () {}); } catch (e) {}
+      } else { tr.pause(); }
     });
     if (fullBtn) fullBtn.addEventListener('click', function () {
       try { tr.pause(); } catch (e) {}

@@ -384,6 +384,12 @@
   .pa-bridge p + p{margin-top:.9em}
   .pa-bridge p:last-child{color:var(--gold-lift)}
   .pa-close-cta{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .pa-invite{margin-top:38px}
+  .pa-invite .pa-inv-text{margin-top:10px;max-width:60ch}
+  .pa-invite .pa-inv-text,.pa-invite .pa-inv-go{display:none}
+  .pa-invite[data-g="woman"] [data-g="woman"],.pa-invite[data-g="man"] [data-g="man"],.pa-invite[data-g=""] [data-g=""]{display:inline-flex}
+  .pa-invite[data-g="woman"] p[data-g="woman"],.pa-invite[data-g="man"] p[data-g="man"],.pa-invite[data-g=""] p[data-g=""]{display:block}
+  .pa-invite .pa-close-cta{margin-top:22px}
   .pa-close-sub{margin-top:16px;font-size:.87rem;color:var(--slate);max-width:52ch}
   .pa-restart{margin-top:34px;padding-top:24px;border-top:1px solid rgba(232,198,95,.16)}
 
@@ -474,7 +480,7 @@
     .pa-inset,.pa-flat,.pa-bridge{background:#F7F3EA!important;border-left-color:#A08A5E!important}
     .pa-bridge{color:#1F2A3D!important}
     .pa-qs li{color:#1F2A3D!important;border-color:#C9BE9F!important}
-    .pa-btn,.pa-ghost,.pa-quiet,.pa-restart,.pa-close-cta,.pa-close-sub{display:none!important}
+    .pa-btn,.pa-ghost,.pa-quiet,.pa-restart,.pa-close-cta,.pa-close-sub,.pa-invite{display:none!important}
     .pa-fadein{opacity:1!important;transform:none!important}
     .pa-rule{break-after:avoid}
     .pa-inset,.pa-bar{break-inside:avoid}
@@ -1128,7 +1134,7 @@
     <div class="pa-wrap">
       <div class="pa-col">
         <p class="pa-label pa-gold-label pa-fadein">The Priority Audit</p>
-        <h1 class="pa-serif pa-fadein"><span class="l">Why you always feel behind</span><span class="l">despite your success</span>
+        <h1 class="pa-serif pa-fadein"><span class="l">Why it feels easier to do it all yourself,</span><span class="l">even after everything you&rsquo;ve achieved</span>
           <em><span class="l">You&rsquo;ve achieved so much.</span><span class="l">So why does it still feel like it&rsquo;s never enough?</span></em>
         </h1>
         <p class="lede pa-fadein">Rank how true the following 15 statements are for the past six months, to unlock what priority would have the most immediate impact in your life right now.</p>
@@ -1304,7 +1310,7 @@
     <div class="pa-rule"><span>What is underneath all three</span></div>
     <div class="pa-prose">
       <p>No single answer out of the fifteen means much on its own, which is why this is hard to see from the inside. Put together, they show a pattern, and that pattern says a lot about what's been happening in your life.</p>
-      <p>These three pillars are what your self-esteem runs on. When they're underdeveloped, how you feel about yourself depends on how the quarter went. And it works the other way too, so when you develop all three on purpose, what happens in your life stops being down to chance and becomes something you design.</p>
+      <p>These three pillars are what your self-esteem is built on. When they're underdeveloped, how you feel about yourself depends on how the quarter went. And it works the other way too, so when you develop all three on purpose, what happens in your life stops being down to chance and becomes something you design.</p>
     </div>
 
     <div class="pa-rule"><span>Where the pressure is</span></div>
@@ -1361,7 +1367,7 @@
 
     <div class="pa-rule" style="margin-top:0"><span>Where this sits</span></div>
     <div class="pa-prose" style="margin-bottom:clamp(38px,5vw,58px)">
-      <p>Reconnect runs on three dimensions. Vision, how you would like things to be. Values, who you need to become to live that vision. Velocity, how you move the pieces into place to make it happen. What you just scored sits inside values, and these are changes you can start making right away.</p>
+      <p>Reconnect works across three dimensions. Vision, how you would like things to be. Values, who you need to become to live that vision. Velocity, how you move the pieces into place to make it happen. What you just scored sits inside values, and these are changes you can start making right away.</p>
     </div>
 
     <div class="pa-bridge">
@@ -1370,11 +1376,29 @@
       <p>And it's something you can build on purpose.</p>
     </div>
 
+    <!-- THE SESSION INVITE (Daniel, 23 Dec 2026). The next step for someone who has
+         just met him: the free monthly live session for her door or his, from the
+         man/woman answer at the gate. Opened from a results link (no answer known),
+         it shows both doors. Each button goes to the door's page, which always
+         carries the current date, so nothing here goes stale. The one-to-one
+         conversation stays, second. -->
+    <div class="pa-invite" id="pa-invite" data-g="">
+      <p class="pa-label pa-gold-label">Your next step</p>
+      <p class="pa-inv-text" data-g="woman">Once a month I run a free live session online for strong, independent women who find it easier to do it all on their own than to ask for help. We take what you&rsquo;ve just seen here and work on it together, live.</p>
+      <p class="pa-inv-text" data-g="man">Once a month I run a free live session online for the men who take care of everyone else, and want more for themselves. We take what you&rsquo;ve just seen here and work on it together, live.</p>
+      <p class="pa-inv-text" data-g="">Once a month I run a free live session online, one for women and one for men, where we take what you&rsquo;ve just seen here and work on it together, live.</p>
+      <div class="pa-close-cta">
+        <a class="pa-btn pa-inv-go" data-g="woman" href="https://www.parallaxxtransformations.com/the-reconnected-woman/?utm_source=website&amp;utm_medium=priority-audit&amp;utm_campaign=priority-audit&amp;utm_content=result">Register for the free session <span aria-hidden="true">&rarr;</span></a>
+        <a class="pa-btn pa-inv-go" data-g="man" href="https://www.parallaxxtransformations.com/the-reconnected-man/?utm_source=website&amp;utm_medium=priority-audit&amp;utm_campaign=priority-audit&amp;utm_content=result">Register for the free session <span aria-hidden="true">&rarr;</span></a>
+        <a class="pa-btn pa-inv-go" data-g="" href="https://www.parallaxxtransformations.com/the-reconnected-woman/?utm_source=website&amp;utm_medium=priority-audit&amp;utm_campaign=priority-audit&amp;utm_content=result">For women <span aria-hidden="true">&rarr;</span></a>
+        <a class="pa-btn pa-inv-go" data-g="" href="https://www.parallaxxtransformations.com/the-reconnected-man/?utm_source=website&amp;utm_medium=priority-audit&amp;utm_campaign=priority-audit&amp;utm_content=result">For men <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+
     <div class="pa-close-cta">
-      <a class="pa-btn" id="pa-cta" href="#">Bring this to a conversation <span aria-hidden="true">&rarr;</span></a>
+      <a class="pa-ghost" id="pa-cta" href="#">Or bring this to a one-to-one conversation with me <span aria-hidden="true">&rarr;</span></a>
       <button class="pa-ghost" type="button" id="pa-pdf">Save your result as a PDF</button>
     </div>
-    <p class="pa-close-sub">Start with a conversation.</p>
 
     <div class="pa-restart">
       <button class="pa-quiet" type="button" id="pa-again">Start again</button>
@@ -2041,6 +2065,8 @@
       $('pa-g-msg').hidden = true;
       const lead = leadPayload(first, email);
       lead.gender = gEl.value;
+      /* The session invite on the close follows the same answer. */
+      const inv = $('pa-invite'); if (inv) inv.setAttribute('data-g', gEl.value === 'man' || gEl.value === 'woman' ? gEl.value : '');
       sendLead(lead);
       finish();
     });

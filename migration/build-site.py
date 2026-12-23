@@ -661,7 +661,7 @@ STATIC_FILES = [
     "og-priority-audit.jpg",
     "og-quiz.jpg",
 ]
-STATIC_DIRS = ["covers", "audio"]
+STATIC_DIRS = ["covers", "audio", "media"]
 
 
 # ── STRUCTURED DATA (JSON-LD) ───────────────────────────────────────────

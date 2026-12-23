@@ -31,6 +31,16 @@ message that sent them here. Daniel's words; change them here only.
 
 YOUTUBE_ID = "q3Vfat_Q42M"  # https://youtu.be/q3Vfat_Q42M (15 Dec 2026). Empty shows the placeholder
 
+# THE TRAILER FIRST (Daniel, 23 Dec 2026). GA4 16-22 Dec: 6 in 10 visitors left without
+# pressing play on the 15-minute video. So the page opens on the 60 s vertical trailer
+# (the Instagram story cut, "TRAILER - Story 60s preview"), hosted on the site so it
+# starts at once: muted autoplay with its burned-in captions, a "Tap for sound" button,
+# then "Watch the full video (15 min)" swaps in the YouTube player and starts it.
+# Empty TRAILER_SRC = the old page (YouTube player only).
+TRAILER_SRC = "/media/video-trailer.mp4"
+TRAILER_POSTER = "/media/video-trailer-poster.jpg"
+FULL_LABEL = "Watch the full video (15 min)"
+
 PLACEHOLDER = "The video is in the edit and will be here very soon."
 
 # THE BUTTON WAITS FOR THE INVITATION (Daniel, 15 Dec 2026). The register button
@@ -89,6 +99,17 @@ CSS = """
 .vp .vid iframe{display:block;width:100%;height:100%;border:0}
 .vp .ph{display:flex;align-items:center;justify-content:center;height:100%;padding:24px;
  color:var(--mist);font-size:1rem;background:radial-gradient(ellipse at 50% 40%,#0F2448 0%,#04122A 70%)}
+.vp .trailer{position:relative;margin:0 auto;width:min(100%,calc(72vh*9/16));aspect-ratio:9/16;
+ border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#000;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.vp .trailer video{display:block;width:100%;height:100%;object-fit:cover}
+.vp .snd{position:absolute;right:12px;top:12px;border:0;border-radius:999px;padding:9px 14px;
+ background:rgba(4,18,42,.72);color:#fff;font:600 .85rem/1 'Poppins',system-ui,sans-serif;cursor:pointer}
+.vp .full-go{margin:22px 0 0;display:inline-block;color:var(--cream);background:none;cursor:pointer;
+ font:600 1rem/1.2 'Poppins',system-ui,sans-serif;padding:10px 4px;border:0;border-bottom:1px solid rgba(232,198,95,.6)}
+.vp .full-go:hover,.vp .full-go:focus-visible{color:var(--gold)}
+.vp.has-trailer .vid{display:none}
+.vp.has-trailer.full .vid{display:block}
+.vp.has-trailer.full .trailer,.vp.has-trailer.full .full-go{display:none}
 .vp .note{margin:2px 0 0;color:var(--slate);font-size:.9rem}
 .vp .wait{margin:22px 0 0;color:var(--slate);font-size:.92rem}
 .vp.locked .cta{display:none}
@@ -115,9 +136,16 @@ def _frame(e) -> str:
 def inner(e) -> str:
     m, w = DOORS["M"], DOORS["W"]
     locked = "" if SHOW_FROM_START else " locked"
+    tr = ""
+    if TRAILER_SRC and YOUTUBE_ID:
+        locked += " has-trailer"
+        tr = (f'<div class="trailer"><video id="px-tr" src="{e(TRAILER_SRC)}" poster="{e(TRAILER_POSTER)}" '
+              'muted autoplay playsinline preload="auto"></video>'
+              '<button type="button" class="snd" id="px-snd">Tap for sound</button></div>\n'
+              f'    <button type="button" class="full-go" id="px-full">{e(FULL_LABEL)} <span aria-hidden="true">&rarr;</span></button>\n    ')
     return f"""  <div class="vp{locked}" data-door="">
     <h1 class="js-h" data-m="{e(m['heading'])}" data-w="{e(w['heading'])}">{e(BOTH_HEADING)}</h1>
-    <div class="vid">{_frame(e)}</div>
+    {tr}<div class="vid">{_frame(e)}</div>
     <p class="wait">{e(WAIT_NOTE)}</p>
     <div class="cta">
       <div class="one">
@@ -189,12 +217,32 @@ def script() -> str:
       if (!sent[marks[i]] && t / d * 100 >= marks[i]) { sent[marks[i]] = 1; ga('video_progress', {version: v || 'none', percent: marks[i]}); }
     }
   }
+  // The trailer: muted autoplay, sound on tap, then the full video on its button.
+  var tr = document.getElementById('px-tr'), snd = document.getElementById('px-snd'), fullBtn = document.getElementById('px-full');
+  var player = null, wantFull = false;
+  if (tr) {
+    var started = false;
+    tr.addEventListener('playing', function () { if (!started) { started = true; ga('trailer_start', {version: v || 'none'}); } });
+    tr.addEventListener('ended', function () { ga('trailer_end', {version: v || 'none'}); if (snd) snd.style.display = 'none'; });
+    if (snd) snd.addEventListener('click', function () {
+      tr.muted = false; if (tr.ended) tr.currentTime = 0;
+      try { tr.play(); } catch (e) {}
+      snd.style.display = 'none'; ga('trailer_sound', {version: v || 'none'});
+    });
+    if (fullBtn) fullBtn.addEventListener('click', function () {
+      try { tr.pause(); } catch (e) {}
+      box.classList.add('full'); wantFull = true;
+      ga('full_video_click', {version: v || 'none', trailer_seconds: Math.round(tr.currentTime || 0)});
+      if (player && player.playVideo) { try { player.playVideo(); } catch (e) {} }
+      try { box.querySelector('.vid').scrollIntoView({behavior: 'smooth', block: 'center'}); } catch (e) {}
+    });
+  }
   window.onYouTubeIframeAPIReady = function () {
     var p = new YT.Player('px-yt', {events: {onStateChange: function (ev) {
       if (ev.data === 1) { if (!timer) timer = setInterval(function () { tick(p); }, 1000); }
       else { if (timer) { clearInterval(timer); timer = null; } tick(p); }
       if (ev.data === 0) reveal('end');
-    }}});
+    }, onReady: function () { player = p; if (wantFull) { try { p.playVideo(); } catch (e) {} } }}});
   };
   var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
 })();

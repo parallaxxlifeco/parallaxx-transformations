@@ -41,8 +41,8 @@ TRAILER_SRC = "/media/video-trailer.mp4"            # vertical 9:16, shown on ph
 TRAILER_POSTER = "/media/video-trailer-poster.jpg"
 # Landscape 16:9 cut, shown on wider screens (desktop, tablets held sideways).
 # Empty = the vertical cut everywhere. Drop the file in media/ and set both names.
-TRAILER_WIDE_SRC = ""
-TRAILER_WIDE_POSTER = ""
+TRAILER_WIDE_SRC = "/media/video-trailer-wide.mp4"
+TRAILER_WIDE_POSTER = "/media/video-trailer-wide-poster.jpg"
 FULL_LABEL = "Watch the full video (15 min)"
 
 PLACEHOLDER = "The video is in the edit and will be here very soon."

@@ -2,6 +2,15 @@
 
 What was changed on the site, and how to update it later. Newest first.
 
+## 24 Dec 2026 · Speaking page SEO: event host, MC and facilitator, Bali (PR #14)
+
+- **Why:** rank Daniel for event host, MC, facilitator and speaker searches while the rest of the site stays coaching-led. Before this the page had "MC" 0 times, "moderator" 0, "Bali" twice; now 2, 1 and 3.
+- **Title and description** (`migration/build-site.py`, Speaking route): "Event Host, MC and Facilitator | Daniel Lawson, Bali" and "Daniel Lawson is an event host, MC, facilitator and speaker based in Bali. He turns your audience into participants at conferences, offsites and retreats." Share title and description unchanged.
+- **Copy, Daniel's wording as written:** under the H1 "Based in Bali, and I host, speak and facilitate at conferences, company offsites and retreats globally." New first line under Hosting: "Often booked as MC, host or panel moderator, I bring more than the running order, because I believe an event comes to life through its audience." No other copy changed. `.sp-three p + p` adds a small gap between paragraphs in those columns.
+- **Schema:** `page_entity()` Service is now "Event hosting, MC, facilitation and keynote speaking" with serviceType and areaServed (Bali, Worldwide). New `SHOWREEL` dict and `video_entity()` add a VideoObject for the showreel, linked from the WebPage. **If the YouTube video is retitled or replaced, update `SHOWREEL`** (name, upload date, id) as well as `data-yt` in the page.
+- **Alt text** on the showreel cover and the Harlan Ryker and Closer House video covers. Headshots stay empty on purpose.
+- The YouTube title and description are left to Daniel.
+
 ## 24 Dec 2026 · Speaking in the header, About page revised, motion on the speaking page
 
 - **Header:** Speaking added before About on every page. Source is `PtNav v3.dc.html`; pages that bake their own nav get it from `add_speaking_nav()` in `migration/build-site.py`. The speaking page now underlines Speaking (was About). Footer unchanged: Speaking and Facilitating both stay (Daniel).

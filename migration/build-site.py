@@ -380,11 +380,11 @@ ROUTES = [
         bundle="parallaxx-about-page.js",
         bg="#04122A",
         title="Daniel Lawson | Reconnection Coach | Parallaxx",
-        desc="Daniel Lawson runs reconnection work for men and women at Parallaxx: retreats, "
-             "circles and one to one. His own story, and what the work asks of you.",
+        desc="Daniel Lawson coaches men and women who got really good at not needing "
+             "anything. How he got there himself, what changed, and how he works now.",
         og_title="About Daniel Lawson | Parallaxx Transformations",
         og_desc="Daniel Lawson on the years he spent handling everything on his own, what changed, "
-                "and the rooms he now runs for people doing the same.",
+                "and how he coaches people who've done the same.",
         og_img="img/og-about.png",
     ),
     dict(
@@ -468,14 +468,15 @@ ROUTES = [
         # organisers, and pointed at a booking that no longer exists. A
         # description that misdescribes the page costs more in click-through
         # than a rewrite costs in rankings.
-        title="Event and Retreat Facilitation | Parallaxx Transformations",
-        desc="Daniel Lawson facilitates other people's retreats, offsites and stages "
-             "across Europe, the US and Australia. Event design, group facilitation, "
-             "and one to one coaching for attendees.",
-        og_title="Strangers arrive. Friends leave.",
-        og_desc="Daniel Lawson facilitates other people's retreats, offsites and "
-                "stages. Mostly multi-day.",
-        og_img="img/og-speaking.jpg",
+        # 23 Dec 2026: repositioned around the showreel. Live facilitator and
+        # speaker for premium speaker events, not a retreat-only facilitator.
+        title="Live Event Facilitator and Speaker | Daniel Lawson",
+        desc="Daniel Lawson hosts and facilitates premium speaker events, "
+             "conferences, offsites and retreats, and turns your audience into "
+             "participants. Watch the showreel.",
+        og_title="Turn your audience into participants.",
+        og_desc="Daniel Lawson, live facilitator and speaker. Watch the showreel.",
+        og_img="img/og-speaking-live.jpg",
     ),
     dict(
         path="/daniel-lawson-as-seen-in",
@@ -1052,6 +1053,7 @@ def prerender_markup(bundle: str, min_words: int = PRERENDER_MIN_WORDS) -> str:
     # whole time, so nothing looked broken in a browser -- only the copy
     # crawlers read was wrong. That is the worst shape an SEO bug can take.
     html, _ = add_insights_nav(html)
+    html, _ = add_speaking_nav(html)
     html, _, _, _ = detach(html)
     html, _ = relink_blog(html)
 
@@ -1368,6 +1370,32 @@ NAV_INSIGHTS = (
 )
 
 
+# Speaking joined the header on 24 Dec 2026 (Daniel), before About. Same method
+# as Insights: one rewrite here reaches every bundle that bakes its own nav.
+# The second replacement makes the speaking page underline Speaking, where the
+# baked copies still send it to About.
+NAV_ABOUT = (
+    '      <div class="pt-item" data-nav="about">\n'
+    '        <a class="pt-link" href="' + ORIGIN + '/about-daniel-lawson">About</a>\n'
+    '      </div>\n'
+)
+NAV_SPEAKING = (
+    '      <div class="pt-item" data-nav="speaking">\n'
+    '        <a class="pt-link" href="' + ORIGIN + '/daniel-lawson-speaking">Speaking</a>\n'
+    '      </div>\n\n'
+)
+NAV_SPEAKING_PATH = re.compile(
+    r"(\(daniel-lawson-speaking\|facilitating\)\\b/,\s*)'about'")
+
+
+def add_speaking_nav(text: str) -> tuple:
+    """Put Speaking in the primary nav, before About. Idempotent."""
+    if 'data-nav="speaking"' in text or NAV_ABOUT not in text:
+        return text, 0
+    text = text.replace(NAV_ABOUT, NAV_SPEAKING + NAV_ABOUT)
+    return NAV_SPEAKING_PATH.sub(r"\1'speaking'", text), 1
+
+
 def add_insights_nav(text: str) -> tuple:
     """Put Insights in the primary nav, after Testimonials. Idempotent, so the
     bundle built straight from PtNav v3 -- which already has it -- is left
@@ -1546,6 +1574,7 @@ def main() -> int:
     # Bundles: cut the host ties, optionally localise assets.
     total_links = total_gh = total_font = total_assets = total_blog = 0
     total_nav = 0
+    total_spk = 0
     still_on_wix = []
     bundles = [r["bundle"] for r in ROUTES] + ["parallaxx-nav.js", "parallaxx-footer.js"]
     for name in dict.fromkeys(bundles):
@@ -1567,6 +1596,8 @@ def main() -> int:
             return 1
         raw, n_nav = add_insights_nav(raw)
         total_nav += n_nav
+        raw, n_spk = add_speaking_nav(raw)
+        total_spk += n_spk
         text, n_wix, n_gh, n_font = detach(raw)
         text, n_blog = relink_blog(text)
         total_blog += n_blog
@@ -1599,6 +1630,10 @@ def main() -> int:
               "carry their own copy. Update NAV_TESTIMONIALS in this file.")
         return 1
     print(f"nav      {total_nav} bundles given the Insights tab")
+    if total_spk == 0:
+        print("ERROR: no bundle took the Speaking nav item. Update NAV_ABOUT.")
+        return 1
+    print(f"nav      {total_spk} bundles given the Speaking tab")
 
     for f in STATIC_FILES:
         if (REPO / f).exists():

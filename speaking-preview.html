@@ -834,7 +834,274 @@
 }
 
 #pt-foot a:focus-visible{outline:2px solid rgba(232,198,95,.7);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){#pt-foot,#pt-foot *{transition:none!important}}</style>
+@media(prefers-reduced-motion:reduce){#pt-foot,#pt-foot *{transition:none!important}}
+
+  /* ═══ REBUILD 23 DEC 2026 · reel-led layout ═══════════════════════ */
+  #sp-hero{min-height:min(92svh,820px)}
+  #sp-hero .shot img{object-position:center 60%}
+  #sp-hero h1{max-width:17ch}
+  #sp-hero .after{max-width:54ch}
+  .sp-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .sp-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;
+    background:var(--coral);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.02em;text-decoration:none;
+    border:1px solid var(--coral);transition:background .2s,color .2s,border-color .2s}
+  .sp-btn:hover{background:var(--coral-lift);border-color:var(--coral-lift)}
+  .sp-btn.ghost{background:transparent;color:var(--cream);border-color:rgba(241,236,225,.4)}
+  .sp-btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  #sp-stats{background:var(--navy-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sp-stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .sp-stat-row>div{padding:clamp(22px,3vw,34px) clamp(10px,2vw,24px);border-left:1px solid var(--line)}
+  .sp-stat-row>div:first-child{border-left:0;padding-left:0}
+  .sp-stat-row .v{font-family:'Poppins','Montserrat',sans-serif;font-size:clamp(1.9rem,3.6vw,2.6rem);color:var(--gold);line-height:1.05;font-weight:500}
+  .sp-stat-row .k{margin-top:8px;font-size:.82rem;line-height:1.45;color:var(--mist)}
+
+  #sp-reel{padding:clamp(64px,9vw,112px) 0 clamp(40px,6vw,72px)}
+  .sp-reel-head{text-align:center;margin-bottom:clamp(24px,3.4vw,38px)}
+  .sp-reel-head h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-top:12px}
+  .sp-vid{display:block;position:relative;width:100%;max-width:1080px;margin:0 auto;aspect-ratio:16/9;border:0;padding:0;
+    border-radius:18px;overflow:hidden;background:#000;cursor:pointer;box-shadow:0 30px 80px -30px rgba(0,0,0,.75),0 0 0 1px var(--line)}
+  .sp-vid img,.sp-vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+  .sp-vid .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;
+    background:var(--coral);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,80,31,.22);transition:transform .25s}
+  .sp-vid .play svg{margin-left:4px}
+  .sp-vid:hover .play{transform:translate(-50%,-50%) scale(1.07)}
+  .sp-vid:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+  #sp-role{padding:clamp(48px,7vw,96px) 0 clamp(64px,9vw,112px)}
+  .sp-role-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(32px,5vw,72px);align-items:center}
+  #sp-role h2{font-size:clamp(1.8rem,3.8vw,2.7rem);margin-top:14px;max-width:20ch}
+  #sp-role h2 em{font-style:normal;color:var(--gold)}
+  #sp-role .lede{margin-top:20px;font-size:1.04rem;max-width:56ch;color:var(--mist)}
+  #sp-role .sp-three{border-top:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,28px);margin-top:clamp(30px,4vw,44px)}
+  #sp-role .sp-three>div{border:0;border-top:1px solid var(--line);padding:18px 0 0}
+  #sp-role .sp-three .n{font-size:.7rem;letter-spacing:.2em;color:var(--coral);font-weight:700}
+  #sp-role .sp-three h3{font-family:'Poppins','Montserrat',sans-serif;font-weight:500;color:var(--cream);font-size:1.06rem;margin:8px 0 8px;line-height:1.3}
+  #sp-role .sp-three p:not(.n){font-size:.92rem;line-height:1.62}
+  .sp-portrait{border-radius:18px;overflow:hidden;aspect-ratio:9/14;box-shadow:0 0 0 1px var(--line)}
+  .sp-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+
+  #sp-words{background:var(--cream);color:var(--ink);padding:clamp(64px,9vw,112px) 0}
+  #sp-words h2{color:var(--navy);font-size:clamp(1.8rem,4vw,2.8rem);margin-top:12px}
+  .sp-feature{margin-top:clamp(28px,4vw,44px);background:var(--navy);border-radius:20px;padding:clamp(28px,5vw,56px)}
+  .sp-feature blockquote{font-family:'Poppins','Montserrat',sans-serif;font-weight:300;color:var(--cream);
+    font-size:clamp(1.25rem,2.6vw,1.85rem);line-height:1.38;letter-spacing:-.01em;max-width:44ch}
+  .sp-feature blockquote em{font-style:normal;color:var(--gold);font-weight:400}
+  .sp-feature figcaption{margin-top:22px;color:var(--mist);font-size:.88rem}
+  .sp-feature-more{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);color:var(--mist);font-size:.98rem;max-width:60ch}
+  .sp-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px);margin-top:clamp(14px,2vw,22px)}
+  .sp-card{background:var(--cream-2);border:1px solid var(--line-cream);border-radius:16px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+  .sp-card blockquote{font-size:1rem;line-height:1.62;color:var(--ink)}
+  .sp-card figcaption{font-size:.84rem;color:var(--ink-soft)}
+  .sp-card figcaption.with-img{display:flex;align-items:center;gap:12px}
+  .sp-card figcaption img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+  #sp-root .tag{display:inline-block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+    padding:4px 9px;border-radius:999px;margin-right:8px;background:rgba(255,80,31,.12);color:var(--coral-ink)}
+  .sp-feature .tag{background:rgba(232,198,95,.16)!important;color:var(--gold)!important}
+
+  #sp-strip{background:var(--navy-ink)}
+  .sp-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .sp-strip img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+
+  #sp-fit{padding:clamp(64px,9vw,112px) 0 clamp(48px,6vw,72px)}
+  .sp-fit-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+  #sp-fit h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-top:12px;max-width:18ch}
+  #sp-fit .sp-rows>div{border-top:1px solid var(--line);padding:18px 0;color:var(--cream);font-family:'Poppins','Montserrat',sans-serif;font-weight:500;font-size:1.06rem}
+  #sp-fit .sp-rows>div:last-child{border-bottom:1px solid var(--line)}
+  #sp-fit .sp-rows span{display:block;margin-top:6px;font-family:'Montserrat',sans-serif;font-weight:400;font-size:.92rem;color:var(--mist);line-height:1.6}
+  #sp-fit .sp-logos{margin-top:clamp(40px,5vw,60px);opacity:1}
+  #sp-fit .sp-logos img{filter:brightness(0) invert(1);opacity:.75;height:34px}
+  #sp-fit{background:var(--navy)}
+  #sp-strip+#sp-fit{border-top:0}
+
+  #sp-close{background:var(--navy);padding:0 0 clamp(72px,10vw,120px)}
+  #sp-close .sp-close-card h2{margin:12px auto 0;color:var(--cream)}
+  #sp-close .sp-close-card p:not(.sp-label){margin:16px auto 28px;color:var(--mist);text-align:center}
+  #sp-close .sp-close-card .sp-label{margin:0 auto}
+  .sp-close-card{background:linear-gradient(135deg,var(--navy-2),#0E2448);border:1px solid var(--line);border-radius:22px;
+    padding:clamp(34px,6vw,72px);text-align:center}
+  .sp-close-card h2{font-size:clamp(1.9rem,4.2vw,3rem);margin-top:12px}
+  .sp-close-card p:not(.sp-label){margin:16px auto 28px;max-width:52ch}
+
+  @media(max-width:900px){
+    .sp-role-grid,.sp-fit-grid{grid-template-columns:1fr}
+    .sp-portrait{max-width:420px;aspect-ratio:4/5}
+    #sp-role .sp-three{grid-template-columns:1fr}
+    .sp-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sp-strip img{aspect-ratio:1/1}
+  }
+  @media(max-width:700px){
+    .sp-stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sp-stat-row>div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+    .sp-stat-row>div:nth-child(-n+2){border-top:0}
+    .sp-stat-row>div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+    .sp-cards{grid-template-columns:1fr}
+    .sp-vid .play{width:66px;height:66px}
+    .sp-ctas .sp-btn{width:100%}
+  }
+
+  /* ═══ v2 · 23 Dec: hosts-only quotes, settings strip ═══ */
+  .sp-stat-row .v{font-size:clamp(1.35rem,2.6vw,2.1rem)}
+  #sp-words{padding:clamp(56px,8vw,96px) 0}
+  .sp-feature{margin-top:0}
+  .sp-feature figcaption.with-img{display:flex;align-items:center;gap:14px;margin-top:26px}
+  .sp-feature figcaption img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+  .sp-feature figcaption b{color:var(--cream);font-weight:600}
+  .sp-feature-more{border-top:0;padding-top:0}
+  .sp-cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sp-cards.three blockquote{font-family:'Poppins','Montserrat',sans-serif;font-weight:300;font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.4;color:var(--ink)}
+  .sp-cards.three figcaption{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--coral-ink)}
+  .sp-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sp-strip figure{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden}
+  .sp-strip figure img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+  .sp-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;
+    background:linear-gradient(transparent,rgba(3,12,28,.85));color:var(--cream);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  @media(max-width:900px){
+    .sp-cards.three{grid-template-columns:1fr}
+    .sp-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  .sp-cards.hosts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+  .sp-cards.hosts .wide{grid-column:1/-1;background:var(--navy);border-color:var(--navy)}
+  .sp-cards.hosts .wide blockquote{color:var(--cream);font-family:'Poppins','Montserrat',sans-serif;font-weight:300;font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.45;max-width:none}
+  .sp-cards.hosts .wide blockquote em{font-style:normal;color:var(--gold)}
+  .sp-cards.hosts .wide figcaption{color:var(--mist)}
+  .sp-cards.hosts .wide figcaption b{color:var(--cream)}
+  .sp-cards.hosts figcaption img,.sp-cards.hosts .ini{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+  .sp-cards.hosts .ini{display:grid;place-items:center;background:var(--navy);color:var(--gold);font-family:'Poppins',sans-serif;font-weight:500;font-size:.85rem;letter-spacing:.04em}
+  .sp-cards.hosts figcaption b{font-weight:600;color:var(--ink)}
+  @media(max-width:700px){.sp-cards.hosts{grid-template-columns:1fr}}
+  #sp-closer{padding:clamp(56px,8vw,96px) 0;background:var(--navy)}
+  .sp-closer-grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+  .sp-closer-grid .sp-vid{max-width:360px;margin:0;aspect-ratio:9/16}
+  .sp-closer-grid .sp-vid video{object-fit:cover}
+  .sp-closer-quote{margin-top:14px;font-family:'Poppins','Montserrat',sans-serif;font-weight:300;color:var(--cream);font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.4}
+  .sp-vid video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+  #sp-fit .sp-rows>div{font-size:1rem;padding:14px 0}
+  @media(max-width:900px){.sp-closer-grid{grid-template-columns:1fr}.sp-closer-grid .sp-vid{max-width:320px;margin:0 auto}}
+
+  /* ═══ v4 · 23 Dec: tighter, intentional layout ═══ */
+  #sp-hero .veil{background:linear-gradient(90deg,rgba(4,18,42,.94) 0%,rgba(4,18,42,.86) 38%,rgba(4,18,42,.45) 70%,rgba(4,18,42,.2) 100%)!important}
+  #sp-hero .veil2{background:linear-gradient(180deg,rgba(4,18,42,.55) 0%,rgba(4,18,42,0) 30%,rgba(4,18,42,0) 70%,rgba(4,18,42,.85) 100%)!important}
+  #sp-hero .shot img{object-position:70% 55%}
+  @media(max-width:760px){#sp-hero .veil{background:rgba(4,18,42,.8)!important}}
+  #sp-reel{padding:clamp(48px,6vw,80px) 0 clamp(24px,3vw,40px)}
+  #sp-role{padding:clamp(40px,5vw,72px) 0 clamp(48px,6vw,80px)}
+  #sp-words{padding:clamp(48px,6vw,80px) 0}
+  #sp-fit{padding:clamp(48px,6vw,80px) 0 clamp(32px,4vw,48px)}
+  #sp-close{padding:clamp(48px,6vw,80px) 0 clamp(56px,7vw,96px)}
+  .sp-cards.hosts{grid-template-columns:minmax(0,300px) repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,20px)}
+  .sp-cards.hosts .wide{grid-column:1/-1}
+  .sp-cards.hosts .sp-vidcard{grid-row:span 2;padding:0;overflow:hidden;gap:0;background:var(--navy);border-color:var(--navy)}
+  .sp-cards.hosts .sp-vidcard .sp-vid{max-width:none;margin:0;border-radius:0;aspect-ratio:auto;flex:1;min-height:420px;box-shadow:none}
+  .sp-cards.hosts .sp-vidcard .sp-vid video{object-fit:cover}
+  .sp-cards.hosts .sp-vidcard figcaption{padding:14px 18px;color:var(--mist)}
+  .sp-cards.hosts .sp-vidcard figcaption b{color:var(--cream)}
+  .sp-cards.hosts .sp-vidcard .play{width:64px;height:64px}
+  .sp-fit-grid.stacked{grid-template-columns:1fr;gap:clamp(20px,3vw,32px)}
+  #sp-fit .sp-fit-grid.stacked h2{max-width:none}
+  .sp-fit-grid.stacked .sp-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,2.6vw,36px)}
+  #sp-fit .sp-fit-grid.stacked .sp-rows>div{border-bottom:0}
+  #sp-fit .sp-fit-grid.stacked .sp-rows>div:last-child:nth-child(odd){grid-column:1/-1}
+  #sp-strip{padding-bottom:0}
+  #sp-close{background:var(--navy)}
+  @media(max-width:1000px){
+    .sp-cards.hosts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sp-cards.hosts .sp-vidcard{grid-row:auto}
+    .sp-fit-grid.stacked .sp-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:700px){
+    .sp-cards.hosts{grid-template-columns:1fr}
+    .sp-cards.hosts .sp-vidcard .sp-vid{aspect-ratio:9/14;min-height:0}
+    .sp-fit-grid.stacked .sp-rows{grid-template-columns:1fr}
+  }
+  /* ═══ v5 · 24 Dec: no eyebrows, two videos, range line instead of a list ═══ */
+  .sp-vid.corner .play{left:clamp(18px,3.2vw,32px);top:auto;bottom:clamp(16px,2.8vw,28px);transform:none;width:58px;height:58px;box-shadow:0 0 0 7px rgba(255,80,31,.22)}
+  .sp-vid.corner:hover .play{transform:scale(1.07)}
+  #sp-role h2{margin-top:0;max-width:16ch}
+  .sp-portrait{aspect-ratio:4/5}
+  .sp-portrait img{object-position:center}
+  .sp-proof{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.6vw,20px)}
+  .sp-proof .w7{grid-column:span 7}.sp-proof .w5{grid-column:span 5}.sp-proof .w4{grid-column:span 4}
+  .sp-proof .sp-vidcard{padding:0;gap:0;overflow:hidden;background:var(--navy);border-color:var(--navy)}
+  .sp-proof .sp-vidcard .sp-vid{max-width:none;margin:0;border-radius:0;box-shadow:none}
+  .sp-proof .sp-vidcard figcaption{padding:15px 20px;color:var(--mist)}
+  .sp-proof .sp-vidcard figcaption b{color:var(--cream);font-weight:600}
+  .sp-proof .big blockquote{font-family:'Poppins','Montserrat',sans-serif;font-weight:400;font-size:clamp(1.15rem,1.75vw,1.42rem);line-height:1.46}
+  .sp-proof .navy{background:var(--navy);border-color:var(--navy)}
+  .sp-proof .navy blockquote{color:var(--cream);font-weight:300}
+  .sp-proof .navy blockquote em{font-style:normal;color:var(--gold)}
+  .sp-proof .navy figcaption{color:var(--mist)}
+  .sp-proof .navy figcaption b{color:var(--cream)}
+  .sp-proof figcaption{line-height:1.45}
+  .sp-proof figcaption b{font-weight:600}
+  .sp-proof figcaption.with-img img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+  #sp-range{background:var(--navy);padding:clamp(52px,7vw,92px) 0 clamp(44px,5.5vw,72px)}
+  .sp-range-line{font-family:'Poppins','Montserrat',sans-serif;font-weight:300;color:var(--cream);font-size:clamp(1.3rem,2.7vw,2.05rem);line-height:1.42;letter-spacing:-.01em;max-width:32em}
+  #sp-range .sp-logos{margin-top:clamp(32px,4.4vw,54px);opacity:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px 34px}
+  #sp-range .sp-logos img{filter:brightness(0) invert(1);opacity:.78;height:34px;width:auto;max-width:190px;object-fit:contain}
+  #sp-range .sp-logos .msc{height:27px}
+  .sp-strip figcaption{font-size:.92rem;letter-spacing:0;text-transform:none;font-weight:500}
+  #sp-close .sp-close-card h2{margin-top:0}
+  @media(max-width:1000px){
+    .sp-proof .w7,.sp-proof .w5{grid-column:1/-1}
+    .sp-proof .w4{grid-column:1/-1}
+  }
+  @media(max-width:700px){#sp-range .sp-logos{justify-content:flex-start}#sp-range .sp-logos img{height:28px;max-width:150px}#sp-range .sp-logos .msc{height:22px}}
+  #sp-hero .after{max-width:62ch}
+  #sp-role h2{max-width:21ch;text-wrap:balance}
+  #sp-role .sp-three p{color:var(--mist);opacity:1}
+  .sp-proof .big blockquote{font-size:clamp(1.2rem,2.05vw,1.72rem);line-height:1.42}
+  #sp-range .sp-logos img[alt="Solarcon"]{height:48px}
+  #sp-range .sp-logos img[alt="ProTrader X"],#sp-range .sp-logos img[alt="Cafe Coach Bali"]{height:42px}
+  @media(max-width:700px){
+    .sp-vid.corner .play{width:42px;height:42px;left:16px;bottom:14px;box-shadow:0 0 0 5px rgba(255,80,31,.22)}
+    .sp-vid.corner .play svg{width:18px;height:18px}
+    #sp-close .sp-close-card{padding:36px 20px}
+    #sp-close .sp-btn{padding:0 16px;font-size:.82rem;max-width:100%}
+    #sp-range .sp-logos img[alt="Solarcon"]{height:40px}
+  }
+  /* hero v8: photo undarkened, headline under it */
+  #sp-hero{display:block;min-height:0;padding:var(--sp-nav,76px) 0 clamp(20px,2.6vw,36px);background:var(--navy)}
+  #sp-hero .shot{position:relative;inset:auto;margin:0;overflow:hidden;height:clamp(37vw,calc(100svh - 330px),50vw)}
+  #sp-hero .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 9%}
+  #sp-hero .shot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(rgba(4,18,42,0),var(--navy))}
+  #sp-hero h1{position:relative;max-width:none;margin:clamp(14px,1.8vw,26px) 0 0;font-size:clamp(2.2rem,4.6vw,3.9rem);line-height:1.1;text-wrap:balance}
+  .sp-hero-row{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:clamp(16px,1.8vw,24px)}
+  #sp-hero .after{margin:0;max-width:44ch}
+  .sp-hero-row .sp-ctas{margin-top:0;flex:none}
+  @media(max-width:900px){
+    #sp-hero .shot{height:auto;aspect-ratio:5/4}
+    #sp-hero .shot img{object-position:46% 0}
+    .sp-hero-row{display:block}
+    .sp-hero-row .sp-ctas{margin-top:22px}
+  }
+  /* ═══ MOTION · 24 Dec. Hidden start states only exist under .mo, which the
+     script adds once it knows it can bring them back. No script, or reduced
+     motion, means everything is simply visible. ═══ */
+  @keyframes spSettle{from{transform:scale(1.09)}to{transform:none}}
+  @keyframes spPulse{0%{box-shadow:0 0 0 0 rgba(255,80,31,.5)}70%{box-shadow:0 0 0 26px rgba(255,80,31,0)}100%{box-shadow:0 0 0 0 rgba(255,80,31,0)}}
+  @keyframes spGold{from{color:var(--cream)}to{color:var(--gold)}}
+  #sp-hero .shot img{transform-origin:46% 30%;animation:spSettle 3.6s cubic-bezier(.16,.8,.24,1) both}
+  #sp-hero h1 em{animation:spGold .9s ease .75s both}
+  .sp-vid .play{animation:spPulse 2.8s ease-out infinite}
+  .sp-vid .loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;pointer-events:none}
+  .sp-vid .loop.on{opacity:1}
+  .sp-vid .play{z-index:2}
+  #sp-root.mo .rv{opacity:0;transform:translateY(26px)}
+  #sp-root.mo .rv.zoom{transform:scale(.965)}
+  #sp-root.mo .rv.in{opacity:1;transform:none;transition:opacity .85s ease var(--d,0s),transform 1s cubic-bezier(.16,.8,.24,1) var(--d,0s)}
+  #sp-root.mo .sp-range-line .w{opacity:.2}
+  #sp-root.mo .sp-range-line.in .w{opacity:1;transition:opacity .55s ease var(--d,0s)}
+  .sp-proof .sp-card{transition:box-shadow .3s ease,translate .3s ease}
+  .sp-strip figure img{transition:transform 1.1s cubic-bezier(.16,.8,.24,1)}
+  @media(hover:hover){
+    .sp-proof .sp-card:hover{translate:0 -4px;box-shadow:0 22px 44px -26px rgba(4,18,42,.5)}
+    .sp-strip figure:hover img{transform:scale(1.06)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    #sp-hero .shot img,#sp-hero h1 em,.sp-vid .play{animation:none!important}
+    .sp-strip figure img,.sp-proof .sp-card{transition:none!important}
+  }</style>
 </head>
 <body>
 
@@ -899,233 +1166,159 @@
 </header>
 
 <!-- ══════════════════════════════════════════════════════════════
-     01 · HERO
-     The headline is a client's brief, not a claim. "Strangers arrive,
-     friends leave" is what a retreat host asked Daniel for, quoted on
-     the old page in his own words, and on a page whose whole job is
-     proof the customer's sentence outranks anything written here.
+     SPEAKING PAGE, REBUILT 23 DEC 2026 AROUND THE SHOWREEL (v3)
+     Positioning (Daniel, 22 Dec): live facilitator and speaker, not a
+     standard MC. "The event happens with the audience, not in front of
+     them." v2-v3 (Daniel, 23 Dec): open beyond GIVE IT ALL, variety of
+     settings, testimonials only from the hosts who booked him (restored
+     from the old Wix page: Josh, Joe, Maria Alejandra, Julian; the
+     migration had kept only Joe), no heading that narrates the quotes,
+     the Closer House video back on the page.
+     Source of the host quotes: Google Doc "Raw Copy - Personal Leadership".
+     Previous version: _working/Parallaxx Speaking.before-reel-redesign.dc.html
      ══════════════════════════════════════════════════════════════ -->
+
+<!-- 01 · HERO -->
 <section id="sp-hero">
-
-  <figure class="shot sp-shot">
-    <img src="https://static.wixstatic.com/media/111174_107f479d04e9492189d6c7928e1ae8e5~mv2.jpg" alt="Daniel Lawson facilitating, the audience in frame" width="2400" height="1350">
+  <figure class="shot">
+    <img src="/assets/img/speaking-hero-participants.jpg" alt="Two guests on their feet playing rock paper scissors while Daniel Lawson facilitates with a microphone" width="2200" height="1435" fetchpriority="high">
   </figure>
-  <div class="veil"></div>
-  <div class="veil2"></div>
-
-  <div class="inner">
-    <div class="sp-wrap"><div class="sp-col">
-      <p class="sp-label sp-gold-label sp-up">Speaking &amp; Facilitating</p>
-      <h1 class="sp-serif sp-up" style="animation-delay:.1s">Strangers arrive. <em>Friends leave.</em></h1>
-      <p class="after sp-up" style="animation-delay:.2s">That is what one organiser asked me for, and it is more or less what all of them are asking for. <b>Retreats, offsites and stages</b>, mostly multi-day, across Europe, the US and Australia.</p>
-      <p class="after sp-up" style="animation-delay:.28s">This page is here so you can see it is real.</p>
-    </div></div>
+  <div class="sp-wrap">
+    <h1 class="sp-serif sp-up">Turn your audience into <em>participants.</em></h1>
+    <div class="sp-hero-row sp-up" style="animation-delay:.12s">
+      <p class="after">I host, speak and facilitate at conferences, company offsites and retreats.</p>
+      <div class="sp-ctas">
+        <a class="sp-btn" href="#sp-reel">Watch the showreel</a>
+        <a class="sp-btn ghost" href="mailto:dan@parallaxxtransformations.com?subject=Event%20enquiry">Enquire about your event</a>
+      </div>
+    </div>
   </div>
-
 </section>
 
+<!-- 02 · THE SHOWREEL
+     Click-to-load facade: nothing is requested from YouTube until the
+     cover is pressed. Cover is a clean still from the 28 May 2026 footage
+     (B087), not the YouTube thumbnail: no text, no event branding. -->
+<section id="sp-reel">
+  <div class="sp-wrap">
+    <button class="sp-vid" type="button" data-yt="lb1kSVjent8" data-loop="/assets/video/speaking-showreel-loop.mp4" aria-label="Play Daniel Lawson's live facilitator showreel">
+      <img src="/assets/img/speaking-showreel-cover.jpg" alt="" width="1600" height="900" loading="lazy">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+    </button>
+  </div>
+</section>
 
-<!-- ══════════════════════════════════════════════════════════════
-     02 · WHAT IT IS
-     The old page's own idea, kept: the intersection of future dreams
-     and present experience. What changed is the sentence underneath
-     it, which used to run "my aim is not to create better leaders,
-     but rather to show individuals how to lead themselves" -- a
-     reframe by negation, which is not how Daniel talks. It says what
-     the work IS and lets the leaders line arrive as the aside it
-     always was.
-     ══════════════════════════════════════════════════════════════ -->
-<section id="sp-what">
-  <div class="sp-wrap"><div class="grid">
-
+<!-- 03 · WHAT HE DOES
+     Built from his own words on the GIVE IT ALL podcast ("the audience
+     knows that they're taken care of ... it's my job to take care of all
+     of that") and the "Why book me" copy on the old Wix page. -->
+<section id="sp-role">
+  <div class="sp-wrap"><div class="sp-role-grid">
     <div>
-      <p class="sp-label sp-gold-label">The work</p>
-      <p class="big" style="margin-top:16px">I meet an audience where their <em>future dreams</em> and their <em>present experience</em> cross over.</p>
-      <div class="body">
-        <p>Most people working in personal leadership are trying to make better leaders. What I am doing is showing people how to lead themselves, toward a life that is healthier, more functional, and actually going somewhere they chose. Fulfilment and inner peace come out of that. Which, as it happens, makes better leaders too.</p>
-        <p>The work is interactive and it moves. People get out of their heads and back into their hearts, and they do it in front of each other, which is the part that changes things.</p>
+      <h2 class="sp-serif">People join in when they know they&rsquo;re taken care of.</h2>
+      <p class="lede">Your guests came to connect with each other, and that&rsquo;s easier when the experience is curated for them. That&rsquo;s my job, so your speakers and your guests get to be the heroes.</p>
+      <div class="sp-three">
+        <div>
+          <h3>Hosting</h3>
+          <p>Your speakers walk out to people who are ready to listen, your guests know why they&rsquo;re there, and you get to enjoy your event too.</p>
+        </div>
+        <div>
+          <h3>Facilitating</h3>
+          <p>Your guests get out of their heads and into the experience required for lasting change. One client books me to help his hardened sales team to connect with their feelings and cry together.</p>
+        </div>
+        <div>
+          <h3>Speaking</h3>
+          <p>My talks are on connection and self leadership, built around your event and community so it&rsquo;s specific to them.</p>
+        </div>
       </div>
     </div>
-
+    <figure class="sp-portrait">
+      <img src="/assets/img/speaking-with-audience.jpg" alt="Daniel Lawson talking with guests at their table during an event" width="960" height="1200" loading="lazy">
+    </figure>
   </div></div>
 </section>
 
-
-<!-- ══════════════════════════════════════════════════════════════
-     03 · WHY ORGANISERS BOOK HIM
-     Three briefs, verbatim from the old page and unedited. They are
-     set as the largest type on the page after the headline, which is
-     the argument of the whole layout: his customers say it better.
-     ══════════════════════════════════════════════════════════════ -->
-<section id="sp-why" class="on-cream">
-  <div class="sp-wrap"><div class="sp-col" style="max-width:1080px">
-
-    <p class="sp-label">Why organisers book me</p>
-    <h2>Three of them, in their own words.</h2>
-
-    <div class="sp-briefs">
-      <div class="sp-brief">
-        <blockquote>&ldquo;To make his hardened sales team connect with their feelings and cry together.&rdquo;</blockquote>
-        <p class="src">A sales organisation</p>
-      </div>
-      <div class="sp-brief">
-        <blockquote>&ldquo;So that the attendees actually implement the technical elements of the training.&rdquo;</blockquote>
-        <p class="src">A training retreat</p>
-      </div>
-      <div class="sp-brief">
-        <blockquote>&ldquo;So my guests arrive as strangers and <em>leave as friends</em>.&rdquo;</blockquote>
-        <p class="src">A retreat host</p>
-      </div>
+<!-- 04 · FROM THE HOSTS WHO BOOKED HIM
+     Verbatim, whole sentences only. No heading narrating them.
+     Josh, Joe, Maria: Google Doc "Raw Copy - Personal Leadership".
+     Julian: his original in the Google Doc "Testimonial".
+     Pele: SpeakerHub email, 21 Oct 2024. -->
+<section id="sp-words" class="on-cream">
+  <div class="sp-wrap">
+    <div class="sp-proof">
+      <figure class="sp-card sp-vidcard w7">
+        <button class="sp-vid corner" type="button" data-mp4="/assets/video/harlan-ryker-nomadic-closer.mp4" aria-label="Play Harlan Ryker's video about Daniel">
+          <img src="/assets/img/speaking-harlan-cover.jpg" alt="" width="1280" height="720" loading="lazy">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+        </button>
+        <figcaption><b>Harlan Ryker</b> &middot; Chief Operating Officer, Nomadic Closer</figcaption>
+      </figure>
+      <figure class="sp-card big navy w5">
+        <blockquote>&ldquo;Daniel is a master at providing unique value to our attendees that perfectly aligns with our event theme. <em>If you have the opportunity to include Daniel in one of your events, take it.</em>&rdquo;</blockquote>
+        <figcaption class="with-img"><img src="/assets/img/host-josh-king.jpg" alt="" width="48" height="48" loading="lazy"><span><b>Josh King</b><br>Founder, Virtual Solar Club</span></figcaption>
+      </figure>
+      <figure class="sp-card w4">
+        <blockquote>&ldquo;Daniel was a fantastic speaker at our 2nd Swiss Nomad Fest and an exceptional facilitator at our RetreatRetreat.&rdquo;</blockquote>
+        <figcaption class="with-img"><img src="/assets/img/host-pele-weber.jpg" alt="" width="48" height="48" loading="lazy"><span><b>Pel&eacute; Weber</b><br>Co-Owner, Bansko Nomad Fest</span></figcaption>
+      </figure>
+      <figure class="sp-card w4">
+        <blockquote>&ldquo;His facilitation style stood out, engaging participants and creating a welcoming, inclusive environment. Hiring Daniel was a wise investment, with significant ROI.&rdquo;</blockquote>
+        <figcaption class="with-img"><img src="/assets/img/joe-moose.jpg" alt="" width="48" height="48" loading="lazy"><span><b>Joe Moose</b><br>Co-Founder, Solarcon</span></figcaption>
+      </figure>
+      <figure class="sp-card w4">
+        <blockquote>&ldquo;The events fostered fantastic networking opportunities and significantly boosted our food and beverage sales.&rdquo;</blockquote>
+        <figcaption class="with-img"><img src="/assets/img/host-maria-alejandra.jpg" alt="" width="48" height="48" loading="lazy"><span><b>Mar&iacute;a Alejandra Piedrahita</b><br>General Manager, Kiin Living Medell&iacute;n</span></figcaption>
+      </figure>
+      <figure class="sp-card big w5">
+        <blockquote>&ldquo;After attending several times, we decided to collaborate together on a growth retreat. The experience of creating a retreat together was incredibly valuable.&rdquo;</blockquote>
+        <figcaption class="with-img"><img src="/assets/img/host-julian-santa-maria.jpg" alt="" width="48" height="48" loading="lazy"><span><b>Juli&aacute;n Santa Mar&iacute;a</b><br>Founder, Not Tourists</span></figcaption>
+      </figure>
+      <figure class="sp-card sp-vidcard w7">
+        <button class="sp-vid corner" type="button" data-mp4="/assets/video/closer-house-nomadic-closer.mp4" aria-label="Play the Closer House video">
+          <img src="/assets/img/speaking-closer-house-wide.jpg" alt="" width="1280" height="720" loading="lazy">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+        </button>
+        <figcaption><b>Closer House</b> &middot; Nomadic Closer</figcaption>
+      </figure>
     </div>
-
-    <p class="after">What they are hiring is interactive group work with a design built for their event rather than lifted off a shelf. And because I build it backwards from what they want people walking out with, organisers usually end up taking the structural and scheduling notes too. That is not what they came for, and it is the thing they mention afterwards.</p>
-
-  </div></div>
+  </div>
 </section>
 
-
-<!-- ══════════════════════════════════════════════════════════════
-     04 · THE ROOM
-     A full-width band between the claim and the proof. It carried a
-     caption reading '[CLIENT] Name the event and the year here' -- a
-     note to Daniel, live on the public site, exactly like the four
-     image slots above it. Removed rather than guessed at: nobody in
-     this repo knows which event this is.
-
-     A captioned photograph is evidence and an uncaptioned one is
-     decoration, so this is worth coming back to. Add the caption when
-     the event and the year are confirmed.
-     ══════════════════════════════════════════════════════════════ -->
-<section id="sp-band">
-  <figure>
-    <div class="sp-shot">
-      <img src="https://static.wixstatic.com/media/e1784d_c305d407e8e046b6b9f20129ebf7ee40~mv2.jpg/v1/fill/w_147,h_67,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/e1784d_c305d407e8e046b6b9f20129ebf7ee40~mv2.jpg" alt="An audience during one of Daniel Lawson's sessions" width="2400" height="1050">
-    </div>
-  </figure>
-</section>
-
-
-<!-- ══════════════════════════════════════════════════════════════
-     05 · PROOF
-     Joe Moose's words, verbatim from the live page. Nothing here is
-     paraphrased and nothing is trimmed mid-sentence.
-     [CLIENT] "Co-Founder, Solarcon" came off the old build, not off
-     the harvested page, which named him only in an image filename.
-     Confirm the title before this ships.
-     ══════════════════════════════════════════════════════════════ -->
-<section id="sp-proof">
-  <div class="sp-wrap"><div class="sp-col">
-
-    <p class="sp-label sp-gold-label">What an organiser said afterwards</p>
-
-    <blockquote class="sp-quote">&ldquo;His facilitation style stood out, engaging participants and creating a welcoming, inclusive environment. Many attendees reported <em>significant improvements in their personal and professional lives</em> due to insights gained during Daniel&rsquo;s sessions.&rdquo;</blockquote>
-
-    <div class="sp-attrib">
-      <img src="https://static.wixstatic.com/media/e1784d_74e7b25af8bf453f8aca6e9c7341fee0~mv2.jpg/v1/crop/x_41,y_0,w_743,h_824/fill/w_160,h_178,al_c,q_85,enc_avif,quality_auto/329826931_1575276226277588_6345573999120963646_n5-ezgif_com-webp-to-jpg-converter.jpg"
-           alt="Joe Moose" width="160" height="178" loading="lazy">
-      <div>
-        <p class="n">Joe Moose</p>
-        <p class="r">Co-Founder, Solarcon &middot; Solar Villa retreat</p>
-      </div>
-    </div>
-
-    <p class="sp-more">&ldquo;Hiring Daniel was a wise investment, with significant ROI. Participants continue to see long-term positive impacts. Daniel tailored his approach to meet our specific needs and adapted effortlessly to unexpected changes, ensuring sessions remained relevant and impactful.&rdquo;</p>
-
+<!-- 05 · RANGE. Replaces the list of events (Daniel, 23 Dec: "a bit CV
+     like"). One sentence for the variety, logos for the names. -->
+<section id="sp-range">
+  <div class="sp-wrap">
+    <p class="sp-range-line">I&rsquo;ve turned audiences into participants at sales retreats in Mexico and the Dominican Republic, with traders in Bangkok and digital nomads in Switzerland, and at my own speaker events in Medell&iacute;n, Sofia and Bali.</p>
     <div class="sp-logos">
-      <img src="https://static.wixstatic.com/media/e1784d_978cc98b14a14a548387e10c1a1accb0~mv2.png/v1/crop/x_86,y_0,w_8304,h_4418/fill/w_220,h_117,al_c,q_85,enc_avif,quality_auto/1-02.png" alt="Solarcon" loading="lazy">
-      <img src="https://static.wixstatic.com/media/e1784d_0d18023878014cd193fca1e69ee17a39~mv2.webp/v1/fill/w_130,h_68,al_c,q_85,enc_avif,quality_auto/e1784d_0d18023878014cd193fca1e69ee17a39~mv2.webp" alt="ProTrader X" loading="lazy">
-      <img src="https://static.wixstatic.com/media/e1784d_8540d4c3c9b94831a4e2a8533ed1d15b~mv2.png/v1/crop/x_0,y_463,w_1080,h_166/fill/w_300,h_46,al_c,q_85,enc_avif,quality_auto/contier%20(1).png" alt="Virtual Solar Club" loading="lazy">
-      <img src="https://static.wixstatic.com/media/e1784d_2eeefa7c508d4983b0836638f833db50~mv2.png/v1/crop/x_0,y_358,w_1080,h_309/fill/w_210,h_60,al_c,q_85,enc_avif,quality_auto/contier.png" alt="Nomadic Closer" loading="lazy">
-      <img src="https://static.wixstatic.com/media/e1784d_93e1dbdf647649508a130e959df3b7dc~mv2.png/v1/fill/w_142,h_126,al_c,q_85,enc_avif,quality_auto/e1784d_93e1dbdf647649508a130e959df3b7dc~mv2.png" alt="Cafe Coach Bali" loading="lazy">
+      <img src="/assets/img/contier-20-1-crop1080x166-0-463.png" alt="Virtual Solar Club" loading="lazy">
+      <img class="msc" src="/assets/img/logo-my-solar-claim.png" alt="My Solar Claim" width="600" height="100" loading="lazy">
+      <img src="/assets/img/img-logo-978cc-crop8304x4418-86-0.png" alt="Solarcon" loading="lazy">
+      <img src="/assets/img/e1784d-0d18023878014cd193fca1e69ee17a39-mv2.webp" alt="ProTrader X" loading="lazy">
+      <img src="/assets/img/contier-crop1080x309-0-358.png" alt="Nomadic Closer" loading="lazy">
+      <img src="/assets/img/cafe-coach-bali.png" alt="Cafe Coach Bali" loading="lazy">
     </div>
-    <p class="sp-logos-note">Events and communities I have facilitated for</p>
-
-  </div></div>
+  </div>
 </section>
 
-
-<!-- ══════════════════════════════════════════════════════════════
-     06 · SCOPE
-     A reference block rather than a sell. Somebody who has already
-     decided needs to know what is on the table and what kind of event
-     this suits, and they need it in one screen without a form.
-     ══════════════════════════════════════════════════════════════ -->
-<section id="sp-scope" class="on-cream">
-  <div class="sp-wrap"><div class="sp-col" style="max-width:1080px">
-
-    <p class="sp-label">What I get brought in for</p>
-    <h2>Three things, usually in this order.</h2>
-
-    <div class="sp-three">
-      <div>
-        <p class="n">01</p>
-        <h3>Event design</h3>
-        <p>Planning the arc of the thing before it exists, so every session builds on the one before it instead of sitting beside it.</p>
-      </div>
-      <div>
-        <p class="n">02</p>
-        <h3>Group facilitation</h3>
-        <p>The sessions themselves. Interactive, and built to get a group of people connecting with each other rather than watching someone at the front.</p>
-      </div>
-      <div>
-        <p class="n">03</p>
-        <h3>One to one, for your attendees</h3>
-        <p>Private coaching alongside the event, for the people who want to go further than a group session lets them.</p>
-      </div>
-    </div>
-
-    <div class="sp-split">
-      <div>
-        <h4>Where this works best</h4>
-        <div class="sp-rows">
-          <div>Multi-day and multi-week immersions<span>Full immersion, small enough that people are known by the end of it.</span></div>
-          <div>Lifestyle creation retreats<span>Where the outcome is how somebody lives afterwards.</span></div>
-          <div>Strategy and education retreats<span>The how-to, with the self-management that makes it stick.</span></div>
-          <div>Breathwork and meditation retreats<span>For the integration, so it comes home with them.</span></div>
-          <div>Community and relationship retreats<span>Connection and belonging, within themselves and with each other.</span></div>
-        </div>
-      </div>
-      <div>
-        <h4>Industries I have worked in</h4>
-        <div class="sp-tags">
-          <span>Remote Sales</span>
-          <span>Forex Trading</span>
-          <span>Entrepreneurship</span>
-          <span>Lifestyle Design</span>
-          <span>Personal Development</span>
-          <span>Holistic Health</span>
-        </div>
-      </div>
-    </div>
-
-  </div></div>
+<!-- 06 · SETTINGS -->
+<section id="sp-strip" aria-label="Daniel in different rooms">
+  <div class="sp-strip">
+    <figure><img src="/assets/img/speaking-workshop.jpg" alt="Daniel running a workshop in front of a screen" width="800" height="1000" loading="lazy"><figcaption>Workshop</figcaption></figure>
+    <figure><img src="/assets/img/speaking-keynote-stage.jpg" alt="Daniel Lawson in a blazer under stage lights, speaking into a microphone" width="800" height="1000" loading="lazy"><figcaption>Keynote</figcaption></figure>
+    <figure><img src="/assets/img/speaking-sales-retreat.jpg" alt="Daniel Lawson facilitating a sales team retreat by the pool" width="800" height="1000" loading="lazy"><figcaption>Sales retreat</figcaption></figure>
+    <figure><img src="/assets/img/speaking-founders-breakfast.jpg" alt="Daniel Lawson facilitating Founders Breakfast" width="800" height="1000" loading="lazy"><figcaption>Founders Breakfast</figcaption></figure>
+  </div>
 </section>
 
-
-<!-- ══════════════════════════════════════════════════════════════
-     07 · CLOSE
-     A credibility page ends in an address, not in a pill that says
-     ENQUIRE NOW. The old page ended in exactly that, in gold, and it
-     was the loudest thing on a page nobody had asked to be sold on.
-
-     It used to carry an aside underneath sending anyone who arrived
-     for themselves rather than for an event over to the two doors.
-     Removed 25 Aug, along with the same block on the Contact page:
-     the footer already carries both doors on every page of the site,
-     so it was a third route to somewhere the reader could already
-     get, sitting on the one block that should say a single thing.
-     ══════════════════════════════════════════════════════════════ -->
+<!-- 07 · CLOSE -->
 <section id="sp-close">
-  <div class="sp-wrap"><div class="grid">
-
-    <div>
-      <p class="sp-label sp-gold-label">If you are putting something together</p>
-      <h2>Write to me about it.</h2>
-      <p>Tell me who is coming, how long you have got, and what you want them walking out with. <a href="mailto:daniel@parallaxxtransformations.com">daniel@parallaxxtransformations.com</a> &mdash; it comes to my own inbox.</p>
-    </div>
-
+  <div class="sp-wrap"><div class="sp-close-card">
+    <h2 class="sp-serif">Tell me about your event.</h2>
+    <p>Who&rsquo;s coming, when it is, and what you want them to leave with. We&rsquo;ll figure out together if it&rsquo;s a good fit.</p>
+    <a class="sp-btn" href="mailto:dan@parallaxxtransformations.com?subject=Event%20enquiry">dan@parallaxxtransformations.com</a>
   </div></div>
 </section>
+
 
 <footer id="pt-foot">
   <div id="pt-foot-inner">
@@ -1366,6 +1559,91 @@
     var chromeRoot = (typeof root !== 'undefined' && root && root.getElementById) ? root : document;
     try{ initPtNav(chromeRoot); }catch(e){ if(window.console) console.warn('[px] ptnav', e); }
     try{ initPtFooter(chromeRoot); }catch(e){ if(window.console) console.warn('[px] ptfooter', e); }
+
+    /* SHOWREEL FACADE. Nothing loads from YouTube until the cover is pressed. */
+    try{
+      var vr = (chromeRoot && chromeRoot.querySelectorAll) ? chromeRoot : document;
+      vr.querySelectorAll('.sp-vid').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if(btn.dataset.live === '1') return;
+          btn.dataset.live = '1';
+          var mp4 = btn.getAttribute('data-mp4');
+          if(mp4){
+            var v = document.createElement('video');
+            v.src = mp4; v.controls = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline','');
+            btn.querySelectorAll('.play').forEach(function(n){ n.remove(); });
+            btn.appendChild(v); v.play().catch(function(){});
+            return;
+          }
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allowFullscreen = true; f.title = btn.getAttribute('aria-label') || 'Video';
+          btn.querySelectorAll('.play').forEach(function(n){ n.remove(); });
+          btn.appendChild(f);
+        });
+      });
+    }catch(e){ if(window.console) console.warn('[px] reel', e); }
+
+    /* MOTION. Sections ease in once as they come into view; a short silent clip
+       plays behind the showreel's play button while it is on screen. */
+    try{
+      var mr = document.getElementById('sp-root');
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(mr && !still && 'IntersectionObserver' in window){
+        var rv = function(sel, step, cls){
+          mr.querySelectorAll(sel).forEach(function(el, i){
+            el.classList.add('rv'); if(cls) el.classList.add(cls);
+            el.style.setProperty('--d', (i * step).toFixed(2) + 's');
+          });
+        };
+        rv('#sp-reel .sp-vid', 0, 'zoom');
+        rv('#sp-role h2,#sp-role .lede', .1);
+        rv('#sp-role .sp-three>div', .12);
+        rv('#sp-role .sp-portrait', 0, 'zoom');
+        mr.querySelectorAll('.sp-proof>figure').forEach(function(el, i){
+          el.classList.add('rv'); el.style.setProperty('--d', [0,.12,0,.1,.2,0,.12][i % 7] + 's');
+        });
+        rv('#sp-range .sp-logos img', .08);
+        rv('.sp-strip figure', .1);
+        rv('#sp-close .sp-close-card', 0);
+        var line = mr.querySelector('.sp-range-line');
+        if(line){
+          var words = line.textContent.split(' '); line.textContent = '';
+          words.forEach(function(w, i){
+            var sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w;
+            sp.style.setProperty('--d', (i * .045).toFixed(2) + 's');
+            line.appendChild(sp); if(i < words.length - 1) line.appendChild(document.createTextNode(' '));
+          });
+        }
+        mr.classList.add('mo');
+        var io = new IntersectionObserver(function(es){
+          es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+        mr.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+        if(line) io.observe(line);
+
+        var save = navigator.connection && navigator.connection.saveData;
+        mr.querySelectorAll('.sp-vid[data-loop]').forEach(function(btn){
+          if(save) return;
+          var v = null;
+          var vo = new IntersectionObserver(function(es){
+            var on = es[0].isIntersecting;
+            if(btn.dataset.live === '1'){ if(v) v.remove(); vo.disconnect(); return; }
+            if(on && !v){
+              v = document.createElement('video');
+              v.className = 'loop'; v.muted = true; v.loop = true; v.playsInline = true;
+              v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true');
+              v.addEventListener('playing', function(){ v.classList.add('on'); });
+              v.src = btn.getAttribute('data-loop'); btn.appendChild(v);
+            }
+            if(v){ if(on) v.play().catch(function(){}); else v.pause(); }
+          }, {threshold:.25});
+          vo.observe(btn);
+          btn.addEventListener('click', function(){ if(v) v.remove(); vo.disconnect(); });
+        });
+      }
+    }catch(e){ if(window.console) console.warn('[px] motion', e); var m0 = document.getElementById('sp-root'); if(m0) m0.classList.remove('mo'); }
 })();
 </script>
 </body>

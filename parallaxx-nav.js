@@ -333,6 +333,10 @@
         </div>
       </div>
 
+      <div class="pt-item" data-nav="speaking">
+        <a class="pt-link" href="https://www.parallaxxtransformations.com/daniel-lawson-speaking">Speaking</a>
+      </div>
+
       <div class="pt-item" data-nav="about">
         <a class="pt-link" href="https://www.parallaxxtransformations.com/about-daniel-lawson">About</a>
       </div>
@@ -396,7 +400,7 @@
       [/^\/(men|the-reconnected-man|the-archetype-quiz)\b/,      'men'],
       [/^\/(women|the-reconnected-woman|priority-audit)\b/,      'women'],
       [/^\/about-daniel-lawson\b/,                              'about'],
-      [/^\/(daniel-lawson-speaking|facilitating)\b/,             'about'],
+      [/^\/(daniel-lawson-speaking|facilitating)\b/,             'speaking'],
       [/^\/testimonials-daniel-lawson\b/,                       'testimonials'],
       [/^\/(contact-daniel-lawson|book-a-call)/,                 'contact']
     ];

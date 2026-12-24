@@ -2,6 +2,40 @@
 
 What was changed on the site, and how to update it later. Newest first.
 
+## 24 Dec 2026 · Speaking in the header, About page revised, motion on the speaking page
+
+- **Header:** Speaking added before About on every page. Source is `PtNav v3.dc.html`; pages that bake their own nav get it from `add_speaking_nav()` in `migration/build-site.py`. The speaking page now underlines Speaking (was About). Footer unchanged: Speaking and Facilitating both stay (Daniel).
+- **About page:** his story kept in his sentences, the hut added with his own meaning (he never had to ask to JOIN anyone else's). Removed: numbered labels, handwriting lines, his own words in quote marks, the numbers strip (it is on the home page), the Confucius line, "between Bali and Bulgaria". Added: links to The Reconnected Man, The Reconnected Woman and Speaking, using the live headline of each page. If one of those is reworded, change it on About too.
+- **About photos:** `about-daniel-lawson.jpg` (Photo Exports DSC05029), `about-feeling-more.jpg` (DSC06606), `about-door-men.jpg` (IMG_3465-Edit), `about-door-women.jpg` (brightened from rw-hero-circle), `about-door-speaking.jpg`.
+- **Speaking motion:** sections ease in once on scroll, hero photo settles, and an 11 second silent clip (`speaking-showreel-loop.mp4`, 1.5 MB) plays behind the showreel play button while it is on screen. Off for visitors who ask for reduced motion; the clip is also off in data saver. All of it sits under the MOTION markers in `Parallaxx Speaking.dc.html`.
+- Previous About: `_working/Parallaxx About v4.before-24-dec.dc.html`.
+
+## 24 Dec 2026 · Speaking page revised (v5, replaces several v4 choices below)
+
+- **Showreel cover:** a clean still from the 28 May 2026 footage (`B087`, 2.9 s), `speaking-showreel-cover.jpg`. The YouTube thumbnail is no longer used on this page.
+- **Eyebrow labels and 01/02/03 numbers removed.** Don't bring them back: Daniel reads them as a generic AI look.
+- **Videos:** Harlan Ryker (`harlan-ryker-nomadic-closer.mp4`, from `Downloads/Haylan.mp4`) and the new widescreen Closer House cut, 0:43 (`closer-house-nomadic-closer.mp4`, 1080p, 14 MB, with its own cover). Both were made in the Live Facilitator Reel folder; its logbook says how to rebuild them.
+- **Quotes:** Jonas out. Pele Weber in (SpeakerHub email, 21 Oct 2024). Maria's line was a condensed one, now a verbatim sentence. Julian's now comes from his original testimonial doc. All quotes are whole sentences as written.
+- **List of events removed**, replaced by one sentence and the logos. My Solar Claim logo added (from resources.mysolarclaim.com).
+- **Copy** rewritten from his own podcast lines and the "Why book me" text on the old Wix page.
+- **Hero photo:** `speaking-hero-participants.jpg` (Photo Exports `DSC06184-Mejorado-NR.jpg`, guests playing rock paper scissors). No dark overlay; the headline sits under it. The share image is cut from the same photo. The poolside retreat photo moved to the photo row and replaced the branded "Speaker event" one.
+- **Keynote photo** in the photo row: `speaking-keynote-stage.jpg` (Photo Exports `DSC05946.jpg`, blazer, stage light, close up).
+- **Headline** is now "Turn your audience into participants." (also the share title and description). The section under it is written through the guests and speakers, and doesn't say "audience" or "show" (Daniel, 24 Dec).
+- Previous version: `_working/Parallaxx Speaking.v4-before-revision.dc.html`.
+
+## 23 Dec 2026 · Speaking page rebuilt around the showreel
+- `/daniel-lawson-speaking/` repositioned: live facilitator and speaker for premium speaker events, conferences, offsites and retreats (was retreat-only). Hero line: "The event happens with the audience, not in front of them."
+- New sections: stats row (28 events, 3 countries, 50-70 a month, #1 in Medellin), showreel (click-to-load youtube-nocookie `lb1kSVjent8`, poster `speaking-showreel-poster.jpg` from his thumbnail), "More than an MC", testimonials (Jody, Matthew, Joe Moose, Amy, Mij, verbatim), photo strip, where I get brought in, logos, enquiry card.
+- Contact email fixed: was daniel@ (does not exist), now dan@parallaxxtransformations.com.
+- New images in `migration/wix-assets/img/`: speaking-room-wide, -ovation, -hands, -connect, -floor, -daniel, -showreel-poster, og-speaking-live (stills from the reel's trimmed originals).
+- Meta title/description/og updated in `migration/build-site.py` ROUTES.
+- To change the reel: swap the `data-yt` id on `.sp-vid` in `Parallaxx Speaking.dc.html`, rerun `build-speaking-bundle.py`.
+- Backup of the old page: `_working/Parallaxx Speaking.before-reel-redesign.dc.html`.
+- v3 (same day, Daniel's notes): less GIVE IT ALL, more settings. Testimonials now hosts only (Josh King, Joe Moose, Maria Alejandra Piedrahita, Julian Santa Maria, Jonas), restored from the Google Doc "Raw Copy - Personal Leadership" (the Wix migration had kept only Joe). No heading over the quotes. Closer House video back (self-hosted, click to play: wix-assets/video/video-a6961c80d0-720p.mp4, poster speaking-closer-house.jpg). "Where I've been booked" list. The numbers row under the hero was removed at Daniel's call (didn't add value). New photos from Photo Exports: speaking-hero-retreat, -portrait-keynote, -ted-circles, -workshop, -talk, -room-point.
+- The old Wix site is still published at luizasammarova.wixsite.com/parallaxx-transforma (useful for recovering copy).
+- v4 layout pass (Daniel: "more intentional space"): showreel heading removed; host quotes as cards with headshots (Josh from the old Wix home page; Maria Alejandra and Julian headshots from the old Wix testimonial slider (editor draft, 4 slides: Joe, Julian, Josh, Maria); Jonas has no photo on Wix so he shows an initial); Closer House video sits inside the testimonials grid; "Where I've been booked" is a two-column list under a full-width heading, now with My Solar Claim (Cancun) and ProTrader X Platinum Partners (Bangkok); logos forced white on navy; darker hero veil for contrast; Founders Breakfast photo (Drive "Founders Breakfast Photos", IMG_9600) and a stage-host photo in the strip; TED Circles recropped on Daniel.
+- Then: TED Circles removed everywhere (Daniel didn't host it); Founders Breakfast photo is founders-breakfast-hero.jpg from the Founders Breakfast webpage (Drive), cropped 4:5 on Daniel; the raw Drive shoot photos were rejected. Strip is now four photos.
+
 ## 16 Dec 2026 · RM and RW pages: client-language copy, January open sessions, registration open again
 
 Daniel approved all of it on 16 Dec 2026.

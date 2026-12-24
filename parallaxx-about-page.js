@@ -1019,7 +1019,81 @@
   color:#B1BFD7;border-bottom-color:#E8C65F;outline:none}
 
 #pt-foot a:focus-visible{outline:2px solid rgba(232,198,95,.7);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){#pt-foot,#pt-foot *{transition:none!important}}`;
+@media(prefers-reduced-motion:reduce){#pt-foot,#pt-foot *{transition:none!important}}
+
+/* ── ABOUT, 24 DEC 2026 ─────────────────────────────────────────────
+   Same language as the speaking page: photographs left undarkened, copy
+   beside or under them, no labels above headings. */
+  #ab-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,47%);min-height:min(calc(100svh - 40px),760px);padding-top:68px;background:#04122A}
+  #ab-hero .copy{align-self:center;width:100%;padding:48px clamp(20px,2vw,28px) 48px max(clamp(20px,4vw,52px),calc((100vw - 1140px)/2))}
+  #ab-hero h1{font-size:clamp(2.1rem,3.1vw,3.05rem);line-height:1.12;color:#F1ECE1}
+  #ab-hero h1 .gold{color:#E8C65F}
+  #ab-hero .copy p{margin-top:24px;font-size:clamp(1.05rem,1.35vw,1.22rem);line-height:1.66;color:#C4CEE0;max-width:38ch}
+  #ab-hero .face{position:relative;margin:0;overflow:hidden}
+  #ab-hero .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 20%;animation:abSettle 3.4s cubic-bezier(.16,.8,.24,1) both}
+  #ab-hero .face::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#04122A 0%,rgba(4,18,42,0) 22%)}
+  @keyframes abSettle{from{transform:scale(1.08)}to{transform:none}}
+  .ab-cream{background:#F1ECE1;color:#3A3630}
+  .ab-two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
+  .ab-two h2,.ab-storyhead,#ab-work h2,#ab-stand h2{font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.18}
+  #ab-what h2,#ab-work h2,.ab-storyhead{color:#1E2A3D}
+  #ab-what p{font-size:1.06rem;line-height:1.78;color:#524C44}
+  #ab-what p+p,.px-row p+p{margin-top:16px}
+  #pxa-band .copy{display:block}
+  #pxa-band .copy p{font-size:clamp(1.45rem,3.2vw,2.75rem);line-height:1.24;color:#F1ECE1;max-width:none}
+  #pxa-band .copy p span{display:block;color:#E8C65F}
+  #pxa-band .veil{background:linear-gradient(180deg,rgba(4,18,42,.12) 0%,rgba(4,18,42,.06) 40%,rgba(4,18,42,.9) 100%)}
+  #pxa-arc{background:#F7F3EA;color:#3A3630}
+  .ab-storyhead span{display:block}
+  .ab-storyhead{margin-bottom:clamp(34px,4vw,56px)}
+  #pxa-arc .px-row:last-child{margin-bottom:0}
+  .ab-link{color:#8A4A33;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(138,74,51,.4);padding-bottom:1px}
+  .ab-link:hover{border-color:currentColor}
+  .ab-note{color:#72685B;font-size:.92em}
+  #ab-stand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,47%);background:#04122A}
+  #ab-stand .copy{align-self:center;width:100%;padding:clamp(48px,6vw,88px) clamp(20px,4vw,64px) clamp(48px,6vw,88px) max(clamp(20px,4vw,52px),calc((100vw - 1140px)/2))}
+  #ab-stand h2{color:#F1ECE1;margin-bottom:26px}
+  #ab-stand .copy p{padding:20px 0;border-top:1px solid rgba(232,198,95,.24);font-size:clamp(1.05rem,1.4vw,1.24rem);line-height:1.6;color:#DCE3EF}
+  #ab-stand h2+p{border-top:0}
+  #ab-stand figure{margin:0;position:relative;min-height:420px;overflow:hidden}
+  #ab-stand figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+  .ab-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,22px);margin-top:clamp(26px,3.2vw,42px)}
+  .ab-door{display:flex;flex-direction:column;background:#04122A;border-radius:16px;overflow:hidden;text-decoration:none;color:#B1BFD7}
+  .ab-door img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:scale .9s cubic-bezier(.16,.8,.24,1)}
+  .ab-door .t{display:block;position:relative;z-index:1;background:#04122A;padding:22px 24px 26px}
+  .ab-door b{display:block;font-family:'Poppins','Montserrat',sans-serif;font-weight:500;font-size:1.2rem;color:#F1ECE1;margin-bottom:8px;transition:color .25s}
+  .ab-door .t span{display:block;font-size:.96rem;line-height:1.6}
+  .ab-door:hover img{scale:1.05}
+  .ab-door:hover b{color:#E8C65F}
+  .ab-door:focus-visible{outline:2px solid #FF501F;outline-offset:3px}
+  #ab-close{background:#0A1D3C}
+  #ab-close h2{color:#F1ECE1}
+  #ab-close p{font-size:1.02rem;line-height:1.74;color:#B1BFD7}
+  #ab-close h2+p{margin-top:16px}
+  .ab-record p+p{margin-top:16px}
+  .ab-record .ab-link{color:#E8C65F;border-color:rgba(232,198,95,.4);margin-right:18px}
+  .ab-record p:nth-child(3) .ab-link{margin-right:0}
+  .ab-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .ab-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:#FF501F;border:1px solid #FF501F;color:#fff;font-weight:700;font-size:.9rem;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+  .ab-btn:hover{background:#FF6A3D;border-color:#FF6A3D}
+  .ab-btn.ghost{background:transparent;border-color:rgba(241,236,225,.4);color:#F1ECE1}
+  .ab-btn.ghost:hover{border-color:#E8C65F;color:#E8C65F}
+  @media(max-width:900px){
+    #ab-hero,#ab-stand,.ab-two{grid-template-columns:1fr}
+    #ab-hero{min-height:0}
+    #ab-hero .face{order:-1;aspect-ratio:1/1;max-height:62svh;width:100%}
+    #ab-hero .face::after{background:linear-gradient(180deg,rgba(4,18,42,0) 74%,#04122A 100%)}
+    #ab-hero .copy{justify-self:start;padding:14px 20px 44px}
+    #ab-stand figure{order:-1;min-height:0;aspect-ratio:5/4}
+    #ab-stand .copy{padding:44px 20px}
+    .ab-doors{grid-template-columns:1fr}
+    #pxa-root #ab-hero{padding-top:68px!important;padding-bottom:0!important}
+    #pxa-root #ab-stand{padding:0!important}
+  }
+  @media(max-width:700px){#pxa-root #ab-hero h1.px-serif{font-size:clamp(1.9rem,8.4vw,2.5rem)!important;line-height:1.14!important}.ab-ctas .ab-btn{width:100%}}
+  #pxa-arc .px-row .media img{object-position:center 12%}
+  @media(max-width:900px){#pxa-arc .px-row .media{aspect-ratio:4/3}}
+  @media(prefers-reduced-motion:reduce){#ab-hero .face img{animation:none}}`;
 
   var HTML = `
 <!-- ══════════════ SITE NAV, BAKED IN ═══════════════════════════════════
@@ -1085,410 +1159,134 @@
 </header>
 
 <div id="pxa-root" style="background:#04122A;color:#B1BFD7;font-family:'Montserrat',system-ui,sans-serif;font-size:16px;line-height:1.7;overflow-x:clip;position:relative">
-<!-- ══════════════ 01 · WHO ════════════════════════════════════════════════
-     ORBIT "CHARACTERS" + NN/G "SUMMARIES" + EVIDENCE HIGH ON THE PAGE.
+<!-- ══════════════════════════════════════════════════════════════
+     ABOUT, REVISED 24 DEC 2026. The job of this page: his story, which is
+     on no other page, and where to go next. His sentences were kept; what
+     went is the furniture around them.
 
-     NN/g: start telling the story the moment people land, in scannable form,
-     with a real photograph of the actual person. Users form fast judgments
-     from very little information -- the halo effect -- so screen one carries
-     disproportionate weight.
-
-     The live page currently opens "DANIEL'S CLIENTS HIRE HIM WHEN THEY WANT
-     TO SHINE AS A HUMAN IN A MEANING DRIVEN WORLD" -- third person, in caps,
-     a sentence about how in demand he is. That is precisely the marketing
-     jargon NN/g found users see straight through.
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section id="pxa-hero">
-  <!-- ▸ SHOT 01 — THE HERO FRAME. Currently the crop already on the live
-       About page. It holds the fold, but it is a studio frame and NN/g rank
-       stock-looking photography 4th on the frustration list. The replacement
-       to shoot: Daniel in a real room he actually works in, three-quarter,
-       straight down the lens, available light, no stage and no mic. Portrait
-       orientation, 2000px minimum on the short edge -- it runs full-height
-       off the edge of the viewport. -->
-  <div class="shot" aria-hidden="true">
-    <img src="https://static.wixstatic.com/media/e1784d_b79c8e912d16444584b8a4726542b886~mv2.png/v1/crop/x_828,y_138,w_1046,h_1225/fill/w_900,h_1400,al_c,q_90,enc_avif,quality_auto/What%20you%20resist%20persists_%20(3).png"
-         alt="" loading="eager">
+     Not to come back without Daniel asking: eyebrow labels and 01/02/03,
+     handwriting lines, his own words in quote marks, the numbers strip
+     (it is on the home page), the Confucius line (not a traceable quote).
+     Previous version: _working/Parallaxx About v4.before-24-dec.dc.html
+     ══════════════════════════════════════════════════════════════ -->
+<section id="ab-hero">
+  <div class="copy">
+    <h1 class="px-serif">
+      <span class="px-line"><span>I hit every target they set.</span></span>
+      <span class="px-line"><span class="gold">It cost me my soul.</span></span>
+    </h1>
+    <p class="px-fade">I&#8217;m Daniel Lawson. I spent thirty years handling everything on my own, and I got really good at not needing anything.</p>
   </div>
+  <figure class="face"><img src="/assets/img/about-daniel-lawson.jpg" alt="Daniel Lawson" width="1360" height="1333" loading="eager"></figure>
+</section>
 
-  <div class="inner">
-    <div style="max-width:min(640px,92%)">
-      <p class="px-hand px-fade" style="font-size:1.6rem;color:#E8C65F;margin-bottom:18px">this is how I got here</p>
-
-      <!-- ▸ THE H1 IS THE BEAT HOME DELIBERATELY HOLDS BACK. Home's block 03
-           ends "Worked fine for about thirty years" and its own copy doc names
-           the next sentence as belonging here. Home sets it up, this pays it
-           off, and neither page says the same sentence twice.
-           The hut line itself is still the spine -- beat 02 and section 06. -->
-      <h1 class="px-serif" style="font-size:clamp(26px,3.3vw,44px);line-height:1.1;color:#F1ECE1;margin-bottom:24px">
-        <span class="px-line"><span style="font-weight:500">I hit every target they set.</span></span>
-        <span class="px-line"><span style="font-weight:300;font-style:italic;font-size:clamp(17px,2.5vw,34px);color:#B1BFD7">It cost me my soul.</span></span>
-      </h1>
-
-      <!-- ONE SENTENCE, AND IT HAS TO CARRY BOTH AVATARS. Not "married men" --
-           that is an offer's language, and this is the only sentence a
-           stranger is guaranteed to read. It names the MECHANISM, which the
-           married man and the high-performing woman genuinely share. -->
-      <p class="px-fade" style="font-size:clamp(17px,1.5vw,21px);line-height:1.62;color:#C4CEE0;max-width:36ch;margin-bottom:12px">
-        I'm Daniel Lawson. I spent thirty years handling everything on my own, and now I coach people who do the same.
-      </p>
-
-    </div>
-  </div>
-
-  <div id="pxa-ribbon" class="px-fade">
-    <div id="pxa-nums">
-      <div><b>1000+</b><i>Lives changed</i></div>
-      <div><b>9</b><i>Countries</i></div>
-      <div><b>6+</b><i>Years facilitating</i></div>
-      <div><b>ICG</b><i>Accredited coach</i></div>
-      <div><b>GIVE IT ALL</b><i>Founder &amp; host</i></div>
+<!-- WHAT HE DOES -->
+<section class="px-sec ab-cream" id="ab-what">
+  <div class="px-head ab-two">
+    <h2 class="px-serif px-fade">Now I coach people who&#8217;ve done the same.</h2>
+    <div class="px-fade">
+      <p>Ask me what I wanted and I&#8217;d have said &#8220;I&#8217;m easy&#8221;, and meant it. Years ago I stopped asking, and that turned into suppressing the want before I even felt it. I&#8217;d figured out it was easier not to.</p>
+      <p>So that&#8217;s what I work on with people now. Getting clear on what you want, asking for it, and feeling what changes when you do. All of it comes back to reconnecting with yourself.</p>
     </div>
   </div>
 </section>
 
-
-<!-- ══════════════ 02 · WHAT I ACTUALLY DO ═════════════════════════════════
-     ORBIT ELEMENT: "RESOLUTION — what problem do they solve?"
-
-     THE MOST IMPORTANT NEW WRITING ON THE PAGE. Missing from v4, v5 and v6
-     entirely, despite being a named element in the model and despite "what
-     does this person actually do" sitting at the top of NN/g's list of what
-     users came to find.
-
-     NO CLIENT TESTIMONIALS ON THIS PAGE. Removed 5 Aug, and the reasoning
-     matters because the research argues the other way if you read it
-     carelessly.
-
-     Orbit's finding is that evidence belongs BESIDE THE CLAIM IT VERIFIES on
-     a high-traffic page rather than siloed. True -- but the operative half is
-     "the claim it verifies". The claim this page makes is *I am someone worth
-     talking to*. Client outcome quotes verify a different claim, *the work
-     works*, which is the offer pages' job and has a page of its own.
-
-     A CONVERSION PAGE IS NOT A SALES PAGE. This page does convert -- Orbit
-     measured 11% of About readers going to Contact next -- but what converts
-     on an About page is trust in the PERSON. Two clients describing their
-     results makes the page about their results, on the one page on the site
-     whose subject is Daniel.
-
-     THE TRUST JOB IS STILL DONE, by record instead of by testimony: the
-     numbers ribbon on screen one, the press names, the accreditations, the
-     nine countries, GIVE IT ALL. NN/g list missing trust indicators among the
-     things that frustrate users; none of those has been removed. What has
-     gone is other people's voices, which were crowding the only page where
-     his should be the only one.
-
-     ▸ IF THIS EVER GETS RE-ADDED, it should be for a stated reason that beats
-       the above, not because a best-practice article says pages convert
-       better with testimonials on them. They do. This one is not that kind
-       of page.
-
-     THE OUTCOMES ARE DELIBERATELY SMALL. From the W-series archive: every
-     woman interviewed described modest internal wins -- a clear no, twice;
-     not sending the message; two or three moments of feeling alive again.
-     The archive's instruction is explicit: do not promise transformation.
-     Same calibration applied to the men's side.
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section class="px-sec" style="background:#F1ECE1;color:#3A3630">
-  <div class="px-head" style="max-width:1140px">
-    <p class="px-label bronze px-fade" style="margin-bottom:16px">01. What I do</p>
-
-    <h2 class="px-serif" style="font-size:clamp(28px,3.6vw,46px);line-height:1.18;color:#1E2A3D;margin-bottom:18px">
-      <span class="px-line"><span>I help people want things again,</span></span>
-      <span class="px-line"><span style="font-style:italic;color:#72685B;font-size:.78em">and say it directly.</span></span>
-    </h2>
-
-    <p class="px-fade" style="font-size:1.04rem;line-height:1.76;color:#5E5850;max-width:62ch">
-      Ask me what I wanted and I'd have said &#8220;I'm easy&#8221;, and meant it. Years ago I stopped asking, and that turned into suppressing the want before I even felt it. I'd figured out it was easier not to.<br><br>That's what I work on now. All of it comes back to reconnecting with yourself.<br><br>I work with men years into a relationship who've disconnected but still care about her. And women who are the most capable person in the room but don't feel like it in their own lives.</p>
-
-
-    <!-- CALIBRATION. This paragraph does more work than it looks like it does:
-         it is the anti-hype clause, and it is what keeps the page on the right
-         side of NN/g's 9th frustration. -->
-    <div class="px-fade" style="max-width:62ch;margin-top:30px;padding-left:22px;border-left:2px solid rgba(160,138,94,.5)">
-      <p style="font-size:1rem;line-height:1.76;color:#5E5850">
-        What you built works.
-      </p>
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════════ 03 · THE BAND ═══════════════════════════════════════════
-     The one place the page stops reading, and the natural home for the
-     biggest photograph on the site.
-
-     ▸ The line is 01 - The Hut in first person. The archive original was
-       'You can't sell a man the way out of a room you're still standing in.'
-       -- a private note to himself about his own business. Second person and
-       'sell' both pointed it at the visitor, so it read as a rule aimed at
-       him rather than a confession. Rewritten 5 Aug: first person, no sales
-       frame, and the double meaning is literally true both ways.
-     ═══════════════════════════════════════════════════════════════════════ -->
+<!-- THE BAND -->
 <section id="pxa-band">
-  <img class="bg" data-px-parallax loading="lazy"
-       alt="Daniel Lawson facilitating a room"
-       src="https://static.wixstatic.com/media/111174_ad3e5fa47d294ff890516b996bbd2d3c~mv2.jpg">
+  <img class="bg" data-px-parallax loading="lazy" alt="Daniel Lawson with his arm raised to a full audience" src="https://static.wixstatic.com/media/111174_ad3e5fa47d294ff890516b996bbd2d3c~mv2.jpg">
   <div class="veil"></div>
   <div class="copy">
-    <p class="px-serif px-fade" style="font-size:clamp(23px,3.2vw,44px);line-height:1.22;color:#F1ECE1;max-width:none">
-      I was the one everyone relied on.
-      <span style="display:block;font-style:italic;color:#E8C65F">No-one knew what was going on with me.</span>
-    </p>
-
+    <p class="px-serif px-fade">I was the one everyone relied on. <span>No-one knew what was going on with me.</span></p>
   </div>
 </section>
 
-
-<!-- ══════════════ 04 · THE CONFLICT ═══════════════════════════════════════
-     ORBIT ELEMENT: "CONFLICT — why did they start this?"
-
-     THREE beats, not five. v6 opened on the headmaster and the engines, which
-     is chronology -- it explains how he became useful, which nobody needs.
-     Conflict is what he was inside, what it cost, and what broke it.
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section class="px-sec" id="pxa-arc" style="background:#F7F3EA;color:#3A3630">
+<!-- THE STORY. Three beats, in the order they happened. -->
+<section class="px-sec" id="pxa-arc">
   <div class="px-head">
+    <h2 class="px-serif px-fade ab-storyhead">I was very good at a life <span>I was disconnected from.</span></h2>
 
-    <!-- ▸ DIALOG SLOT — DELIBERATELY EMPTY. Read this before filling it.
-         Orbit's model asks "what do these people sound like", and v7.1 filled
-         it with 111174_4e1bcc7d... That was wrong: the clip is a RECONNECTED
-         MAN asset, not a self-introduction, and it is declared .px-vid.reel
-         on both avatar pages -- a 9:16 vertical, which this 16:9 slot would
-         have cropped through his head. Removed 5 Aug.
-
-         AND A LONG-FORM ORIGIN STORY DOES NOT GO HERE EITHER. Home's own
-         build note already made this argument about the 12-15 minute
-         interviews: "Nobody three sections above a CTA commits to thirteen
-         minutes. And the ones who click LEAVE FOR YOUTUBE and do not come
-         back. That isn't proof, it's a leak with a play button on it."
-         It is worse on this page than on Home, because the origin story IS
-         this page. An embed here competes with the three beats below it and
-         says the same thing at four times the length.
-
-         WHAT WOULD EARN THE SLOT: a 45-60 second cut, hosted on Wix, that is
-         a TASTE rather than the whole thing -- the same recommendation Home
-         carries. Until that exists the page is already in his voice from the
-         first line, which is what the element is actually asking for.
-
-         If it ever gets built: <button class="px-vid px-fade"> with data-mp4,
-         a poster img, .play and .len. The CSS is still in the stylesheet and
-         the facade handler is still in the script, so it is markup only.
-
-         A link to the long-form belongs at the END, in the setting list,
-         where leaving the page costs nothing because they have read it. -->
-
-    <p class="px-label bronze px-fade" style="margin-bottom:14px">02. Why this exists</p>
-    <h2 class="px-serif" style="font-size:clamp(28px,3.7vw,48px);line-height:1.2;color:#1E2A3D;margin-bottom:clamp(34px,4vw,56px)">
-      <span class="px-line"><span>I was very good at a life</span></span>
-      <span class="px-line"><span style="font-style:italic;color:#72685B;font-size:.78em">I was disconnected from.</span></span>
-    </h2>
-
-    <!-- ── BEAT ONE · THE MACHINE ───────────────────────────────
-         The credential he cannot use on the men's pages. On the relationship
-         work he cannot claim to be ahead of the avatar. Here he can, because
-         he actually left -- and it is the only part of his history that
-         speaks straight to a high performer whose firm has just told her 99%
-         was not enough. Verbatim where it is in quotes. -->
     <div class="px-row px-fade">
-      <div class="media">
-        <img src="https://static.wixstatic.com/media/111174_cf1cabe1fd064e459f2317f9d009da0c~mv2.jpg"
-             alt="Daniel Lawson at a trade show stand during his corporate years" loading="lazy">
-      </div>
+      <div class="media"><img src="https://static.wixstatic.com/media/111174_cf1cabe1fd064e459f2317f9d009da0c~mv2.jpg" alt="Daniel Lawson at a trade show stand during his corporate years" loading="lazy"></div>
       <div>
-        <p class="no">01</p>
         <h3>The goalposts shifted every year.</h3>
-        <p>Business development manager for a tech company in Australia. I was good at it, which is the trap.</p>
-        <blockquote>“I always hit my target, but I traded my soul. Then the next year it goes up another 10%, so I've got to do all of it again, plus a little extra.”</blockquote>
-        <p style="margin-top:14px">I resigned, and lost my sense of identity with it. I'd never checked what was underneath the performance of a good-looking life.</p>
-        <p style="margin-top:14px">I can't tell you what it's like to be a man twenty years into a relationship, or what a woman goes through in her professional life. What I do know is being stuck in the routine of it, disconnected from what matters. And I found the way out.</p>
+        <p>I was a business development manager for a tech company in Australia, and I was good at it, which is the trap. I&#8217;d hit my target, then the next year it went up another 10%, so I had to do all of it again, plus a little extra.</p>
+        <p>I resigned, and lost my sense of identity with it. I&#8217;d never checked what was underneath the performance of a good-looking life.</p>
       </div>
     </div>
 
-    <!-- ── BEAT TWO · THE HUT ───────────────────────────────────
-         ▸ SOURCED FROM 01 - The Hut. The deletion and the half-ask are both
-           in there near-verbatim. Approved for publication 2 Aug 2026. -->
+    <!-- THE HUT. His meaning, corrected by him more than once: he built his own
+         so he never had to ask to JOIN anyone else's. Not "never had to ask
+         anyone for anything". -->
     <div class="px-row flip px-fade">
-      <div class="media">
-        <img src="https://static.wixstatic.com/media/111174_107f479d04e9492189d6c7928e1ae8e5~mv2.jpg"
-             alt="Daniel Lawson facilitating a full room at a GIVE IT ALL evening" loading="lazy">
-      </div>
+      <div class="media"><img src="https://static.wixstatic.com/media/111174_107f479d04e9492189d6c7928e1ae8e5~mv2.jpg" alt="Daniel Lawson facilitating a full GIVE IT ALL evening" loading="lazy"></div>
       <div>
-        <p class="no">02</p>
         <h3>I created my own community.</h3>
-        <p>Rather than ask for inclusion, I built the things others needed, so being needed was guaranteed by design. Stages, communities, an ecosystem of experience. It worked so well, and it kept me safe. Safe from what I really wanted from life.</p>
-        <p style="margin-top:14px">A pattern from before the career, the business, and the building. I'd learned it from a young age: <strong>No want, no ask, no risk, no rejection.</strong> And if I had to, I asked at about 40%, with an easy way out built in. Meant I hardly ever got turned down. Rarely got what I wanted either.</p>
+        <p>In primary school I built the best hut in the schoolyard, so I never had to ask to join anyone else&#8217;s. And I kept doing that as an adult, with stages, events and communities. I built the things others needed, so being needed was guaranteed. It worked so well, and it kept me safe. Safe from what I really wanted from life.</p>
+        <p>I&#8217;d learned it from a young age: <strong>No want, no ask, no risk, no rejection.</strong> And if I had to, I asked at about 40%, with an easy way out built in. Meant I hardly ever got turned down. Rarely got what I wanted either.</p>
       </div>
     </div>
 
-    <!-- ── BEAT THREE · THE TURN ────────────────────────────────
-         The real asset, daniel-conversation.jpg, goes on the beat where he
-         ARRIVES rather than on either of the two where he is still inside it.
-         Square crop, coral marker: one row is allowed to break the grid,
-         because one moment in the story is the hinge. -->
     <div class="px-row turn px-fade">
-      <div class="media">
-        <img src="https://static.wixstatic.com/media/111174_36d2347a86fd4315b960a3f1082c14af~mv2.jpg"
-             alt="Daniel Lawson laughing, eyes closed, on the coast" loading="lazy">
-      </div>
+      <div class="media"><img src="https://static.wixstatic.com/media/111174_36d2347a86fd4315b960a3f1082c14af~mv2.jpg" alt="Daniel Lawson laughing, eyes closed, on the coast" loading="lazy"></div>
       <div>
-        <p class="no">03</p>
         <h3>Full expression of desire, and heartbreak.</h3>
-        <p>I fell in love for the first time at thirty-one. Heading into year two, something felt off. But nothing was wrong, and that was easy enough to let go. Instead I did the thing I'd avoided my whole life. I put my wants on the table and asked fully, so I'd get a full answer. My fears came true. We ended it, and I found myself on my villa floor in a puddle of tears, heartbroken for the first time in my life.</p>
-        <p style="margin-top:14px">The ask is how I found out it was already over. Without it we'd have wasted years tolerating mediocrity and never known. It was also the first time I felt anything deeply, and that opened a whole range of emotions I'd never had access to. <strong>A no stopped being a failure and became an answer.</strong> Now asking directly feels like a superpower. Yes is great. No is the truth, and the truth is what I need for the next move.</p>
+        <p>I fell in love for the first time at thirty-one. Heading into year two, something felt off. But nothing was wrong, and that was easy enough to let go. Instead I did the thing I&#8217;d avoided my whole life. I put my wants on the table and asked fully, so I&#8217;d get a full answer. My fears came true. We ended it, and I found myself on my villa floor in a puddle of tears, heartbroken for the first time in my life.</p>
+        <p>The ask is how I found out it was already over. Without it we&#8217;d have wasted years tolerating mediocrity and never known. It was also the first time I felt anything deeply, and that opened a whole range of emotions I&#8217;d never had access to. <strong>A no stopped being a failure and became an answer.</strong> Now asking directly feels like a superpower. Yes is great. No is the truth, and the truth is what I need for the next move.</p>
+        <p><a class="ab-link" href="https://youtu.be/1Dn8Cf5bRYo" target="_blank" rel="noopener">Watch the full story</a> <span class="ab-note">(about forty minutes)</span></p>
       </div>
     </div>
-
-    <p class="px-hand px-fade" style="font-size:1.4rem;color:#7C663A">many of us continue to do this until we know better</p>
   </div>
 </section>
 
-
-<!-- ══════════════ 05 · WHAT I BELIEVE ═════════════════════════════════════
-     ORBIT ELEMENT: "PLOT — what do these people believe?"
-
-     Rebuilt 5 Aug as a full-bleed band. The previous version was three cards
-     with caps labels and second-person copy, which read as a pillars grid on
-     a sales page rather than an About page. Two faults: the page switches out
-     of first person for the only time after the hero, and the middle card
-     ("nothing bad happened") contradicted beat 03, where something bad did
-     happen and the story is stronger for it.
-
-     Two gradients, not one. The vertical veil alone greys the whole picture;
-     the 90deg scrim darkens only the copy side so the photograph survives on
-     the right. On mobile the copy runs full width, so the scrim carries
-     further across -- see the media query.
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section id="pxa-band2">
-  <img class="bg" data-px-parallax loading="lazy"
-       alt="A full room at a GIVE IT ALL evening"
-       src="https://static.wixstatic.com/media/111174_9dda2b35c46647a4b1c394be6146a0c7~mv2.jpg">
-  <div class="veil"></div>
-  <div class="scrim"></div>
+<!-- WHAT HE STANDS BY -->
+<section id="ab-stand">
   <div class="copy">
-    <p class="px-hand px-fade" style="font-size:1.6rem;color:#E8C65F;margin-bottom:10px">what I came to discover</p>
-    <h2 class="px-serif px-fade" style="font-size:clamp(26px,3.2vw,42px);line-height:1.18;color:#F1ECE1;margin-bottom:30px">Three things I now stand by.</h2>
-
-    <div class="belief px-fade"><p>It's about feeling more. All of it. The sadness and the grief are what unlocked my joy and excitement.</p></div>
-    <div class="belief px-fade"><p>A straight answer beats a prolonged assumption, even when it wasn't the answer I wanted.</p></div>
-    <div class="belief px-fade"><p>The quality of my relationships decides the quality of my life. Everything I build sits downstream of that.</p></div>
-
-    <p class="px-hand px-fade" style="font-size:1.75rem;color:#E8C65F;margin-top:30px">connect back with yourself, and life comes back in full colour</p>
+    <h2 class="px-serif px-fade">What I stand by now.</h2>
+    <p class="px-fade">It&#8217;s about feeling more. All of it. The sadness and the grief are what unlocked my joy and excitement.</p>
+    <p class="px-fade">A straight answer beats a prolonged assumption, even when it wasn&#8217;t the answer I wanted.</p>
+    <p class="px-fade">The quality of my relationships determines the quality of my life.</p>
   </div>
+  <figure><img src="/assets/img/about-feeling-more.jpg" alt="A guest with both arms in the air, laughing, at a GIVE IT ALL evening" loading="lazy"></figure>
 </section>
 
-
-<!-- ══════════════ 06 · THE RECORD ═════════════════════════════════════════
-     Cut back 5 Aug. This was "03 · The rooms": a headline, a paragraph naming
-     GIVE IT ALL and Luiza, three photo tiles and two offer cards linking out
-     to the facilitation and speaking pages.
-
-     WHY IT WENT. Three tiles with logos and "Visit ↗ / Open ↗" buttons is a
-     services menu, and "voted the best networking event in Medellin" is a
-     sales line sitting inside a personal story. Same fault as the audience
-     panels and the beliefs cards: the page stops being about him and starts
-     selling. Anyone who wants the offers has the nav and the footer.
-
-     WHAT STAYED, AND WHY. The record strip is the only trust indicator on the
-     page. NN/g list missing trust indicators among the things that frustrate
-     users; Orbit's phrase is "put billboards on highways". Press and
-     accreditations are facts about him, not offers, so they belong on an
-     About page in a way the tiles never did.
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section class="px-sec" style="background:#0A1D3C">
-  <div class="px-head" style="max-width:1140px">
-    <p class="px-fade" style="text-align:center;font-size:.73rem;letter-spacing:.22em;text-transform:uppercase;color:#8D9AB4;font-weight:700;margin-bottom:20px">Seen in · Credentialled by</p>
-    <div id="pxa-press" class="px-fade">
-      <span>ABC News</span><i>·</i>
-      <span>Wanderlust Magazine</span><i>·</i>
-      <span>Brainz Magazine</span><i>·</i>
-      <span>Solarcon</span><i>·</i>
-      <span>The Coaching Institute</span><i>·</i>
-      <span>Int'l Coach Guild</span>
-    </div>
-    <div class="px-chips px-fade">
-      <span>ICG Credentialed Practitioner</span>
-      <span>ICG Advanced Practitioner</span>
-      <span>Meta Dynamics Level 3</span>
-      <span>Meta Dynamics L1 &amp; Foundations</span>
-      <span>Cert. Positive Psychology</span>
+<!-- WHERE TO GO NEXT. Each line is the live headline of the page it opens, so
+     if one of those pages is reworded, change it here too. -->
+<section class="px-sec ab-cream" id="ab-work">
+  <div class="px-head">
+    <h2 class="px-serif px-fade">How we can work together.</h2>
+    <div class="ab-doors">
+      <a class="ab-door px-fade" href="https://www.parallaxxtransformations.com/the-reconnected-man">
+        <img src="/assets/img/about-door-men.jpg" alt="" loading="lazy">
+        <span class="t"><b>The Reconnected Man</b><span>For the men who take care of everyone else, and want more for themselves.</span></span>
+      </a>
+      <a class="ab-door px-fade" href="https://www.parallaxxtransformations.com/the-reconnected-woman">
+        <img src="/assets/img/about-door-women.jpg" alt="" loading="lazy">
+        <span class="t"><b>The Reconnected Woman</b><span>For strong, independent women who find it easier to do it all on their own than to ask for help.</span></span>
+      </a>
+      <a class="ab-door px-fade" href="https://www.parallaxxtransformations.com/daniel-lawson-speaking">
+        <img src="/assets/img/about-door-speaking.jpg" alt="" loading="lazy">
+        <span class="t"><b>Speaking and facilitating</b><span>For conferences, company offsites and retreats. Turn your audience into participants.</span></span>
+      </a>
     </div>
   </div>
 </section>
 
-
-<!-- ══════════════ 07 · WHERE THIS GOES, WHERE I AM ════════════════════════
-     ORBIT ELEMENTS: "VISION — where is this going?" and "SETTING — where is
-     this business?". Both were absent from every previous version despite
-     being named elements, and NN/g list location and contact among the things
-     users came to the page to find.
-
-     THE VISION PARAGRAPH IS DELIBERATELY UNDERSOLD. The W-series archive is
-     explicit that the women's room is not positioned yet and that the sales
-     page must not be written before the transcripts are in. So this states the
-     direction and refuses to describe the product -- which is both honest and
-     the correct commercial call.
-
-     ONE BUTTON ON THE PAGE, HERE. Orbit measured 11% of About page visitors
-     going to Contact next, so the ask is real. It is just singular.
-     Ends on cream so PtFooter's navy CTA block lands as a change of key.
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section class="px-sec" style="background:#F1ECE1;color:#3A3630">
-  <div class="px-head" style="max-width:1140px">
-    <div id="pxa-close">
-
-      <div>
-
-        <blockquote class="px-fade" style="border-left:2px solid #A08A5E;padding-left:24px;margin:0 0 26px">
-          <p class="px-serif" style="font-size:clamp(18px,2vw,25px);line-height:1.45;color:#7C663A;font-style:italic">“We have two lives; the second begins when we realise we only have one.”</p>
-          <cite style="display:block;font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#78664A;margin-top:14px;font-style:normal">Confucius</cite>
-        </blockquote>
-
-        <p class="px-fade" style="font-size:1.03rem;line-height:1.75;color:#5E5850;margin-bottom:28px">
-          Mine started at a heartbreak. Yours could start with a conversation, which is cheaper. No form, no funnel, no booking. Just a personal message with what's going on. Let's see how I can help.
-        </p>
-
-        <a class="px-btn px-fade" href="https://wa.me/61480005070?text=Hi%20Daniel.%20I%20read%20your%20About%20page.%20I%20would%20love%20to%20connect%20further%20about..." target="_blank" rel="noopener">Send WhatsApp Message <span aria-hidden="true">&#8594;</span></a>
-        <p class="px-fade" style="margin-top:8px"><a href="mailto:dan@parallaxxtransformations.com" style="display:inline-flex;align-items:center;min-height:44px;font-size:.92rem;font-weight:600;color:#8A5A47;text-decoration:none;border-bottom:1px solid rgba(160,138,94,.5)">Or email me</a></p>
-
+<!-- THE RECORD, AND THE ASK -->
+<section class="px-sec" id="ab-close">
+  <div class="px-head ab-two">
+    <div class="px-fade">
+      <h2 class="px-serif">Tell me what&#8217;s going on for you.</h2>
+      <p>Send me a personal message and we&#8217;ll figure out together what comes next.</p>
+      <div class="ab-ctas">
+        <a class="ab-btn" href="https://wa.me/61480005070?text=Hi%20Daniel.%20I%20read%20your%20About%20page.%20I%20would%20love%20to%20connect%20further%20about..." target="_blank" rel="noopener">Send a WhatsApp message</a>
+        <a class="ab-btn ghost" href="mailto:dan@parallaxxtransformations.com">Email me</a>
       </div>
-
-      <!-- SETTING. NN/g: users came for location and contact. A definition
-           list rather than prose, because this is the one block on the page
-           nobody reads in sentences. -->
-      <dl class="px-setting px-fade">
-        <div>
-          <dt>Based</dt>
-          <dd>Kiwi by birth, Australian by business, Bulgarian by relationship. No fixed base. Currently between Bali and Bulgaria.</dd>
-        </div>
-
-        <div>
-          <dt>Works</dt>
-          <dd>Online worldwide, and in person in Mexico, Australia, USA, Bali, Dominican Republic, Bulgaria, Colombia.</dd>
-        </div>
-
-        <div>
-          <dt>The work</dt>
-          <dd><a href="https://www.parallaxxtransformations.com/men">The men's work</a> and <a href="https://www.parallaxxtransformations.com/women">the women's work</a> each have a page of their own.</dd>
-        </div>
-
-        <div>
-          <dt>The long version</dt>
-          <dd>The whole origin story, told fully, is <a href="https://youtu.be/1Dn8Cf5bRYo">on video here</a>. It's about forty minutes.</dd>
-        </div>
-
-        <div>
-          <dt>What people said</dt>
-          <dd>There is <a href="https://www.parallaxxtransformations.com/testimonials-daniel-lawson">a whole page of it</a>. None of it is on this one on purpose.</dd>
-        </div>
-
-        <div>
-          <dt>Reach me</dt>
-          <dd><a href="https://www.parallaxxtransformations.com/contact-daniel-lawson">Share what's going on for you</a>. It comes to me, not to a team.</dd>
-        </div>
-      </dl>
-
+    </div>
+    <div class="px-fade ab-record">
+      <p>I&#8217;m Kiwi by birth, Australian by business, Bulgarian by relationship, and based in Bali. I work online with people all over the world, and I&#8217;ve facilitated in person across nine countries.</p>
+      <p>I trained at The Coaching Institute in Melbourne and I&#8217;m accredited through the International Coach Guild as an Advanced Practitioner. I&#8217;m also a Meta Dynamics Level 3 facilitator, with a certificate in positive psychology.</p>
+      <p>I founded <a class="ab-link" href="https://giveitallevent.com" target="_blank" rel="noopener">GIVE IT ALL</a>, a speaker and networking event in Medell&iacute;n, Sofia and Bali, and I&#8217;ve been featured in ABC News, Wanderlust Magazine and Brainz Magazine.</p>
+      <p><a class="ab-link" href="https://www.parallaxxtransformations.com/testimonials-daniel-lawson">What clients have shared</a> <a class="ab-link" href="https://www.parallaxxtransformations.com/daniel-lawson-as-seen-in">Podcasts I&#8217;ve been on</a></p>
     </div>
   </div>
 </section>

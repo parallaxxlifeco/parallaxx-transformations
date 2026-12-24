@@ -470,10 +470,13 @@ ROUTES = [
         # than a rewrite costs in rankings.
         # 23 Dec 2026: repositioned around the showreel. Live facilitator and
         # speaker for premium speaker events, not a retreat-only facilitator.
-        title="Live Event Facilitator and Speaker | Daniel Lawson",
-        desc="Daniel Lawson hosts and facilitates premium speaker events, "
-             "conferences, offsites and retreats, and turns your audience into "
-             "participants. Watch the showreel.",
+        # 24 Dec 2026: SEO for event host, MC and facilitator searches, with
+        # Bali as his base. The site stays coaching-led; this page carries the
+        # hosting terms, so 'MC' sits in the title and the description.
+        title="Event Host, MC and Facilitator | Daniel Lawson, Bali",
+        desc="Daniel Lawson is an event host, MC, facilitator and speaker "
+             "based in Bali. He turns your audience into participants at "
+             "conferences, offsites and retreats.",
         og_title="Turn your audience into participants.",
         og_desc="Daniel Lawson, live facilitator and speaker. Watch the showreel.",
         og_img="img/og-speaking-live.jpg",
@@ -833,12 +836,51 @@ def page_entity(r: dict):
     if path == "/daniel-lawson-speaking":
         return {
             "@type": "Service",
-            "name": "Event and retreat facilitation",
+            "name": "Event hosting, MC, facilitation and keynote speaking",
+            "serviceType": ["Event host", "MC", "Panel moderator",
+                            "Event facilitator", "Keynote speaker"],
             "provider": {"@id": ORG_ID},
             "description": r["desc"],
             "url": ORIGIN + path,
+            "areaServed": [
+                {"@type": "AdministrativeArea", "name": "Bali, Indonesia"},
+                {"@type": "Place", "name": "Worldwide"},
+            ],
         }
     return None
+
+
+# ── THE SHOWREEL AS A VideoObject ───────────────────────────────────────
+# Added 24 Dec 2026. The Speaking page carries the showreel behind a
+# click-to-load cover, so crawlers see no player. This names the video for
+# video search. Title and upload date are YouTube's own (oEmbed and the
+# watch page, 24 Dec 2026): change them here if the video is retitled.
+SHOWREEL = {
+    "/daniel-lawson-speaking": dict(
+        yt="lb1kSVjent8",
+        name="Event Host, MC & Live Facilitator | Daniel Lawson Showreel",
+        upload="2026-12-23",
+        thumb="img/speaking-showreel-cover.jpg",
+    ),
+}
+
+
+def video_entity(r: dict):
+    v = SHOWREEL.get(r["path"])
+    if not v:
+        return None
+    return {
+        "@type": "VideoObject",
+        "@id": route_url(r["path"]) + "#showreel",
+        "name": v["name"],
+        "description": r["desc"],
+        "thumbnailUrl": f"{ORIGIN}/assets/{v['thumb']}",
+        "uploadDate": v["upload"],
+        "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['yt']}",
+        "contentUrl": f"https://www.youtube.com/watch?v={v['yt']}",
+        "publisher": {"@id": ORG_ID},
+        "actor": {"@id": PERSON_ID},
+    }
 
 
 def route_url(path: str) -> str:
@@ -947,6 +989,10 @@ def jsonld(r: dict) -> str:
     extra = page_entity(r)
     if extra:
         graph.append(extra)
+    video = video_entity(r)
+    if video:
+        graph[2]["video"] = {"@id": video["@id"]}
+        graph.append(video)
     if episode:
         graph.append(episode)
 

@@ -2,6 +2,11 @@
 
 What was changed on the site, and how to update it later. Newest first.
 
+## 30 Dec 2026 · Terms: rejoin after three months
+
+- **Memberships, Rejoining** (section 10 of the Terms, covers both The Reconnected Woman and The Reconnected Man): someone who cancels can rejoin after three months, was six. Still at the price for new members at that time. Terms date moved to 30 December 2026.
+- To change it: edit `Parallaxx Legal.dc.html`, move the "Last updated" date there and in the guard inside `build-legal-bundles.py`, then run that script.
+
 ## 24 Dec 2026 · Speaking page SEO: event host, MC and facilitator, Bali (PR #14)
 
 - **Why:** rank Daniel for event host, MC, facilitator and speaker searches while the rest of the site stays coaching-led. Before this the page had "MC" 0 times, "moderator" 0, "Bali" twice; now 2, 1 and 3.

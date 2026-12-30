@@ -765,7 +765,7 @@
       <p class="lg-label lg-up">Legal</p>
       <h1 class="lg-serif lg-up" style="animation-delay:.08s">Terms of Use</h1>
       <div class="lg-meta lg-up" style="animation-delay:.16s">
-        <span class="date">Last updated 22 October 2026</span>
+        <span class="date">Last updated 30 December 2026</span>
         <span class="who">Parallaxx Life Co Pty Ltd, trading as Parallaxx Transformations</span>
       </div>
       <p class="lg-jump lg-up" style="animation-delay:.24s">Looking for the <a href="https://www.parallaxxtransformations.com/privacy-policy">Privacy Policy</a> instead?</p>
@@ -813,7 +813,7 @@
       <p><strong>Cancelling.</strong> You can cancel at any time by letting Daniel know. Your cancellation takes effect at the end of the month you&rsquo;ve already paid for, and you keep access to sessions until then. No further payments are taken.</p>
       <p><strong>Refunds.</strong> Payments for a month that has already started aren&rsquo;t refunded, except where the law requires it.</p>
       <p><strong>Pausing.</strong> You can pause your membership once in any 12-month period, for up to one month, by asking before your next renewal date. No payment is taken during the pause, you keep your price, and billing resumes on your usual renewal date.</p>
-      <p><strong>Rejoining.</strong> If you cancel, you&rsquo;re welcome to rejoin after six months, at the price for new members at that time.</p>
+      <p><strong>Rejoining.</strong> If you cancel, you&rsquo;re welcome to rejoin after three months, at the price for new members at that time.</p>
       <p><strong>Sessions and themes.</strong> Sessions run live online. Each month follows a theme, and themes aren&rsquo;t repeated, so sessions you miss aren&rsquo;t made up later. Session times and themes may change, and we&rsquo;ll give notice when they do.</p>
       <p><strong>Confidentiality.</strong> Members keep what&rsquo;s shared in sessions confidential. Sessions may be recorded for internal use. Daniel may draw on themes and lines from sessions in his articles and content, without your name or any detail that could identify you. Anything that identifies you, such as a clip, your name, image or voice, or a testimonial, is only used with your personal consent first.</p>
 

@@ -73,9 +73,9 @@ if "${" in src:
 # were added at Daniel's go-ahead ("All approved"). Terms moved to 22 October 2026 when
 # section 10 (Memberships) was added at Daniel's go-ahead.
 if (src.count("Last updated 30 November 2026") != 1
-        or src.count("Last updated 22 October 2026") != 1):
+        or src.count("Last updated 30 December 2026") != 1):
     sys.exit("FAIL: expected 'Last updated 30 November 2026' (privacy) and\n"
-             "'Last updated 22 October 2026' (terms), once each. A legal page that\n"
+             "'Last updated 30 December 2026' (terms), once each. A legal page that\n"
              "has quietly lost its date is worse than one that is out of date. If a\n"
              "date genuinely changed, change it in the source AND in this guard --\n"
              "they are pinned together on purpose, so a date can never drift\n"

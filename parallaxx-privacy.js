@@ -765,7 +765,7 @@
       <p class="lg-label lg-up">Legal</p>
       <h1 class="lg-serif lg-up" style="animation-delay:.08s">Privacy Policy</h1>
       <div class="lg-meta lg-up" style="animation-delay:.16s">
-        <span class="date">Last updated 30 November 2026</span>
+        <span class="date">Last updated 30 December 2026</span>
         <span class="who">Parallaxx Life Co Pty Ltd, trading as Parallaxx Transformations</span>
       </div>
       <p class="lg-jump lg-up" style="animation-delay:.24s">Looking for the <a href="https://www.parallaxxtransformations.com/terms-of-use">Terms of Use</a> instead?</p>
@@ -873,7 +873,7 @@
 
       <!-- ADDED 1 Sep 2026. PENDING LEGAL REVIEW. -->
       <h2>Making a request or a complaint</h2>
-      <p>To ask for a copy of your information, to have it corrected, or to have it deleted, contact <a href="mailto:daniel@parallaxxtransformations.com">daniel@parallaxxtransformations.com</a>.</p>
+      <p>To ask for a copy of your information, to have it corrected, or to have it deleted, contact <a href="mailto:dan@parallaxxtransformations.com">dan@parallaxxtransformations.com</a>.</p>
       <p>If you are not satisfied with how we have handled your information, you can complain to the Office of the Australian Information Commissioner at oaic.gov.au. If you are in the European Economic Area or the United Kingdom, you can complain to your local data protection authority.</p>
 
       <h2>Data Security</h2>
@@ -884,7 +884,7 @@
 
   <div class="lg-close">
     <div class="lg-wrap"><div class="lg-col">
-      <p class="lg-sub">To request a copy of your information, change, update or request it to be removed please contact <a href="mailto:daniel@parallaxxtransformations.com">daniel@parallaxxtransformations.com</a></p>
+      <p class="lg-sub">To request a copy of your information, change, update or request it to be removed please contact <a href="mailto:dan@parallaxxtransformations.com">dan@parallaxxtransformations.com</a></p>
     </div></div>
   </div>
 

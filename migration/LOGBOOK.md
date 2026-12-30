@@ -2,6 +2,11 @@
 
 What was changed on the site, and how to update it later. Newest first.
 
+## 30 Dec 2026 · Contact email is dan@ everywhere
+
+- **daniel@parallaxxtransformations.com replaced with dan@** (Daniel) on Contact, As Seen In, Privacy and Terms, and in the Contact share card (`og-contact.jpg`, redrawn from `migration/og-contact-card.html`). Speaking and About already used dan@. Privacy date moved to 30 December 2026.
+- If the address changes again: search the repo for the old one, change the `.dc.html` sources, `MAIL` in `build-contact-bundle.py` and the share card, then run `build-contact-bundle.py`, `build-as-seen-in-bundle.py`, `build-legal-bundles.py`, `build-about-bundle.py` and `build-speaking-bundle.py`.
+
 ## 30 Dec 2026 · Terms: rejoin after three months
 
 - **Memberships, Rejoining** (section 10 of the Terms, covers both The Reconnected Woman and The Reconnected Man): someone who cancels can rejoin after three months, was six. Still at the price for new members at that time. Terms date moved to 30 December 2026.

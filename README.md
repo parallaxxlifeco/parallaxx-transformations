@@ -334,7 +334,7 @@ page until 24 August.
 page this replaces, `Parallaxx Contact.dc.html`, carried one that called
 `preventDefault()`, threw all four fields away and redirected to a booking
 page. It never sent anything, on Wix or anywhere. A direct `mailto` to
-**daniel@parallaxxtransformations.com** cannot silently swallow an enquiry and
+**dan@parallaxxtransformations.com** cannot silently swallow an enquiry and
 there is nothing to maintain. `build-contact-bundle.py` fails the build on a
 `<form>` element, so one cannot come back without somebody deciding, out loud,
 where the submissions go. A LeadConnector embed can be added later and should

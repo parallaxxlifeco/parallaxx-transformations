@@ -48,7 +48,7 @@ JS   = HERE / "parallaxx-contact.js"
 PREV = HERE / "contact-preview.html"
 TAG  = "parallaxx-contact"
 ROOT = "pc-root"
-MAIL = "daniel@parallaxxtransformations.com"
+MAIL = "dan@parallaxxtransformations.com"
 
 src = SRC.read_text(encoding="utf-8")
 

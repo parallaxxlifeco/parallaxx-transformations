@@ -31,7 +31,7 @@ The first needs Daniel to confirm where enrolment actually lives.
 Source of record `Parallaxx Contact v4.dc.html`, built by
 `build-contact-bundle.py`, routed in `migration/build-site.py`.
 
-Direct `mailto` to **daniel@parallaxxtransformations.com** plus Instagram,
+Direct `mailto` to **dan@parallaxxtransformations.com** plus Instagram,
 LinkedIn, YouTube and Facebook. No form: the old page's form called
 `preventDefault()` and discarded every field, and the build now fails on a
 `<form>` element so it cannot come back by accident.

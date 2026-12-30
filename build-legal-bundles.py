@@ -71,11 +71,11 @@ if "${" in src:
     sys.exit("FAIL: '${' in source would interpolate inside the template literal.")
 # Privacy moved to 30 November 2026 when the first-visit note and "the form passes"
 # were added at Daniel's go-ahead ("All approved"). Terms moved to 22 October 2026 when
-# section 10 (Memberships) was added at Daniel's go-ahead.
-if (src.count("Last updated 30 November 2026") != 1
-        or src.count("Last updated 30 December 2026") != 1):
-    sys.exit("FAIL: expected 'Last updated 30 November 2026' (privacy) and\n"
-             "'Last updated 30 December 2026' (terms), once each. A legal page that\n"
+# section 10 (Memberships) was added at Daniel's go-ahead. Both moved to 30 December 2026:
+# rejoining after three months (terms), contact address now dan@ (both).
+if src.count("Last updated 30 December 2026") != 2:
+    sys.exit("FAIL: expected 'Last updated 30 December 2026' twice, once for\n"
+             "privacy and once for terms. A legal page that\n"
              "has quietly lost its date is worse than one that is out of date. If a\n"
              "date genuinely changed, change it in the source AND in this guard --\n"
              "they are pinned together on purpose, so a date can never drift\n"

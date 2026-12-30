@@ -822,7 +822,7 @@
 
   <div class="lg-close">
     <div class="lg-wrap"><div class="lg-col">
-      <p class="lg-sub">Contact <a href="mailto:daniel@parallaxxtransformations.com">daniel@parallaxxtransformations.com</a></p>
+      <p class="lg-sub">Contact <a href="mailto:dan@parallaxxtransformations.com">dan@parallaxxtransformations.com</a></p>
     </div></div>
   </div>
 

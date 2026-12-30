@@ -972,7 +972,7 @@
   <div class="sn-wrap"><div class="sn-col">
     <p class="sn-label sn-gold-label">If you run a show</p>
     <h2>Come and have the conversation on yours.</h2>
-    <p>Tell me who listens and what you want them leaving with. <a href="mailto:daniel@parallaxxtransformations.com">daniel@parallaxxtransformations.com</a> &mdash; it comes to my own inbox.</p>
+    <p>Tell me who listens and what you want them leaving with. <a href="mailto:dan@parallaxxtransformations.com">dan@parallaxxtransformations.com</a> &mdash; it comes to my own inbox.</p>
 
     <div class="sn-aside">
       <p>Here for yourself rather than to book me?</p>
